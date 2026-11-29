@@ -19,9 +19,7 @@ const DOCUMENTS_DATA = {
     status: "Active Proposal",
     display: true,
     authors: [
-      { name: "Ankit Rath", roll: "1024030458" },
-      { name: "Manan Kapoor", roll: "1024030467" },
-      { name: "Abhinav Kumar Singh", roll: "1024030440" }
+      { name: "UniCore Core Architecture Team", roll: "Engineering" }
     ],
     markdownFile: "PROJECT_PROPOSAL.md",
     latexFile: "project_proposal.tex",
@@ -48,9 +46,7 @@ const DOCUMENTS_DATA = {
     status: "Active",
     display: true,
     authors: [
-      { name: "Ankit Rath", roll: "1024030458" },
-      { name: "Manan Kapoor", roll: "1024030467" },
-      { name: "Abhinav Kumar Singh", roll: "1024030440" }
+      { name: "UniCore Core Architecture Team", roll: "Engineering" }
     ],
     markdownFile: "PROTOTYPE_PROPOSAL.md",
     latexFile: "prototype_proposal.tex",
@@ -66,9 +62,7 @@ const DOCUMENTS_DATA = {
     status: "Active",
     display: true,
     authors: [
-      { name: "Ankit Rath", roll: "1024030458" },
-      { name: "Manan Kapoor", roll: "1024030467" },
-      { name: "Abhinav Kumar Singh", roll: "1024030440" }
+      { name: "UniCore Core Architecture Team", roll: "Engineering" }
     ],
     markdownFile: "FINAL_REPORT.md",
     latexFile: "final_report.tex",
@@ -98,9 +92,7 @@ Please view the **LaTeX** or **Compiled PDF** versions for the full document.`,
 **Target Enrollment Scale:** 30,000+ Active Students  
 
 **Project Team:**
-- **Ankit Rath** (Roll No. 1024030458)
-- **Manan Kapoor** (Roll No. 1024030467)
-- **Abhinav Kumar Singh** (Roll No. 1024030440)
+- **UniCore Core Engineering Team**
 
 ---
 
@@ -218,7 +210,7 @@ const RAW_LATEX_CONTENT = {
 }
 
 \\title{\\textbf{UniCore Prototype Specification}\\\\ \\Large Architecture \\& PL/SQL Implementation}
-\\author{\\textbf{Ankit Rath} (1024030458) \\quad \\textbf{Manan Kapoor} (1024030467) \\quad \\textbf{Abhinav Kumar Singh} (1024030440)\\\\
+\\author{\\textbf{UniCore Engineering Team}\\\\
 \\small Department of Computer Science \\& Engineering\\\\
 \\small Thapar Institute of Engineering \\& Technology, Patiala}
 \\date{\\today}
@@ -277,7 +269,7 @@ END;
 }
 
 \\title{\\textbf{UniCore Campus Operating Platform}\\\\ \\Large Technical Project Master Report}
-\\author{\\textbf{Ankit Rath} (1024030458) \\quad \\textbf{Manan Kapoor} (1024030467) \\quad \\textbf{Abhinav Kumar Singh} (1024030440)\\\\
+\\author{\\textbf{UniCore Engineering Team}\\\\
 \\small Department of Computer Science \\& Engineering\\\\
 \\small Thapar Institute of Engineering \\& Technology, Patiala}
 \\date{\\today}
@@ -341,7 +333,7 @@ UniCore delivers a reliable, scalable, and secure solution for university admini
 }
 
 \\title{\\textbf{UniCore: Centralized System \\& High-Concurrency Transaction Layer}\\\\ \\Large Project Proposal}
-\\author{\\textbf{Ankit Rath} (1024030458) \\quad \\textbf{Manan Kapoor} (1024030467) \\quad \\textbf{Abhinav Kumar Singh} (1024030440)\\\\
+\\author{\\textbf{UniCore Engineering Team}\\\\
 \\small Department of Computer Science \\& Engineering\\\\
 \\small Thapar Institute of Engineering \\& Technology, Patiala}
 \\date{\\today}
@@ -494,7 +486,7 @@ function FormattedLaTeXView({ docId }) {
             {DOCUMENTS_DATA[docId].title}
           </h1>
           <div className="text-sm font-medium text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono">
-            Ankit Rath (1024030458) &nbsp;•&nbsp; Manan Kapoor (1024030467) &nbsp;•&nbsp; Abhinav Kumar Singh (1024030440)
+            UniCore Core Engineering Team
           </div>
           <div className="text-xs text-[var(--text-muted)] font-serif italic">
             Department of Computer Science & Engineering<br />
