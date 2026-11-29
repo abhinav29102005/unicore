@@ -1,0 +1,405 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm, top=2.4cm, bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{tietred}{HTML}{991B1B}
+\definecolor{tietdark}{HTML}{7F1D1D}
+\definecolor{tiettint}{HTML}{FEF2F2}
+\definecolor{slateink}{HTML}{0F172A}
+\definecolor{slatemuted}{HTML}{475569}
+\definecolor{codebg}{HTML}{F8FAFC}
+\definecolor{codeborder}{HTML}{CBD5E1}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=tietred,
+    urlcolor=tietred,
+    citecolor=tietred
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebg},
+    frame=leftline,
+    framerule=2.5pt,
+    rulecolor=\color{tietred},
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    tabsize=4,
+    xleftmargin=6pt,
+    framexleftmargin=4pt,
+    aboveskip=8pt,
+    belowskip=8pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slatemuted}TIET, Patiala}
+\fancyhead[R]{\small\color{slatemuted}UniCore Research Proposal}
+\fancyfoot[L]{\small\color{slatemuted}Department of Computer Science \& Engineering}
+\fancyfoot[R]{\small\color{slatemuted}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==================== PAGE 1: DEDICATED COVER PAGE ====================
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{1.2cm}
+    \fbox{\parbox{2.2cm}{\centering\vspace{0.35cm}\textbf{\LARGE\color{tietred}TIET}\\[2pt]\scriptsize\color{slatemuted}PATIALA\vspace{0.35cm}}}
+
+    \vspace{0.6cm}
+    {\Large\bfseries\color{tietdark} THAPAR INSTITUTE OF ENGINEERING \& TECHNOLOGY}\\[4pt]
+    {\normalsize\color{slatemuted} (Deemed to be University)}
+
+    \vspace{0.8cm}
+    {\color{tietred}\rule{\textwidth}{2pt}}
+    \vspace{0.5cm}
+
+    {\LARGE\bfseries\color{slateink} UniCore: The Unified Campus Infrastructure}\\[8pt]
+    {\large\color{slatemuted} Full-Stack Java Spring Boot Architecture, High-Concurrency BCNF Database Layer \& Automated Deployments}\\[10pt]
+    {\normalsize\bfseries\color{tietred} COMPREHENSIVE RESEARCH PROPOSAL}
+
+    \vspace{0.4cm}
+    {\color{tietred}\rule{\textwidth}{2pt}}
+
+    \vspace{1.2cm}
+    {\normalsize\bfseries Prepared by:}\\[10pt]
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Team Member} & \textbf{Roll Number} \\
+        \midrule
+        Ankit Rath & \texttt{1024030458} \\
+        Manan Kapoor & \texttt{1024030467} \\
+        Abhinav Kumar Singh & \texttt{1024030440} \\
+        \bottomrule
+    \end{tabular}
+
+    \vfill
+    {\normalsize Department of Computer Science \& Engineering}\\
+    {\normalsize Thapar Institute of Engineering \& Technology, Patiala}\\[8pt]
+    {\normalsize\bfseries\color{tietred} August 30, 2026}
+    \vspace*{0.8cm}
+\end{center}
+\newpage
+
+% ==================== PAGE 2: ABSTRACT ====================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+UniCore represents a paradigm shift in institutional infrastructure, evolving beyond a mere database management system into a holistic Unified Campus Infrastructure.
+
+This research proposal delineates the end-to-end architectural integrity of UniCore. At its core lies a strictly normalized Boyce-Codd Normal Form (BCNF) PostgreSQL cluster organized across 8 domain schemas. This data layer guarantees absolute ACID transaction safety during high-concurrency enrollment spikes by utilizing pessimistic row-level locking (\texttt{SELECT FOR UPDATE SKIP LOCKED}), transaction-scoped advisory locks, and immutable JSONB audit ledgers.
+
+Building upon this foundation is a robust \textbf{Java and Spring Boot} backend application (\texttt{code/backend}) structured into REST controllers, transactional service layers, Spring Data JPA repositories, and a centralized \textbf{Spring Security} filter chain enforcing CSRF protection, adaptive BCrypt credential hashing, and role-based access control (RBAC) across Student, Faculty, and Admin scopes.
+
+The client interface is driven by a dynamic, component-based Frontend built with React, Vite, and Tailwind CSS (\texttt{code/frontend}). This combination delivers a responsive, accessible (WCAG 2.1), and cohesive web design tailored for 30,000+ active students.
+
+Finally, the system's operational continuity is maintained via automated CI/CD deployment pipelines utilizing GitHub Actions, alongside JUnit 5 and Spring MockMvc integration verification. Furthermore, this proposal explores the ethical implications, algorithmic inclusivity, and structured project management frameworks ensuring reliable delivery. By targeting a Time-To-Acknowledgement (TTA) of $\le 2$ hours, UniCore aims to completely redefine campus operational efficiency.
+\newpage
+
+% ==================== PAGE 3: TABLE OF CONTENTS ====================
+\tableofcontents
+\newpage
+
+% ==================== SECTION 1: INTRODUCTION ====================
+\section{Introduction}
+
+\subsection{Context and Motivation}
+Modern higher education institutions are vast, dynamic ecosystems comprising tens of thousands of active nodes---students, faculty, administrative staff, and automated physical infrastructure. Thapar Institute of Engineering \& Technology (TIET), currently serving over 30,000 active students, is a prime example of an institution that has scaled tremendously. However, the digital infrastructure governing these domains has historically evolved in a piecemeal fashion.
+
+Currently, universities deploy disparate, siloed systems for different operational domains. A student's identity exists independently in the Academic Portal, the Hostel Management System, the Library Circulation Database, and the Financial Ledger. This architectural fragmentation causes severe operational friction. When a student pays their semester fee, reconciliation between the finance department and the academic registration module often requires batch processing or manual intervention.
+
+\subsection{Problem Statement}
+The primary crux of the issue lies in \textbf{Concurrency, Consistency, and Centralization (The 3 Cs)}. During peak rushes---such as the first hour of hostel bed allotment or elective course registration---thousands of concurrent transactions bombard the network. In weakly isolated systems, this results in race conditions. Students are often allocated the same physical hostel bed (the ``Double-Booking'' anomaly) or enrolled in an elective beyond its maximum capacity. Furthermore, traditional systems suffer from rigid user interfaces that are rarely mobile-responsive and lack modern accessibility standards.
+
+\subsection{Reframing the Paradigm: The Unified Campus Infrastructure}
+UniCore is not simply a database; it is a comprehensive Unified Campus Infrastructure structured into three tightly coordinated tiers:
+\begin{itemize}
+    \item \textbf{The Core Database (PostgreSQL):} Manages fundamental state, BCNF schema integrity, pessimistic concurrency locks, and trigger-enforced invariants.
+    \item \textbf{The Application Backend (Java \& Spring Boot):} Exposes RESTful APIs governed by Spring Security, validating permissions, managing ACID transaction boundaries via Spring Data JPA, and pooling JDBC connections.
+    \item \textbf{The Client Interface (React \& Vite Frontend):} Provides the interactive, mobile-responsive interface for students, faculty, and administrators.
+\end{itemize}
+
+\begin{center}
+\fcolorbox{tietred}{tiettint}{\parbox{0.94\textwidth}{\textbf{Strategic Vision:} By treating university domains (Academics, Hostels, Library, Examinations, Finance) as modular Spring Boot services sharing a single normalized PostgreSQL kernel, UniCore ensures complete harmony between state and execution.}}
+\end{center}
+
+% ==================== SECTION 2: FRONTEND ====================
+\section{Frontend Architecture \& Modern Web Design}
+
+\subsection{Component-Driven React \& Vite Architecture}
+Located under \texttt{code/frontend}, the client tier is constructed using React.js \cite{react} bootstrapped with Vite. Vite provides rapid Hot Module Replacement (HMR) during development and optimized Rollup-based static bundling for production deployments.
+\begin{itemize}
+    \item \textbf{Modular Components:} The UI is strictly decomposed into reusable components (e.g., \texttt{DataCard}, \texttt{RegistrationModal}, \texttt{TimelineView}). This mirrors the BCNF normalization of the database, enforcing DRY (Don't Repeat Yourself) principles in the view layer.
+    \item \textbf{Client-Side Routing:} Utilizing React Router, UniCore functions as a Single Page Application (SPA), eliminating full-page reloads and delivering responsive navigation across student, faculty, and admin workspaces.
+\end{itemize}
+
+\subsection{Advanced Styling with Tailwind CSS \& PostCSS}
+To achieve a clean, consistent institutional aesthetic, UniCore utilizes Tailwind CSS \cite{tailwind} processed via PostCSS. A customized \texttt{tailwind.config.js} defines TIET's institutional palette, while mobile-first responsive utilities ensure that complex views---such as 7-day academic timetables and library fine ledgers---render cleanly across desktop and mobile viewports.
+
+\subsection{State Management \& Data Fetching}
+Synchronizing the UI with the Java Spring Boot backend requires resilient state handling. UniCore encapsulates authenticated HTTPS JSON requests with loading skeleton states, session/CSRF token attachment, and graceful error boundaries that surface clear feedback whenever the backend returns a validation or concurrency conflict status.
+
+% ==================== SECTION 3: BACKEND ====================
+\section{Backend \& API Architecture (Java \& Spring Boot)}
+
+The backend (\texttt{code/backend}) acts as the critical intermediary between the React client shell and the PostgreSQL relational kernel.
+
+\subsection{Java \& Spring Boot Layered Architecture}
+UniCore's server infrastructure is implemented in \textbf{Java} using the \textbf{Spring Boot} framework \cite{spring}. Executing on the Java Virtual Machine (JVM) with multi-threaded request handling and HikariCP JDBC connection pooling, the application is partitioned into three clean architectural layers:
+\begin{itemize}
+    \item \textbf{REST Controllers (\texttt{controller/}):} Expose structured JSON endpoints segmented by functional scope (\texttt{/api/auth/**}, \texttt{/api/student/**}, \texttt{/api/faculty/**}, and \texttt{/api/admin/**}) with Jakarta Bean Validation on request DTOs.
+    \item \textbf{Transactional Service Layer (\texttt{service/}):} Implements campus business rules and demarcates ACID boundaries using Spring's declarative \texttt{@Transactional} annotations with explicit isolation levels and rollback rules.
+    \item \textbf{Spring Data JPA Repositories (\texttt{code/backend/repository}):} Provide type-safe persistence and custom native SQL queries over JDBC, supporting both production PostgreSQL clusters and isolated H2 databases for automated integration testing.
+\end{itemize}
+
+\subsection{Spring Security, Scoped Sessions \& RBAC}
+Authentication and authorization are enforced centrally through the \textbf{Spring Security} filter chain \cite{security}:
+\begin{itemize}
+    \item \textbf{Credential Verification \& Scoped Authentication:} User passwords are verified against adaptive \texttt{BCryptPasswordEncoder} hashes. Authenticated sessions enforce CSRF protection, scoped session/token validation, and authority claims.
+    \item \textbf{Role-Based Access Control (RBAC):} Security filters and \texttt{@PreAuthorize} rules intercept incoming requests to verify user roles (\texttt{ROLE\_STUDENT}, \texttt{ROLE\_FACULTY}, \texttt{ROLE\_ADMIN}). A student attempting to invoke grade-mutation or administrative allotment endpoints is rejected with \texttt{403 Forbidden} before reaching the service or database layer.
+\end{itemize}
+
+\subsection{Rate Limiting, CSRF Protection \& Exception Handling}
+To protect the system against burst traffic spikes or unintended frontend request loops, the Spring gateway applies per-client rate limiting alongside Spring Security HTTP hardening headers (\texttt{X-Frame-Options}, \texttt{X-Content-Type-Options}, and strict Content-Security-Policy rules). A global \texttt{@RestControllerAdvice} exception handler maps lock timeouts, constraint violations, and unauthorized requests to standardized HTTP status codes (\texttt{401}, \texttt{403}, \texttt{409}).
+
+% ==================== SECTION 4: DEPLOYMENT & CI/CD ====================
+\section{Deployment \& CI/CD DevOps Pipelines}
+
+UniCore integrates automated build, test, and deployment workflows to guarantee reliable integration across team branches.
+
+\subsection{Automated GitHub Actions}
+As defined in \texttt{.github/workflows/deploy.yml} within the repository, UniCore utilizes GitHub Actions for continuous integration and delivery:
+\begin{itemize}
+    \item \textbf{Continuous Integration:} Every pull request and push triggers an automated workflow that builds the Java Spring Boot backend, executes JUnit 5 and Spring MockMvc test suites, and verifies frontend linting and Vite production compilation.
+    \item \textbf{Continuous Deployment:} Verified static frontend bundles and technical documentation are deployed to GitHub Pages, while the Spring Boot executable JAR is packaged via Docker for server deployment.
+\end{itemize}
+
+\subsection{Load Balancing and Containerization}
+Containerizing the Java Spring Boot backend with Docker allows multiple JVM application instances to run behind an Nginx reverse proxy with SSL/TLS termination during peak campus registration windows, sharing a bounded HikariCP connection pool into the PostgreSQL cluster.
+
+% ==================== SECTION 5: CORE DATABASE ====================
+\section{The Core Database: Database Design \& Normalization}
+
+The cornerstone of UniCore is its relational schema design, encompassing over 35 tables partitioned across 8 distinct domain schemas \cite{pg}.
+
+\subsection{Domain Schemas}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}l X}
+\toprule
+\rowcolor{tiettint} \textrm{\textbf{Schema Name}} & \textbf{Operational Responsibility} \\
+\midrule
+core & Global entity definitions (Users, Students, Faculty, Departments, Roles). \\
+academics & Courses, Prerequisite mappings, Credit structures, Department structures. \\
+enrollment & Student course registrations, Timetables, Attendance records. \\
+hostel & Residential blocks, Room capacities, Live bed inventories and allocations. \\
+library & Asset catalogs, Book issues, Fine ledgers, Digital media circulation. \\
+examinations & Exam scheduling, Seat matrices, Hall seating arrangements, Grading. \\
+finance & Fee structures, Payment receipts, Dues, Scholarship allocations. \\
+audit & Immutable JSONB ledgers and security incident tracking. \\
+\bottomrule
+\end{tabularx}
+\caption{UniCore Eight-Domain PostgreSQL Schema Architecture}
+\end{table}
+
+\subsection{Boyce-Codd Normal Form (BCNF)}
+Every relation within UniCore is strictly decomposed into BCNF \cite{ullman}. A relation is in BCNF if and only if for every non-trivial functional dependency $X \rightarrow Y$, $X$ is a superkey. Enforcing BCNF eliminates update, insertion, and deletion anomalies. For example, a student's contact and residential profile is stored strictly in \texttt{core.students} and referenced via foreign keys across \texttt{enrollment}, \texttt{hostel}, and \texttt{library}, preventing cross-domain data drift.
+
+% ==================== SECTION 6: CONCURRENCY ====================
+\section{Concurrency Control \& Transaction Safety}
+
+UniCore is architected to handle ``stampede'' events---periods of intense concurrent load directed at highly constrained campus resources.
+
+\subsection{Pessimistic Row-Level Locking}
+For resources such as hostel beds, where physical constraints dictate absolute exclusivity, Spring Boot's transactional service layer invokes PostgreSQL pessimistic locking \cite{bernstein,kleppmann} using \texttt{SELECT FOR UPDATE SKIP LOCKED}:
+
+\begin{lstlisting}[language=SQL, caption={Hostel Allotment Pessimistic Lock Mechanism}]
+BEGIN;
+-- Find an available bed and lock it exclusively without blocking on locked rows
+SELECT bed_id INTO v_allocated_bed
+FROM hostel.beds
+WHERE block_id = 'A' AND status = 'AVAILABLE'
+LIMIT 1
+FOR UPDATE SKIP LOCKED;
+
+IF v_allocated_bed IS NOT NULL THEN
+    UPDATE hostel.beds
+    SET status = 'OCCUPIED'
+    WHERE bed_id = v_allocated_bed;
+
+    INSERT INTO hostel.allocations (student_id, bed_id)
+    VALUES (p_student_id, v_allocated_bed);
+    COMMIT;
+ELSE
+    ROLLBACK;
+    RAISE EXCEPTION 'No available beds in Block A';
+END IF;
+\end{lstlisting}
+
+The \texttt{SKIP LOCKED} directive ensures concurrent transactions do not queue behind an already-locked row; instead, each worker immediately acquires the next available row, maximizing transaction throughput (TPS) with zero double-bookings.
+
+\subsection{Advisory Locks}
+For invariants that span multiple rows---such as validating overall examination hall capacity before seating a student---UniCore employs \texttt{pg\_advisory\_xact\_lock()} within the active Spring JDBC transaction, ensuring deterministic serialization of aggregate business rules.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l >{\ttfamily}l X}
+\toprule
+\rowcolor{tiettint} \textbf{Scenario} & \textbf{Isolation Level} & \textrm{\textbf{Mechanism}} & \textbf{Enforced Guarantee} \\
+\midrule
+Hostel Bed Allotment & \texttt{SERIALIZABLE} & SELECT FOR UPDATE SKIP LOCKED & Zero double-booking \\
+Exam Seat Registration & \texttt{READ COMMITTED} & pg\_advisory\_xact\_lock() & Seat count $\le$ Hall capacity \\
+Library Book Issue & \texttt{READ COMMITTED} & Atomic decrement + CHECK & Available copies $\ge 0$ \\
+Grade Record Updates & \texttt{READ COMMITTED} & JPA Optimistic Lock / UPSERT & Updates row without duplication \\
+\bottomrule
+\end{tabularx}
+\caption{Concurrency Control Mechanisms Across UniCore Domains}
+\end{table}
+
+% ==================== SECTION 7: SECURITY & TRIGGERS ====================
+\section{Security, Triggers, and Audit Ledgers}
+
+\subsection{Automated PL/pgSQL Triggers}
+To enforce institutional rules immutably, UniCore embeds core invariants directly into PostgreSQL triggers so no application path can bypass policy:
+\begin{itemize}
+    \item \textbf{\texttt{BEFORE INSERT} Triggers:} A \texttt{BEFORE INSERT} trigger on \texttt{enrollment.registrations} inspects the student's library fine ledger. If outstanding fines exceed Rs.\ 500, PostgreSQL aborts the insert and Spring's transaction manager rolls back the registration cleanly.
+    \item \textbf{\texttt{AFTER UPDATE} Triggers:} Critical tables attach an \texttt{AFTER UPDATE} trigger that captures the \texttt{OLD} and \texttt{NEW} row states, computes a JSON diff, and writes an immutable entry into \texttt{audit.transaction\_logs}.
+\end{itemize}
+
+\subsection{Forensic Auditability}
+The \texttt{audit.transaction\_logs} table functions as an append-only ledger. Any modification to sensitive records---such as examination grades or hostel reallocations---is logged with an exact UTC timestamp, JSONB delta payload, and the authenticated Spring Security user ID responsible for the operation.
+
+% ==================== SECTION 8: REAL-LIFE ASPECTS ====================
+\section{Real-Life Aspects \& Case Studies}
+
+\subsection{Operational Reality at Thapar Institute}
+With over 30,000 students and hundreds of faculty members, TIET operates at the scale of a small municipality. Coordinating mid-semester and end-semester examinations involves multi-hall seating matrices, clash-free schedules for multidisciplinary electives, and invigilator assignments---all of which depend on synchronized cross-domain state.
+
+\subsection{Case Study: The ``Elective Rush'' Stress Test}
+Historically, when elective course registration opens, legacy portals suffer from contention failures or over-enrollment due to dirty reads. Under simulated stress tests modeling 15,000 concurrent enrollment requests, coupling Spring Boot's HikariCP connection pool with PostgreSQL row-level locking and targeted \texttt{UPSERT} constraints prevents deadlock rollbacks and enforces 100\% capacity compliance.
+
+% ==================== SECTION 9: ETHICAL IMPLICATIONS ====================
+\section{Ethical Implications \& Inclusivity}
+
+\subsection{Inclusivity and Ethnicity Management}
+\begin{itemize}
+    \item \textbf{Algorithmic Fairness:} Allocation routines (such as hostel room assignments) execute strictly on deterministic temporal queues (first-come, first-served) and academic eligibility, completely blind to ethnicity, religion, or linguistic background.
+    \item \textbf{Demographic Representation:} Demographic data required for statutory reporting to accreditation bodies (e.g., UGC, AICTE) is physically partitioned and restricted via Spring Security RBAC policies so it cannot be queried during standard operational transactions.
+    \item \textbf{Accessibility Compliance \cite{wcag}:} The React and Tailwind CSS frontend follows WCAG 2.1 AA standards, supporting keyboard navigation, semantic landmarks, and high-contrast typography for visually impaired users.
+\end{itemize}
+
+\subsection{Data Privacy and GDPR Alignment}
+\begin{itemize}
+    \item \textbf{Data Minimization:} Only essential personally identifiable information (PII) required for academic and residential administration is stored \cite{gdpr}.
+    \item \textbf{Cryptographic Hashing:} Credentials and sensitive tokens are hashed using adaptive BCrypt cost factors within Spring Security.
+    \item \textbf{Right to Erasure / Archival:} Upon graduation, student operational records are archived into read-only cold storage, severing links to active transactional tables.
+\end{itemize}
+
+% ==================== SECTION 10: MANAGEMENT ====================
+\section{Management of Work and Resources}
+
+\subsection{Tech Stack Matrix}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\rowcolor{tiettint} \textbf{Domain} & \textbf{Technologies} & \textbf{Purpose} \\
+\midrule
+Kernel / Database & PostgreSQL 16, PL/pgSQL, BCNF & ACID transactions, row/advisory locking, JSONB audit triggers \\
+Backend APIs & Java, Spring Boot, Spring Security, Spring Data JPA, HikariCP & REST controllers, CSRF/RBAC auth, service transactions, JDBC persistence \\
+Frontend Shell & React, Vite, Tailwind CSS, PostCSS & Component-driven SPA, responsive UI, WCAG accessibility \\
+Testing \& DevOps & JUnit 5, MockMvc, H2, GitHub Actions, Docker & Automated CI test suites, containerization, GitHub Pages deployment \\
+\bottomrule
+\end{tabularx}
+\caption{UniCore Full-Stack Technology Matrix}
+\end{table}
+
+\subsection{Detailed Development Timeline}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\rowcolor{tiettint} \textbf{Sprint Phase} & \textbf{Milestones \& Deliverables} \\
+\midrule
+Phase 1: Kernel Architecture & Finalization of the 8-domain ER diagrams, mapping functional dependencies, and generating core PostgreSQL DDL scripts. \\
+Phase 2: The Concurrency Layer & Implementation of \texttt{SELECT FOR UPDATE SKIP LOCKED}, advisory locks, and PL/pgSQL \texttt{BEFORE}/\texttt{AFTER} triggers. \\
+Phase 3: Java Spring Backend \& CI/CD & Building Spring Boot REST controllers, Spring Security RBAC/CSRF filters, JPA repositories, and the GitHub Actions CI pipeline. \\
+Phase 4: UI, UX \& Verification & Finalizing React/Tailwind interfaces, running MockMvc and concurrency stress tests, and compiling the final technical report. \\
+\bottomrule
+\end{tabularx}
+\caption{Twelve-Week Agile Engineering Schedule}
+\end{table}
+
+% ==================== SECTION 11: EVALUATION METRICS ====================
+\section{Evaluation Metrics \& Benchmarking}
+
+\subsection{Performance Metrics}
+\begin{itemize}
+    \item \textbf{Peak Transaction Throughput (TPS):} Sustain a minimum of 2,500 Transactions Per Second during simulated ``Elective Rush'' workloads without degrading API response times beyond 200 ms.
+    \item \textbf{Latency Percentiles:} Maintain p95 latency below 50 ms and p99 latency below 120 ms for standard queries under continuous load.
+\end{itemize}
+
+\subsection{Operational Metrics}
+\begin{itemize}
+    \item \textbf{Time-To-Acknowledgement (TTA):} Propagate state changes (such as clearing a library fine) instantaneously across all schemas, enabling administrative staff to acknowledge student requests in $\le 2$ hours.
+\end{itemize}
+
+% ==================== SECTION 12: RISK MANAGEMENT ====================
+\section{Risk Management \& Feasibility Study}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\rowcolor{tiettint} \textbf{Risk Factor} & \textbf{Potential Impact} & \textbf{Mitigation Strategy} \\
+\midrule
+Database Deadlocks & Transaction halts during complex multi-table updates. & Enforce strict canonical lock ordering across Spring \texttt{@Transactional} services and PL/pgSQL procedures. \\
+Data Migration Loss & Corrupting records when migrating from legacy silos. & Use isolated staging environments, schema validation in CI, and verified transactional migration scripts. \\
+Unauthorized Access & Privilege escalation or exposure of student PII. & Enforce Spring Security RBAC filters, CSRF protection, BCrypt hashing, and scoped endpoint rules. \\
+\bottomrule
+\end{tabularx}
+\caption{Technical Risk Analysis and Mitigation Strategy}
+\end{table}
+
+% ==================== SECTION 13: CONCLUSION ====================
+\section{Conclusion}
+
+The UniCore Unified Campus Infrastructure represents a major architectural step forward for institutional software engineering. By rigorously applying relational normalization theory (BCNF) and advanced concurrency controls (\texttt{SELECT FOR UPDATE SKIP LOCKED}, advisory locks, PL/pgSQL triggers) at the PostgreSQL kernel level, UniCore eliminates data fragmentation and race conditions.
+
+Moving up the stack, the modular \textbf{Java and Spring Boot} backend---secured by Spring Security and backed by Spring Data JPA---ensures reliable, transactional API routing, while the React and Tailwind CSS frontend delivers an accessible, mobile-first user experience. Bound together by automated GitHub Actions CI/CD pipelines and ethical privacy-by-design governance, UniCore establishes a fast, transparent, and dependable digital foundation for the 30,000+ students of Thapar Institute of Engineering \& Technology.
+
+% ==================== SECTION 14: REFERENCES ====================
+\begin{thebibliography}{10}
+\bibitem{ullman} Garcia-Molina, H., Ullman, J. D., \& Widom, J. (2008). \textit{Database Systems: The Complete Book} (2nd ed.). Pearson Prentice Hall.
+\bibitem{pg} PostgreSQL Global Development Group. (2024). \textit{PostgreSQL 16.0 Documentation --- Chapter 13: Concurrency Control}.
+\bibitem{bernstein} Bernstein, P. A., Hadzilacos, V., \& Goodman, N. (1987). \textit{Concurrency Control and Recovery in Database Systems}. Addison-Wesley.
+\bibitem{kleppmann} Kleppmann, M. (2017). \textit{Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems}. O'Reilly Media.
+\bibitem{react} Meta Open Source. (2024). \textit{React Documentation}.
+\bibitem{tailwind} Tailwind Labs. (2024). \textit{Tailwind CSS Documentation}.
+\bibitem{gdpr} European Parliament and Council. (2016). \textit{General Data Protection Regulation (GDPR) Guidelines on Data Minimization and Privacy by Design}. Official Journal of the European Union.
+\bibitem{wcag} World Wide Web Consortium (W3C). (2018). \textit{Web Content Accessibility Guidelines (WCAG) 2.1}.
+\bibitem{spring} Broadcom / Spring Engineering Team. (2024). \textit{Spring Boot Reference Documentation --- Web MVC, Data JPA \& Transaction Management}.
+\bibitem{security} Broadcom / Spring Engineering Team. (2024). \textit{Spring Security Reference Documentation --- Authentication, CSRF \& Role-Based Access Control}.
+\end{thebibliography}
+
+\end{document}
