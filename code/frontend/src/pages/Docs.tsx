@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../components/common/Logo';
+import { EndpointExplorer } from '../components/api/EndpointExplorer';
 import { 
   Database, ShieldCheck, FileText, Code2, Search, 
   Sun, Moon, Printer, Copy, Check, Layers, Cpu, 
@@ -1788,6 +1789,9 @@ export default function Docs() {
                       Production Base URL: <code className="text-emerald-500 bg-[var(--bg-color)] px-2 py-1 rounded border border-[var(--border-color)]">https://unicore.abhinavkumarsingh.tech/unicore/api</code>
                     </div>
                   </div>
+
+                  {/* Live 536+ Endpoints Explorer */}
+                  <EndpointExplorer />
 
                   {/* Endpoints List */}
                   <div className="space-y-4">

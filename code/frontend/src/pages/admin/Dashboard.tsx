@@ -11,6 +11,7 @@ import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
 import { useCampusSyncStore } from '../../store/campusSyncStore';
 import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
+import { EndpointExplorer } from '../../components/api/EndpointExplorer';
 import { Button } from '../../components/ui/Button';
 
 export default function AdminDashboard() {
@@ -725,6 +726,9 @@ export default function AdminDashboard() {
                 </Button>
               </form>
             </div>
+
+            {/* Live 536+ Endpoints Explorer */}
+            <EndpointExplorer />
 
             <div className="grid md:grid-cols-2 gap-6">
               {/* Academic Departments */}
