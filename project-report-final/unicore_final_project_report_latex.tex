@@ -1,9 +1,7 @@
 \documentclass[11pt, a4paper]{article}
 \usepackage[a4paper, margin=2.2cm, top=2.4cm, bottom=2.2cm]{geometry}
-\usepackage{fontspec}
-\usepackage[english, bidi=basic, provide=*]{babel}
-\babelprovide[import, onchar=ids fonts]{english}
-\babelfont{rm}{Noto Sans}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
 \usepackage[table]{xcolor}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -11,6 +9,8 @@
 \usepackage{amsmath}
 \usepackage{listings}
 \usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{pdfpages}
 \usepackage{hyperref}
 
 \definecolor{tietred}{HTML}{991B1B}
@@ -146,11 +146,12 @@ Rather than treating campus software as an isolated CRUD application, UniCore is
 \section{Software Requirements Specification (SRS)}
 
 \subsection{Stakeholder Personas and Role Scopes}
-UniCore partitions system capabilities across three authenticated institutional roles alongside a public static documentation portal:
+UniCore partitions system capabilities across four authenticated institutional roles alongside a public interactive documentation portal (\texttt{/docs}):
 \begin{itemize}
-    \item \textbf{Student (\texttt{ROLE\_STUDENT}):} Authenticates into the student workspace to inspect academic standing, browse course catalogs and prerequisite trees, register for electives, request available hostel beds, monitor library loans and fines, view examination seating matrices, and download fee receipts.
-    \item \textbf{Faculty (\texttt{ROLE\_FACULTY}):} Manages assigned instructional sections, inspects enrolled student rosters, records daily lecture/lab attendance, and submits or updates continuous assessment and end-semester grades.
-    \item \textbf{Administrator (\texttt{ROLE\_ADMIN}):} Provisions user accounts and departmental structures, configures course section capacities, initializes hostel block bed inventories, schedules examination halls, reconciles library fine waivers, and audits forensic transaction logs.
+    \item \textbf{Student (\texttt{ROLE\_STUDENT}):} Authenticates into the student workspace (\texttt{/student}) to inspect CGPA (out of \texttt{10.00}) and course registrations, track biometric attendance meters, view hostel residency, submit out-station Gate Passes and Mess Rebates, and view daily dining schedules.
+    \item \textbf{Faculty (\texttt{ROLE\_FACULTY}):} Manages assigned instructional offerings (\texttt{/faculty}), inspects enrolled student rosters, logs lecture attendance (persisted via \texttt{FacultyOperationsController} and synced to student records), tracks syllabus milestones, and monitors advising alerts.
+    \item \textbf{Staff (\texttt{ROLE\_STAFF}):} Operates campus logistics (\texttt{/staff}) across four dedicated operational tabs: Hostel \& Bed Allotment floor grids, Library Circulation Desk (loans and overdue fine clearances), Mess \& Dining Operations (rebate approvals), and Student Gate Pass warden approvals.
+    \item \textbf{Administrator (\texttt{ROLE\_ADMIN}):} Provisions institutional accounts (\texttt{/admin}), monitors live Azure VM and HikariCP telemetry, inspects the immutable audit ledger, and configures institutional \textbf{Campus Protocols} (e.g., \texttt{MIN\_ATTENDANCE\_PCT}, \texttt{MAX\_LIBRARY\_FINE}, \texttt{HOSTEL\_CURFEW}) via \texttt{ProtocolController}.
 \end{itemize}
 
 \subsection{Functional Requirements Specification}
@@ -370,8 +371,8 @@ The repository follows a modular monorepo layout that cleanly separates executab
 \begin{itemize}
     \item \texttt{code/backend/} --- Java Spring Boot controllers, services, Spring Security configuration, JPA repositories, and automated test suites.
     \item \texttt{code/frontend/} --- React/Vite SPA source files, reusable UI components, and Tailwind CSS configuration.
-    \item \texttt{docs/diagrams/} --- Verified architectural and UML artifacts (Deployment, Chen ER, Class, Collaboration, Sequence, Activity, and Swimlane diagrams).
-    \item \texttt{docs/website/} --- Static web portal and engineering documentation hub hosted on GitHub Pages.
+    \item \texttt{docs/Diagrams/} --- Verified architectural and UML artifacts, each in its own folder (Use Case, Class, Sequence, Collaboration, Deployment, Activity, State Chart, Data Flow, Chen ER, and Swimlane diagrams).
+    \item \texttt{docs/pdfs/} --- Consolidated PDF deliverables including reports, presentations, Gantt chart (\texttt{UniCore\_Gantt\_Chart.pdf}), and test cases (\texttt{UniCore\_Test\_Cases.pdf}).
 \end{itemize}
 All team contributions follow a branch-and-pull-request workflow targeting a protected \texttt{main} branch, ensuring every change undergoes automated build checks and peer review before integration.
 
@@ -396,7 +397,9 @@ TC-02 & RBAC Boundary Guard & Student principal requests \texttt{POST /api/admin
 TC-03 & Hostel Bed Race Test & 100 concurrent threads request the final available bed in Block A & \textbf{PASS} --- Exactly 1 allocation committed; 99 cleanly rejected; 0 double-bookings. \\
 TC-04 & Fine Trigger Enforcement & Student with Rs.\ 650 unpaid library fine submits course registration & \textbf{PASS} --- \texttt{BEFORE INSERT} trigger aborted SQL insert; rollback verified. \\
 TC-05 & Exam Hall Advisory Lock & Simultaneous seating requests at exact hall seat capacity limit & \textbf{PASS} --- \texttt{pg\_advisory\_xact\_lock()} serialized inserts; seat count $\le$ capacity. \\
-TC-06 & JSONB Forensic Audit & Faculty updates student grade via \texttt{PUT /api/faculty/grades} & \textbf{PASS} --- \texttt{AFTER UPDATE} trigger wrote immutable \texttt{old}/\texttt{new} JSONB diff. \\
+TC-06 & JSONB Forensic Audit & Faculty updates student grade via \texttt{POST /api/faculty/\{id\}/grades} & \textbf{PASS} --- Immutable audit event recorded with actor, domain, and timestamp. \\
+TC-07 & Gate Pass Sync & Student submits Gate Pass via \texttt{POST /api/student/\{no\}/gate-pass}; Staff reviews via \texttt{POST /api/staff/gate-passes/\{id\}/review} & \textbf{PASS} --- Persisted in H2/PostgreSQL and reflected live across Student, Staff, and Admin views. \\
+TC-08 & Campus Protocol Engine & Admin updates \texttt{MIN\_ATTENDANCE\_PCT} via \texttt{POST /api/admin/protocols} & \textbf{PASS} --- Protocol saved to \texttt{campus\_protocols} table and logged to \texttt{audit\_events}. \\
 \bottomrule
 \end{tabularx}
 \caption{End-to-End Verification Test Matrix}
@@ -485,5 +488,34 @@ Built upon a modular \textbf{Java and Spring Boot} backend secured by Spring Sec
 \bibitem{spring} Broadcom / Spring Engineering Team. (2024). \textit{Spring Boot Reference Documentation --- Web MVC, Data JPA \& Transaction Management}.
 \bibitem{security} Broadcom / Spring Engineering Team. (2024). \textit{Spring Security Reference Documentation --- Authentication, CSRF \& Role-Based Access Control}.
 \end{thebibliography}
+
+% ==================== APPENDICES: DIAGRAMS, GANTT CHART & TEST CASES ====================
+\clearpage
+\appendix
+
+\section{UML, ER \& System Architecture Diagrams}
+This appendix embeds all verified software engineering and architectural diagrams from \texttt{docs/Diagrams/}, covering static structural modeling, dynamic interaction flows, database entity-relationships, and production deployment topology.
+
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.1 Use Case Diagram}, app:usecase}]{../docs/pdfs/diagrams/UniCore_use_case_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.2 Class Diagram}, app:class}]{../docs/pdfs/diagrams/class_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.3 Sequence Diagram}, app:sequence}]{../docs/pdfs/diagrams/Sequence_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.4 Collaboration Diagram}, app:collab}]{../docs/pdfs/diagrams/collaboration_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.5 Component Diagram}, app:comp}]{../docs/pdfs/diagrams/component_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.6 Deployment Diagram}, app:deploy}]{../docs/pdfs/diagrams/deployment_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.7 Activity Diagram}, app:activity}]{../docs/pdfs/diagrams/activity_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.8 State Chart Diagram}, app:state}]{../docs/pdfs/diagrams/UniCore_state_chart_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.9 Entity-Relationship (ER) Diagram}, app:er}]{../docs/pdfs/diagrams/Er_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.10 Cross-Functional Swimlane Diagram}, app:swimlane}]{../docs/pdfs/diagrams/Swimlane_diagram.pdf}
+\includepdf[pages=-, scale=0.84, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {A.11 Data Flow Diagrams (DFD)}, app:dfd}]{../docs/pdfs/diagrams/uml_and_dfd.pdf}
+
+\section{6-Month Semester Project Gantt Chart}
+The complete 6-month semester schedule (August 2026 -- January 2027) across all three team members (\textbf{Ankit Rath}, \textbf{Manan Kapoor}, and \textbf{Abhinav Kumar Singh}) is embedded below from \texttt{docs/UniCore\_Gantt\_Chart.pdf}.
+
+\includepdf[pages=-, landscape=true, scale=0.86, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {B.1 6-Month Gantt Chart (Aug 2026 -- Jan 2027)}, app:gantt}]{../docs/UniCore_Gantt_Chart.pdf}
+
+\section{Complete Test Cases Specification}
+The complete verification test suite specification from \texttt{docs/UniCore\_Test\_Cases.pdf} is included below.
+
+\includepdf[pages=-, scale=0.86, pagecommand={\thispagestyle{fancy}}, addtotoc={1, subsection, 2, {C.1 Functional, Security \& Concurrency Test Cases}, app:tests}]{../docs/UniCore_Test_Cases.pdf}
 
 \end{document}
