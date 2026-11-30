@@ -19,10 +19,10 @@ export default function Sign() {
 
   // Quick fill presets for testing & evaluators
   const testAccounts = [
-    { label: 'Admin', email: 'admin@unicore.edu', pass: 'RJGw9ztYkZZ0AnThuoGq0MvJ7SPP3jHx', role: 'admin' },
-    { label: 'Student', email: 'abhinav@unicore.edu', pass: 'T3KUv48AvM5CmTpATTdSEoxOuVwXnp-r', role: 'student' },
-    { label: 'Faculty', email: 'dr.kumar@unicore.edu', pass: 'vcVYlXRoiQLtimqCnk9ReQIi3u-2NtVf', role: 'faculty' },
-    { label: 'Staff', email: 'staff1@unicore.edu', pass: 'UTpSM3WPl2uQv5xwYEZZZs-3qtPoMzaj', role: 'staff' },
+    { label: 'Admin', email: 'admin@unicore.edu', pass: '85G53Wu01hg5lUWbxKMPr5JVHvsnO1tM', role: 'admin' },
+    { label: 'Student', email: 'abhinav@unicore.edu', pass: 'x3YfBG-LyKFUP58BXq6C_nofJSrNohvV', role: 'student' },
+    { label: 'Faculty', email: 'dr.kumar@unicore.edu', pass: 'U7FdNMCMkZHzrT6TLLdI19quXx_Ba8jM', role: 'faculty' },
+    { label: 'Staff', email: 'staff1@unicore.edu', pass: 'RzxdUaS9oZWDnGq-OQj9TPRxX6Dx4mKR', role: 'staff' },
   ];
 
   const handleFill = (acc: typeof testAccounts[0]) => {
