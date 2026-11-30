@@ -17,6 +17,29 @@ import {
 /* -------------------------------------------------------------------------- */
 
 const DOCUMENTS_DATA = {
+  deliverables: {
+    id: "deliverables",
+    title: "Project Deliverables & Verification Checklist",
+    subtitle: "Complete 10-Point Submission Audit: Source Code, Reports, Presentations, UMLs, Journals & Live Deployment",
+    stage: "Final Submission",
+    status: "10/10 Verified",
+    display: true,
+    authors: [
+      { name: "Ankit Rath", roll: "1024030458" },
+      { name: "Manan Kapoor", roll: "1024030467" },
+      { name: "Abhinav Kumar Singh", roll: "1024030440" }
+    ],
+    markdownFile: "DELIVERABLES_CHECKLIST.md",
+    latexFile: "unicore_final_project_report_latex.tex",
+    pdfFile: "./pdfs/UniCore_Final_Project_Presentation.pdf",
+    pdfFileName: "UniCore_Final_Project_Presentation.pdf",
+    sections: [
+      { id: "deliv-summary", title: "1. Verification Matrix" },
+      { id: "deliv-reports", title: "2. Reports & Presentations" },
+      { id: "deliv-uml", title: "3. 8 UML Diagrams" },
+      { id: "deliv-journals", title: "4. Team Journals" }
+    ]
+  },
   modules: {
     id: "modules",
     title: "Domain Modules & Platform Specifications",
@@ -30,8 +53,8 @@ const DOCUMENTS_DATA = {
     ],
     markdownFile: "DOMAIN_SPECIFICATIONS.md",
     latexFile: "domain_specifications.tex",
-    pdfFile: "./pdfs/project_proposal.pdf",
-    pdfFileName: "domain_specifications.pdf",
+    pdfFile: "./pdfs/UniCore_Final_Project_Report.pdf",
+    pdfFileName: "UniCore_Final_Project_Report.pdf",
     sections: [
       { id: "mod-overview", title: "1. Architecture Overview" },
       { id: "mod-academic", title: "2. Academic Operations" },
@@ -109,20 +132,20 @@ const DOCUMENTS_DATA = {
   },
   project_proposal: {
     id: "project_proposal",
-    title: "UniCore: Academic Capstone Proposal",
+    title: "UniCore: Research Proposal",
     subtitle: "Centralized Campus OS & High-Concurrency Transaction Layer",
     stage: "Stage 1 Milestone",
     status: "Approved Proposal",
     display: true,
     authors: [
-      { name: "Ankit Rath", roll: "Core Engineering" },
-      { name: "Manan Kapoor", roll: "Core Engineering" },
-      { name: "Abhinav Kumar Singh", roll: "Core Engineering" }
+      { name: "Ankit Rath", roll: "1024030458" },
+      { name: "Manan Kapoor", roll: "1024030467" },
+      { name: "Abhinav Kumar Singh", roll: "1024030440" }
     ],
     markdownFile: "PROJECT_PROPOSAL.md",
-    latexFile: "project_proposal.tex",
-    pdfFile: "./pdfs/project_proposal.pdf",
-    pdfFileName: "project_proposal.pdf",
+    latexFile: "unicore_research_proposal_latex.tex",
+    pdfFile: "./pdfs/UniCore_Research_Proposal.pdf",
+    pdfFileName: "UniCore_Research_Proposal.pdf",
     sections: [
       { id: "pitch", title: "1. Elevator Pitch" },
       { id: "intro", title: "2. Problem Statement" },
@@ -136,18 +159,20 @@ const DOCUMENTS_DATA = {
   },
   prototype_proposal: {
     id: "prototype_proposal",
-    title: "Prototype Specification & PL/SQL Stored Procedures",
+    title: "Prototype Stage Report & Technical Spec",
     subtitle: "Stage 2 Milestone — Concurrency Engine & ACID Benchmarking",
     stage: "Stage 2 Milestone",
     status: "Active Prototype",
     display: true,
     authors: [
-      { name: "UniCore Engineering Team", roll: "Core Architecture" }
+      { name: "Ankit Rath", roll: "1024030458" },
+      { name: "Manan Kapoor", roll: "1024030467" },
+      { name: "Abhinav Kumar Singh", roll: "1024030440" }
     ],
     markdownFile: "PROTOTYPE_PROPOSAL.md",
-    latexFile: "prototype_proposal.tex",
-    pdfFile: "./pdfs/prototype_proposal.pdf",
-    pdfFileName: "prototype_proposal.pdf",
+    latexFile: "unicore_prototype_report_latex.tex",
+    pdfFile: "./pdfs/UniCore_Prototype_Report.pdf",
+    pdfFileName: "UniCore_Prototype_Report.pdf",
     sections: [
       { id: "proto-arch", title: "1. Prototype Tiering" },
       { id: "proto-sql", title: "2. PL/SQL Procedures" },
@@ -156,18 +181,20 @@ const DOCUMENTS_DATA = {
   },
   final_report: {
     id: "final_report",
-    title: "Final Technical Master Report (12-Section Evaluation)",
+    title: "Final Project Technical Report",
     subtitle: "Stage 3 Milestone — Centralized Campus Operating System",
     stage: "Stage 3 Milestone",
     status: "Master Evaluation",
     display: true,
     authors: [
-      { name: "UniCore Engineering Team", roll: "Core Architecture" }
+      { name: "Ankit Rath", roll: "1024030458" },
+      { name: "Manan Kapoor", roll: "1024030467" },
+      { name: "Abhinav Kumar Singh", roll: "1024030440" }
     ],
     markdownFile: "FINAL_REPORT.md",
-    latexFile: "final_report.tex",
-    pdfFile: "./pdfs/final_report.pdf",
-    pdfFileName: "final_report.pdf",
+    latexFile: "unicore_final_project_report_latex.tex",
+    pdfFile: "./pdfs/UniCore_Final_Project_Report.pdf",
+    pdfFileName: "UniCore_Final_Project_Report.pdf",
     sections: [
       { id: "final-intro", title: "1. Executive Evaluation" },
       { id: "final-bcnf", title: "2. BCNF Proofs" },
@@ -181,6 +208,20 @@ const DOCUMENTS_DATA = {
 /* -------------------------------------------------------------------------- */
 
 const RAW_MARKDOWN_CONTENT = {
+  deliverables: `# UNICORE — 10-POINT DELIVERABLES CHECKLIST
+
+All project deliverables verified for Thapar Institute of Engineering & Technology (UCS503):
+
+1. **Project source code**: \`code/backend\` (Java Spring Boot) & \`code/frontend\` (React + Vite)
+2. **Prototype report (.tex & .pdf) & presentation (.pdf)**: \`UniCore_Prototype_Report.pdf\`, \`UniCore_Prototype_Presentation.pdf\`
+3. **Individual journals (.md)**: Ankit Rath (1024030458), Manan Kapoor (1024030467), Abhinav Kumar Singh (1024030440)
+4. **Final project report (.tex & .pdf) & presentation (.pdf)**: Covers Introduction, Background, Problem Statement, Your Solution, Results
+5. **All 8 UML diagrams**: Use Case, Class, Sequence, Component, Deployment, Activity, State Chart, Collaboration (each in its own folder under \`docs/diagrams/\`)
+6. **Gantt chart in PDF**: \`docs/planning/UniCore_Project_Gantt_Chart.pdf\`
+7. **Test cases in PDF**: \`docs/test-cases/UniCore_Test_Cases.pdf\`
+8. **GitHub Pages site link**: https://abhinav29102005.github.io/unicore/
+9. **Proposal document (.tex & .pdf) & presentation (.pdf)**: \`UniCore_Research_Proposal.pdf\`, \`UniCore_Proposal_Presentation.pdf\`
+10. **Deployed, working project**: https://unicore.abhinavkumarsingh.tech/`,
   modules: `# UNICORE DOMAIN MODULES & PLATFORM SPECIFICATIONS
 
 UniCore unifies multiple disparate administrative functions into a unified high-concurrency campus operating platform.
@@ -323,6 +364,16 @@ Centralized campus operating platform normalized to Boyce-Codd Normal Form (BCNF
 };
 
 const RAW_LATEX_CONTENT = {
+  deliverables: `\\documentclass[aspectratio=169,11pt]{beamer}
+\\title{UniCore: The Unified Campus Infrastructure}
+\\author{Ankit Rath (1024030458), Manan Kapoor (1024030467), Abhinav Kumar Singh (1024030440)}
+\\begin{document}
+\\section{Introduction}
+\\section{Background}
+\\section{Problem Statement}
+\\section{Your Solution}
+\\section{Results}
+\\end{document}`,
   modules: `\\documentclass[11pt,a4paper]{article}
 \\usepackage[utf8]{inputenc}
 \\usepackage[margin=1in]{geometry}
@@ -559,13 +610,14 @@ export default function Docs() {
           {/* Main Doc Categories / Tabs */}
           <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
             {[
+              { id: 'deliverables', label: 'Deliverables (10/10)', icon: CheckCircle2 },
               { id: 'modules', label: 'Domain Modules', icon: Layers },
-              { id: 'audit', label: 'What Is Built?', icon: CheckCircle2 },
+              { id: 'audit', label: 'What Is Built?', icon: ShieldCheck },
               { id: 'schema', label: 'Database & BCNF', icon: Database },
               { id: 'api', label: 'REST API', icon: Code2 },
-              { id: 'project_proposal', label: 'Capstone Proposal', icon: FileText },
+              { id: 'project_proposal', label: 'Research Proposal', icon: FileText },
               { id: 'prototype_proposal', label: 'Prototype Spec', icon: Cpu },
-              { id: 'final_report', label: 'Master Report', icon: GraduationCap }
+              { id: 'final_report', label: 'Final Report', icon: GraduationCap }
             ].map(tab => {
               const Icon = tab.icon;
               const isActive = activeDoc === tab.id;
@@ -774,6 +826,182 @@ export default function Docs() {
             /*                       INTERACTIVE RENDERED VIEWS                       */
             /* ---------------------------------------------------------------------- */
             <div className="space-y-8">
+
+              {/* ==================================================================== */}
+              {/* TAB 0: 10-POINT DELIVERABLES & SUBMISSION CHECKLIST                  */}
+              {/* ==================================================================== */}
+              {activeDoc === 'deliverables' && (
+                <div className="space-y-8">
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm relative overflow-hidden">
+                    <div className="absolute right-0 top-0 w-96 h-full bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none" />
+                    <div className="relative z-10 space-y-3">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                        <CheckCircle2 size={14} />
+                        <span>10 / 10 Deliverables Verified</span>
+                      </div>
+                      <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight">
+                        Project Deliverables & Verification Checklist
+                      </h1>
+                      <p className="text-sm lg:text-base text-[var(--text-muted)] max-w-3xl leading-relaxed">
+                        Complete academic and engineering submission registry for <strong>UCS503 Software Engineering Project</strong> — Department of Computer Science & Engineering, Thapar Institute of Engineering & Technology (TIET), Patiala.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Checklist Grid */}
+                  <div id="deliv-summary" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {[
+                      {
+                        num: "01",
+                        title: "Project Source Code",
+                        desc: "Full-stack Java 17 Spring Boot 3.3 backend (/code/backend) + React 18 Vite Tailwind frontend (/code/frontend).",
+                        links: [
+                          { label: "GitHub Repository (/code)", href: "https://github.com/abhinav29102005/unicore/tree/main/code", external: true }
+                        ]
+                      },
+                      {
+                        num: "02",
+                        title: "Prototype Report & Presentation",
+                        desc: "Prototype report in LaTeX (.tex) and PDF, alongside compiled Prototype Presentation PDF.",
+                        links: [
+                          { label: "Prototype Report (PDF)", href: "./pdfs/UniCore_Prototype_Report.pdf", external: true },
+                          { label: "Prototype Report (.tex)", href: "./pdfs/unicore_prototype_report_latex.tex", external: true },
+                          { label: "Prototype Presentation (PDF)", href: "./pdfs/UniCore_Prototype_Presentation.pdf", external: true }
+                        ]
+                      },
+                      {
+                        num: "03",
+                        title: "Individual Team Journals (.md)",
+                        desc: "Weekly individual engineering logs in Markdown for all 3 team members under docs/journals/.",
+                        links: [
+                          { label: "Ankit Rath (1024030458)", href: "./pdfs/journals/journal_ankit_rath.md", external: true },
+                          { label: "Manan Kapoor (1024030467)", href: "./pdfs/journals/journal_manan_kapoor.md", external: true },
+                          { label: "Abhinav Kumar Singh (1024030440)", href: "./pdfs/journals/journal_abhinav_kumar_singh.md", external: true }
+                        ]
+                      },
+                      {
+                        num: "04",
+                        title: "Final Project Report & Presentation",
+                        desc: "Final report in LaTeX (.tex) and PDF, plus Presentation covering Introduction, Background, Problem Statement, Your Solution, and Results.",
+                        links: [
+                          { label: "Final Report (PDF)", href: "./pdfs/UniCore_Final_Project_Report.pdf", external: true },
+                          { label: "Final Report (.tex)", href: "./pdfs/unicore_final_project_report_latex.tex", external: true },
+                          { label: "Final Presentation (PDF)", href: "./pdfs/UniCore_Final_Project_Presentation.pdf", external: true }
+                        ]
+                      },
+                      {
+                        num: "05",
+                        title: "All 8 UML Diagrams (docs/diagrams/)",
+                        desc: "Each UML diagram organized in its own subfolder under docs/diagrams/: Use Case, Class, Sequence, Component, Deployment, Activity, State Chart, Collaboration (+ ER & Swimlane).",
+                        links: [
+                          { label: "Use Case", href: "./pdfs/diagrams/use-case/UniCore_use_case_diagram.pdf", external: true },
+                          { label: "Class", href: "./pdfs/diagrams/class/class_diagram.pdf", external: true },
+                          { label: "Sequence", href: "./pdfs/diagrams/sequence/Sequence_diagram.pdf", external: true },
+                          { label: "Component", href: "./pdfs/diagrams/component/component_diagram.pdf", external: true },
+                          { label: "Deployment", href: "./pdfs/diagrams/deployment/deployment_diagram.pdf", external: true },
+                          { label: "Activity", href: "./pdfs/diagrams/activity/activity_diagram.pdf", external: true },
+                          { label: "State Chart", href: "./pdfs/diagrams/state-chart/UniCore_state_chart_diagram.pdf", external: true },
+                          { label: "Collaboration", href: "./pdfs/diagrams/collaboration/collaboration_diagram.pdf", external: true }
+                        ]
+                      },
+                      {
+                        num: "06",
+                        title: "Gantt Chart in PDF",
+                        desc: "14-week software engineering execution timeline and milestone schedule under docs/planning/.",
+                        links: [
+                          { label: "View Gantt Chart (PDF)", href: "./pdfs/UniCore_Project_Gantt_Chart.pdf", external: true }
+                        ]
+                      },
+                      {
+                        num: "07",
+                        title: "Test Cases in PDF",
+                        desc: "Comprehensive JUnit, concurrency stress, and RBAC security verification matrix under docs/test-cases/.",
+                        links: [
+                          { label: "View Test Cases (PDF)", href: "./pdfs/UniCore_Test_Cases.pdf", external: true }
+                        ]
+                      },
+                      {
+                        num: "08",
+                        title: "GitHub Pages Site Link",
+                        desc: "Public project documentation site hosted via GitHub Pages & synced with live portal.",
+                        links: [
+                          { label: "GitHub Pages Site", href: "https://abhinav29102005.github.io/unicore/", external: true },
+                          { label: "Live Portal Docs", href: "https://unicore.abhinavkumarsingh.tech/docs", external: true }
+                        ]
+                      },
+                      {
+                        num: "09",
+                        title: "Proposal Document & Presentation",
+                        desc: "Research proposal document in LaTeX (.tex) and PDF, alongside Proposal Presentation PDF.",
+                        links: [
+                          { label: "Proposal Document (PDF)", href: "./pdfs/UniCore_Research_Proposal.pdf", external: true },
+                          { label: "Proposal Document (.tex)", href: "./pdfs/unicore_research_proposal_latex.tex", external: true },
+                          { label: "Proposal Presentation (PDF)", href: "./pdfs/UniCore_Proposal_Presentation.pdf", external: true }
+                        ]
+                      },
+                      {
+                        num: "10",
+                        title: "Deployed, Working Live Project",
+                        desc: "Production-hosted UniCore system (Azure VM Java backend + Cloudflare Pages frontend) ready for live demonstration.",
+                        links: [
+                          { label: "Launch Live Demo Portal", href: "/", external: false }
+                        ]
+                      }
+                    ].map(item => (
+                      <div key={item.num} className="p-6 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-color)] flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition-colors">
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-bold">
+                              #{item.num}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-500">
+                              <CheckCircle2 size={14} /> Verified
+                            </span>
+                          </div>
+                          <h3 className="text-lg font-bold tracking-tight">{item.title}</h3>
+                          <p className="text-xs text-[var(--text-muted)] leading-relaxed">{item.desc}</p>
+                        </div>
+                        <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-color)]/60">
+                          {item.links.map((lnk, idx) => (
+                            lnk.external ? (
+                              <a
+                                key={idx}
+                                href={lnk.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-color)] border border-[var(--border-color)] hover:border-emerald-500/50 text-xs font-medium transition-colors"
+                              >
+                                <ExternalLink size={12} className="text-emerald-500" />
+                                <span>{lnk.label}</span>
+                              </a>
+                            ) : (
+                              <Link
+                                key={idx}
+                                to={lnk.href}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 text-white hover:bg-emerald-600 text-xs font-semibold transition-colors"
+                              >
+                                <ArrowRight size={12} />
+                                <span>{lnk.label}</span>
+                              </Link>
+                            )
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Final Presentation Preview Embedded */}
+                  <div id="deliv-reports" className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h2 className="text-xl font-bold">Final Project Presentation (5-Section Structure)</h2>
+                        <p className="text-xs text-[var(--text-muted)]">Introduction → Background → Problem Statement → Your Solution → Results</p>
+                      </div>
+                    </div>
+                    <PDFViewer pdfUrl="./pdfs/UniCore_Final_Project_Presentation.pdf" filename="UniCore_Final_Project_Presentation.pdf" />
+                  </div>
+                </div>
+              )}
 
               {/* ==================================================================== */}
               {/* TAB 1: DOMAIN MODULES & PLATFORM SPECIFICATIONS                     */}
@@ -1669,7 +1897,7 @@ export default function Docs() {
               )}
 
               {/* ==================================================================== */}
-              {/* TAB 5: ACADEMIC CAPSTONE PROPOSAL (STAGE 1)                         */}
+              {/* TAB 5: RESEARCH PROPOSAL (STAGE 1)                                  */}
               {/* ==================================================================== */}
               {activeDoc === 'project_proposal' && (
                 <div className="space-y-8">

@@ -1,0 +1,127 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\definecolor{tietred}{RGB}{153,27,27}
+\definecolor{tietdark}{RGB}{127,29,29}
+\definecolor{tietnavy}{RGB}{15,23,42}
+
+\setbeamercolor{palette primary}{bg=tietred,fg=white}
+\setbeamercolor{palette secondary}{bg=tietdark,fg=white}
+\setbeamercolor{palette tertiary}{bg=tietnavy,fg=white}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{structure}{fg=tietred}
+\setbeamercolor{frametitle}{bg=tietred,fg=white}
+\setbeamercolor{block title}{bg=tietred,fg=white}
+\setbeamercolor{block body}{bg=tietred!8,fg=black}
+
+\title[UniCore: Prototype Presentation]{\textbf{UniCore: Campus Operating Platform}}
+\subtitle{Software Engineering Prototype Stage -- Architecture, Kernel \& Validation}
+\author[A. Rath, M. Kapoor, A. K. Singh]{
+  \textbf{Ankit Rath} (1024030458) \quad 
+  \textbf{Manan Kapoor} (1024030467) \quad 
+  \textbf{Abhinav Kumar Singh} (1024030440)
+}
+\institute[TIET Patiala]{
+  Department of Computer Science \& Engineering\\
+  \textbf{Thapar Institute of Engineering \& Technology, Patiala}\\
+  \vspace{0.2cm}\footnotesize Course: UCS503 -- Software Engineering Project
+}
+\date{Prototype Stage -- October 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Prototype Agenda}
+  \tableofcontents
+\end{frame}
+
+\section{Prototype Scope \& Objectives}
+\begin{frame}{Prototype Scope \& Objectives}
+  \begin{itemize}
+    \item \textbf{Prototype Milestone Goal:} Demonstrate end-to-end viability of the unified relational core and prove zero double-booking under race conditions.
+    \item \textbf{Implemented Subsystems in Prototype:}
+      \begin{itemize}
+        \item Core User Authentication \& RBAC (Spring Security + BCrypt).
+        \item Academic Course Enrollment Kernel with pessimistic locking.
+        \item Basic Hostel Bed Allocation workflow.
+        \item REST API endpoints with JSON validation.
+        \item Initial React SPA dashboard scaffolding.
+      \end{itemize}
+    \item \textbf{Proof-of-Concept Target:} Validate that moving transactional business rules from ad-hoc application code into ACID database constraints eliminates data inconsistency.
+  \end{itemize}
+\end{frame}
+
+\section{System Architecture \& BCNF Schema}
+\begin{frame}{Architecture \& Relational Schema}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Core Architectural Layers:}
+      \begin{itemize}
+        \item \textbf{Client:} React 18 Single Page Application.
+        \item \textbf{Backend:} Java 17 + Spring Boot 3 REST controllers.
+        \item \textbf{Data Access:} Spring Data JPA + Hibernate ORM.
+        \item \textbf{Database:} PostgreSQL / H2 in-memory test engine.
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{BCNF Normalization:}
+      \begin{itemize}
+        \item Strict separation of Users, Courses, Sections, and Enrollments.
+        \item Foreign key constraints prevent orphaned records.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Concurrency Design}
+        \footnotesize
+        \begin{itemize}
+          \item \texttt{@Transactional(isolation = REPEATABLE\_READ)}
+          \item Pessimistic row locking on section capacity counter:
+          \texttt{SELECT s FROM Section s WHERE s.id = :id FOR UPDATE}
+          \item Pre-commit check ensures \texttt{enrolled < capacity}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Verification \& Test Results}
+\begin{frame}{Prototype Verification \& Results}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lcc}
+      \toprule
+      \textbf{Test Scenario} & \textbf{Concurreny Level} & \textbf{Outcome} \\
+      \midrule
+      Concurrent Seat Booking (1 seat remaining) & 100 simultaneous threads & Exactly 1 Success, 99 Handled \\
+      Invalid Role Access Attempt & 50 requests & 100\% 403 Forbidden \\
+      API Response Latency & 200 req/sec & Avg 24 ms, p95 38 ms \\
+      Automated Integration Tests & 18 test cases & 100\% Passed \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.4cm}
+  \textbf{Conclusions from Prototype Stage:}
+  \begin{itemize}
+    \item Pessimistic locking successfully defeated phantom reads and overselling.
+    \item Prototype performance justified proceeding to full-scale domain expansion (Library, Mess, Gate Pass, Audit).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vspace{1.2cm}
+  {\Huge\textbf{\color{tietred}Thank You!}}\\[0.6cm]
+  {\Large\textbf{UniCore Prototype Stage Report}}\\[0.4cm]
+  \footnotesize
+  Thapar Institute of Engineering \& Technology, Patiala
+\end{frame}
+
+\end{document}

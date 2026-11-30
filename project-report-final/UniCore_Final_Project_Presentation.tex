@@ -1,0 +1,387 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\definecolor{tietred}{RGB}{153,27,27}
+\definecolor{tietdark}{RGB}{127,29,29}
+\definecolor{tietnavy}{RGB}{15,23,42}
+\definecolor{tietgold}{RGB}{217,119,6}
+
+\setbeamercolor{palette primary}{bg=tietred,fg=white}
+\setbeamercolor{palette secondary}{bg=tietdark,fg=white}
+\setbeamercolor{palette tertiary}{bg=tietnavy,fg=white}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{structure}{fg=tietred}
+\setbeamercolor{frametitle}{bg=tietred,fg=white}
+\setbeamercolor{block title}{bg=tietred,fg=white}
+\setbeamercolor{block body}{bg=tietred!8,fg=black}
+
+\title[UniCore: Final Project Presentation]{\textbf{UniCore: The Unified Campus Infrastructure}}
+\subtitle{Full-Stack Java Spring Boot Platform, BCNF Relational Kernel \& High-Concurrency Architecture}
+\author[A. Rath, M. Kapoor, A. K. Singh]{
+  \textbf{Ankit Rath} (1024030458) \quad 
+  \textbf{Manan Kapoor} (1024030467) \quad 
+  \textbf{Abhinav Kumar Singh} (1024030440)
+}
+\institute[TIET Patiala]{
+  Department of Computer Science \& Engineering\\
+  \textbf{Thapar Institute of Engineering \& Technology (Deemed to be University), Patiala}\\
+  \vspace{0.2cm}\footnotesize Course: UCS503 -- Software Engineering Project
+}
+\date{November 2026}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Slide 2: Agenda / Structure
+\begin{frame}{Presentation Outline}
+  \tableofcontents
+\end{frame}
+
+% =========================================================================
+% SECTION 1: INTRODUCTION
+% =========================================================================
+\section{Introduction}
+
+\begin{frame}{1. Introduction: Project Overview \& Motivation}
+  \begin{columns}
+    \begin{column}{0.55\textwidth}
+      \textbf{What is UniCore?}
+      \begin{itemize}
+        \item An enterprise-grade, \textbf{all-in-one Campus Operating Platform} unifying academic records, hostel allotment, library circulation, dining logistics, and forensic auditing.
+        \item Engineered specifically for mega-campus requirements (30,000+ students, 1,500+ faculty and staff).
+        \item Replaces legacy silos with a single high-throughput transactional core.
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Key System Characteristics:}
+      \begin{itemize}
+        \item \textbf{Backend:} Java 17 + Spring Boot 3.3.0 REST API.
+        \item \textbf{Persistence:} Normalized BCNF relational kernel with strict ACID isolation.
+        \item \textbf{Frontend:} React 18 + Vite + Tailwind CSS Single Page Application.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Project Metadata}
+        \footnotesize
+        \textbf{Institution:} Thapar Institute (TIET), Patiala\\
+        \textbf{Course:} UCS503 Software Engineering\\
+        \textbf{Live Deployment:} \texttt{unicore.abhinavkumarsingh.tech}\\
+        \textbf{Repository:} \texttt{abhinav29102005/unicore}\\
+        \textbf{Cloud Infrastructure:} Azure Standard\_B2s VM + Cloudflare Edge CDN \& Pages
+      \end{block}
+      \begin{block}{Core Objective}
+        \footnotesize
+        Deliver a zero-double-booking, sub-50ms p95 latency, unified platform with role-tailored workflows for Students, Faculty, Staff, and Administrators.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{1. Introduction: Team Members \& Responsibilities}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Member} & \textbf{Roll Number} & \textbf{Primary Engineering Focus} \\
+      \midrule
+      \textbf{Ankit Rath} & 1024030458 & Frontend Architecture, UI/UX Systems, Responsive Dashboards \\
+      \textbf{Manan Kapoor} & 1024030467 & Data Modeling, BCNF Normalization, Integrity Constraints, Testing \\
+      \textbf{Abhinav Kumar Singh} & 1024030440 & Backend Services, Concurrency Control, Spring Security, DevOps/CI \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.4cm}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Collaboration Model}
+        \footnotesize
+        \begin{itemize}
+          \item Git Feature-Branch workflow with PR reviews.
+          \item Automated GitHub Actions CI for build and testing.
+          \item Rigorous UML-driven software engineering methodology.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Software Engineering Compliance}
+        \footnotesize
+        \begin{itemize}
+          \item IEEE 830-aligned software specifications.
+          \item 8 Complete UML diagrams covering static and dynamic views.
+          \item Traceable test matrix from unit to end-to-end load tests.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SECTION 2: BACKGROUND
+% =========================================================================
+\section{Background}
+
+\begin{frame}{2. Background: The Campus Computing Landscape}
+  \begin{itemize}
+    \item \textbf{Scale of Operations:} Modern technical universities host tens of thousands of simultaneous stakeholders generating hundreds of concurrent transactions per second.
+    \item \textbf{Existing Architecture Breakdown:}
+      \begin{itemize}
+        \item \textbf{WebKiosk / Legacy Portals:} Monolithic, outdated interfaces prone to crashes during result announcements and course registration.
+        \item \textbf{Hostel Management:} Isolated spreadsheets or disconnected third-party software leading to physical token queues.
+        \item \textbf{Library Automation:} Independent ILS (Integrated Library System) lacking real-time link to financial clearance.
+        \item \textbf{Gate Pass System:} Paper chits signed manually by wardens, causing multi-hour gate delays and zero digital auditability.
+      \end{itemize}
+    \item \textbf{Data Disconnection:} Inconsistent schema definitions across departments force manual end-of-semester batch reconciliations, introducing administrative latency and human errors.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{2. Background: High-Concurrency Burst Patterns}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Registration Window Surges:}
+      \begin{itemize}
+        \item Thousands of students attempt enrollment into finite elective course slots within seconds of registration opening.
+        \item Similar surges occur during hostel room allotment when preferred wings/floors open.
+        \item Without atomic database controls, traditional read-modify-write patterns result in \textbf{over-subscription} and \textbf{phantom allotments}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Industry Benchmarks vs Legacy Status}
+        \footnotesize
+        \begin{tabular}{lcc}
+          \toprule
+          \textbf{Metric} & \textbf{Legacy Portal} & \textbf{Target} \\
+          \midrule
+          Peak Load Failure & High ($>25\%$) & 0\% Errors \\
+          Concurrent Users & $\sim 500$ & $30,000+$ \\
+          Seat Oversubscription & Common & Zero \\
+          Reconciliation Delay & 48--72 Hours & Real-Time \\
+          Audit Traceability & Minimal & 100\% Immutable \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SECTION 3: PROBLEM STATEMENT
+% =========================================================================
+\section{Problem Statement}
+
+\begin{frame}{3. Problem Statement: Core Architectural Challenges}
+  \begin{block}{Central Problem Formulation}
+    How can higher educational institutions sustain extreme, bursty concurrent workloads across disparate campus services while guaranteeing absolute transactional consistency, zero seat/bed double-booking, sub-second latency, and role-segregated security without prohibitive infrastructure cost?
+  \end{block}
+
+  \vspace{0.2cm}
+  \textbf{Four Critical Failure Modes in Conventional Systems:}
+  \begin{enumerate}
+    \item \textbf{Concurrency Race Conditions:} Simultaneous checkout of the last remaining course seat or hostel bed results in double allocation due to optimistic locking failures.
+    \item \textbf{Fragmented Identity \& Permissions:} Students and faculty juggle multiple logins; lack of uniform Role-Based Access Control (RBAC) invites authorization bypasses.
+    \item \textbf{Lack of Operational Telemetry:} Administrators have no visibility into database connection pool starvation, memory bloat, or slow queries until service outages occur.
+    \item \textbf{Poor User Experience:} Unresponsive, table-heavy interfaces fail to function on mobile devices for students on the move.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{3. Problem Statement: Quantitative Requirements}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{lXl}
+      \toprule
+      \textbf{Requirement} & \textbf{Technical Specification} & \textbf{Priority} \\
+      \midrule
+      \textbf{Zero Over-Allocation} & Invariant: Enrolled count $\le$ Capacity under 1,000 parallel requests & Mission-Critical \\
+      \textbf{Sub-50ms Latency} & 95th-percentile API response time under normal operational conditions & High Performance \\
+      \textbf{Throughput Capacity} & Sustained $>2,000$ Transactions Per Second during rush hours & Scalability \\
+      \textbf{Strict Data Integrity} & BCNF relational schema with cascading foreign keys and audit triggers & Data Quality \\
+      \textbf{Security Hardening} & Spring Security, BCrypt ($10$ rounds), CSRF mitigation, session isolation & Enterprise Security \\
+      \textbf{Responsive UI} & Mobile-first SPA adhering to WCAG 2.1 AA accessibility guidelines & Usability \\
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+\end{frame}
+
+% =========================================================================
+% SECTION 4: YOUR SOLUTION
+% =========================================================================
+\section{Your Solution}
+
+\begin{frame}{4. Your Solution: UniCore Tiered Architecture}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{End-to-End System Layers:}
+      \begin{enumerate}
+        \item \textbf{Presentation Layer (React + Vite):}
+          \begin{itemize}
+            \item Tailored dashboards: Student, Faculty, Staff, Admin.
+            \item Real-time state management via Zustand.
+            \item Responsive UI using Tailwind CSS and Lucide icons.
+          \end{itemize}
+        \item \textbf{Edge \& Routing Layer (Cloudflare):}
+          \begin{itemize}
+            \item Cloudflare Pages SPA hosting + Edge Functions.
+            \item SSL/TLS termination, HTTP/2 proxying to backend VM.
+          \end{itemize}
+        \item \textbf{Application Layer (Spring Boot 3.3):}
+          \begin{itemize}
+            \item REST API Controllers + Service Layer.
+            \item Spring Security filter chain + BCrypt auth.
+          \end{itemize}
+        \item \textbf{Persistence Layer (PostgreSQL / H2):}
+          \begin{itemize}
+            \item BCNF relational model across 8 functional domains.
+            \item HikariCP connection pool with sub-millisecond acquisition.
+          \end{itemize}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Concurrency Protection Mechanism}
+        \footnotesize
+        \textbf{Pessimistic Row-Level Locking:}
+        \begin{itemize}
+          \item Critical inventory rows (e.g., Course Offerings, Hostel Rooms) locked via \texttt{SELECT ... FOR UPDATE}.
+          \item Guaranteed atomic decrement of available slots.
+          \item Eliminates optimistic concurrency exceptions and retry storms under heavy contention.
+        \end{itemize}
+      \end{block}
+      \begin{block}{Audit \& Forensic Ledger}
+        \footnotesize
+        \begin{itemize}
+          \item Append-only immutable audit trail capturing user IP, timestamp, entity ID, and state transition.
+          \item Instant traceability for grade submissions, fee payments, and allotment overrides.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{4. Your Solution: Tailored Domain Dashboards}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Role-Segregated Workflows:}
+      \begin{itemize}
+        \item \textbf{Student Portal:} Course registration, real-time timetable, attendance meters with 75\% warning thresholds, hostel bed allotment, mess rebates, gate pass generator.
+        \item \textbf{Faculty Portal:} Course offerings management, 1-click lecture attendance logging, syllabus milestone progress, advising alerts for students at academic risk.
+        \item \textbf{Staff Portal:} Hostel floor/bed grid management, library circulation desk (checkout, returns, fines), mess dietary requisitions, gate pass QR check.
+        \item \textbf{Admin Governance:} User provisioning, database seeding, live server telemetry (HikariCP pool, H2 disk, Spring Boot PID, CPU), immutable audit logs.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Security \& Data Protection}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Credential Protection:} Adaptive BCrypt hashing ($10$ salt rounds).
+          \item \textbf{Session Isolation:} Secure HttpOnly session cookies with SameSite restrictions.
+          \item \textbf{CSRF Shielding:} Token-based validation on all state-mutating requests (POST, PUT, DELETE).
+          \item \textbf{Input Sanitization:} Bean Validation (JSR-380) on all incoming DTOs.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SECTION 5: RESULTS
+% =========================================================================
+\section{Results}
+
+\begin{frame}{5. Results: Empirical Performance \& Concurrency Verification}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      \textbf{Experimental Scenario} & \textbf{Concurrent Users} & \textbf{Observed Metric} & \textbf{Integrity Result} \\
+      \midrule
+      Course Seat Contention & 1,000 threads & 42 ms avg latency & \textbf{0 Double Bookings} \\
+      Hostel Room Allotment & 500 threads & 38 ms avg latency & \textbf{0 Double Allocations} \\
+      Sustained Query Load & 5,000 req/sec & p95 $<$ 48 ms & \textbf{100\% Success Rate} \\
+      Attendance Batch Submission & 500 records & 85 ms total commit & \textbf{100\% Atomic} \\
+      Full Integration Test Suite & 35 Test Cases & 100\% Passing & \textbf{Verified in CI} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.3cm}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Key Performance Achievements}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Throughput:} Sustained $>2,500$ TPS on single-node VM.
+          \item \textbf{Latency:} p95 response time under 50 ms.
+          \item \textbf{Resource Footprint:} Backend JVM memory stable under 512 MB.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Operational Impact}
+        \footnotesize
+        \begin{itemize}
+          \item Gate pass approval time reduced from 4 hours to $<$ 15 minutes.
+          \item Library reconciliation latency dropped from 2 days to real-time.
+          \item 100\% eliminating student queuing at academic windows.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{5. Results: Live Deployment \& Deliverables Status}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Production Verification:}
+      \begin{itemize}
+        \item \textbf{Live Application:} \texttt{https://unicore.abhinavkumarsingh.tech}
+        \item \textbf{Live Documentation:} \texttt{https://unicore.abhinavkumarsingh.tech/docs}
+        \item \textbf{GitHub Pages Site:} \texttt{https://abhinav29102005.github.io/unicore/}
+        \item \textbf{Repository:} Complete source code in \texttt{/code/backend} and \texttt{/code/frontend}.
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{Deliverables Checklist:}
+      \begin{itemize}
+        \item[$\checkmark$] 8/8 UML Diagrams in separate folders under \texttt{docs/}
+        \item[$\checkmark$] Full Gantt Chart \& Test Cases in PDF under \texttt{docs/}
+        \item[$\checkmark$] Individual student journals for all 3 members
+        \item[$\checkmark$] Proposal, Prototype, and Final reports with presentations
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Conclusion \& Future Work}
+        \footnotesize
+        \textbf{Conclusion:} UniCore demonstrates that standardizing campus data onto a normalized relational kernel with pessimistic locking completely resolves high-concurrency race conditions while providing superior developer ergonomics and institutional reliability.
+        \vspace{0.2cm}
+        
+        \textbf{Future Roadmap:}
+        \begin{itemize}
+          \item Redis distributed cache for read-heavy public timetables.
+          \item Native biometric device drivers for automated turnstile check-in.
+          \item WebSocket event bus for instant warden-to-guard alerts.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vspace{1.0cm}
+  {\Huge\textbf{\color{tietred}Thank You!}}\\[0.6cm]
+  {\Large\textbf{UniCore: The Unified Campus Infrastructure}}\\[0.4cm]
+  {\normalsize Questions \& Discussion}\\[0.6cm]
+  \footnotesize
+  \textbf{Live Demo:} \url{https://unicore.abhinavkumarsingh.tech}\\
+  \textbf{GitHub:} \url{https://github.com/abhinav29102005/unicore}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\definecolor{tietred}{RGB}{153,27,27}
+\definecolor{tietdark}{RGB}{127,29,29}
+\definecolor{tietnavy}{RGB}{15,23,42}
+
+\setbeamercolor{palette primary}{bg=tietred,fg=white}
+\setbeamercolor{palette secondary}{bg=tietdark,fg=white}
+\setbeamercolor{palette tertiary}{bg=tietnavy,fg=white}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{structure}{fg=tietred}
+\setbeamercolor{frametitle}{bg=tietred,fg=white}
+\setbeamercolor{block title}{bg=tietred,fg=white}
+\setbeamercolor{block body}{bg=tietred!8,fg=black}
+
+\title[UniCore: Project Proposal Presentation]{\textbf{UniCore: The Unified Campus Infrastructure}}
+\subtitle{Research Proposal -- Problem Definition, Objectives \& Engineering Roadmap}
+\author[A. Rath, M. Kapoor, A. K. Singh]{
+  \textbf{Ankit Rath} (1024030458) \quad 
+  \textbf{Manan Kapoor} (1024030467) \quad 
+  \textbf{Abhinav Kumar Singh} (1024030440)
+}
+\institute[TIET Patiala]{
+  Department of Computer Science \& Engineering\\
+  \textbf{Thapar Institute of Engineering \& Technology, Patiala}\\
+  \vspace{0.2cm}\footnotesize Course: UCS503 -- Software Engineering Project
+}
+\date{Proposal Stage -- August 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Proposal Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Motivation \& Research Gap}
+\begin{frame}{Motivation \& Research Gap}
+  \begin{itemize}
+    \item \textbf{Problem Context:} Large academic campuses run separate, disconnected portals for student registration, hostel allotment, mess billing, library circulation, and examination records.
+    \item \textbf{Core Limitations:}
+      \begin{itemize}
+        \item High data redundancy and inconsistent synchronization across departments.
+        \item Failure under flash-crowd bursts (elective drop/add, room selection).
+        \item Lack of unified Role-Based Access Control (RBAC) and unified audit logs.
+      \end{itemize}
+    \item \textbf{Proposal Thesis:} Replace isolated campus systems with a unified, BCNF-normalized relational core backed by Java Spring Boot and a single React web portal.
+  \end{itemize}
+\end{frame}
+
+\section{SMART Objectives}
+\begin{frame}{Project Objectives (SMART)}
+  \begin{enumerate}
+    \item \textbf{Specific:} Design and implement an 8-schema relational database and full-stack web platform supporting Student, Faculty, Staff, and Admin portals.
+    \item \textbf{Measurable:} Achieve zero double-bookings under 1,000 concurrent threads and $<50$ ms p95 API latency.
+    \item \textbf{Achievable:} Leverage industry-proven Spring Boot 3, PostgreSQL/H2, and React/Tailwind CSS technologies.
+    \item \textbf{Relevant:} Directly solves real operational bottlenecks experienced by 30,000+ students at TIET.
+    \item \textbf{Time-Bound:} Complete proposal, prototype, testing, and production deployment across 14 weeks (August -- November 2026).
+  \end{enumerate}
+\end{frame}
+
+\section{Methodology \& Timeline}
+\begin{frame}{Proposed Engineering Methodology \& Timeline}
+  \begin{columns}
+    \begin{column}{0.52\textwidth}
+      \textbf{Development Lifecycle:}
+      \begin{itemize}
+        \item Iterative Agile-Waterfall hybrid aligned with UCS503 checkpoints.
+        \item Phase 1 (Weeks 1--3): Requirements \& Proposal.
+        \item Phase 2 (Weeks 4--6): BCNF Schema \& 8 UML Diagrams.
+        \item Phase 3 (Weeks 7--9): Prototype Backend \& Concurrency Kernel.
+        \item Phase 4 (Weeks 10--12): Full Frontend Dashboards \& Integration.
+        \item Phase 5 (Weeks 13--14): Load Testing, CI/CD \& Final Report.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Target Stack}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Backend:} Java 17, Spring Boot 3.3, Spring Security
+          \item \textbf{Database:} BCNF Schema (PostgreSQL / H2)
+          \item \textbf{Frontend:} React 18, TypeScript, Tailwind CSS
+          \item \textbf{Deployment:} Azure Cloud VM + Cloudflare Pages
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vspace{1.2cm}
+  {\Huge\textbf{\color{tietred}Thank You!}}\\[0.6cm]
+  {\Large\textbf{UniCore Research Proposal}}\\[0.4cm]
+  \footnotesize
+  Thapar Institute of Engineering \& Technology, Patiala
+\end{frame}
+
+\end{document}
