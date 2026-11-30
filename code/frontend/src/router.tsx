@@ -32,6 +32,8 @@ const RootRedirect = () => {
   }
 };
 
+const basename = typeof window !== 'undefined' && window.location.pathname.startsWith('/unicore') ? '/unicore' : undefined;
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -60,4 +62,4 @@ export const router = createBrowserRouter([
     path: '*',
     element: <Navigate to="/" replace />
   }
-], { basename: '/unicore' });
+], basename ? { basename } : undefined);
