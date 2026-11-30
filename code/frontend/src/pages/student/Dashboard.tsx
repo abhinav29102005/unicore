@@ -139,7 +139,7 @@ export default function StudentDashboard() {
             <div>
               <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-semibold block">Cumulative GPA</span>
               <div className="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
-                {gpa} <span className="text-xs text-[var(--text-muted)] font-normal">/ 4.00</span>
+                {gpa} <span className="text-xs text-[var(--text-muted)] font-normal">/ 10.00</span>
               </div>
             </div>
           </div>

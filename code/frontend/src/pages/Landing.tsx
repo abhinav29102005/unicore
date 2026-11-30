@@ -24,7 +24,7 @@ export default function Landing() {
       title: 'Student Academic Portal',
       subtitle: 'Real-time grade auditing, course registrations, and biometric attendance.',
       metrics: [
-        { label: 'Cumulative GPA', value: '3.88 / 4.00', status: 'Dean\'s Honor List' },
+        { label: 'Cumulative CGPA', value: '8.84 / 10.00', status: 'Dean\'s Honor List' },
         { label: 'Semester Attendance', value: '92.4%', status: 'Compliant (>75%)' },
         { label: 'Completed Credits', value: '88 / 120', status: 'On Track' },
         { label: 'Hostel Residency', value: 'Block B · Rm 304', status: 'Allocated' }
