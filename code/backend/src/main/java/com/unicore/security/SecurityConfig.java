@@ -38,7 +38,7 @@ public class SecurityConfig {
             .csrf(c->c.csrfTokenRepository(csrf))
             .addFilterAfter(new RequestGuard(origin,users),SecurityContextHolderFilter.class)
             .authorizeHttpRequests(a->a
-                .requestMatchers("/api/health","/api/endpoints","/api/auth/csrf","/api/auth/login").permitAll()
+                .requestMatchers("/api/health","/api/endpoints","/api/university/config","/api/auth/csrf","/api/auth/login").permitAll()
                 .requestMatchers("/api/seed","/h2-console/**").denyAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/student/**").hasAnyRole("STUDENT","ADMIN")

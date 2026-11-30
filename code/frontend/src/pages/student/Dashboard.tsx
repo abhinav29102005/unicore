@@ -8,12 +8,14 @@ import {
 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { useUniversityStore } from '../../store/universityStore';
 import { useCampusSyncStore } from '../../store/campusSyncStore';
 import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
 import { Button } from '../../components/ui/Button';
 
 export default function StudentDashboard() {
   const user = useAuthStore(s => s.user);
+  const cgpaScale = useUniversityStore(s => s.cgpaScale);
   const { gatePasses, messRebates, submitGatePass, submitMessRebate, attendanceRecords, hostelRoom, libraryFineAmount } = useCampusSyncStore();
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -139,7 +141,7 @@ export default function StudentDashboard() {
             <div>
               <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-semibold block">Cumulative GPA</span>
               <div className="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
-                {gpa} <span className="text-xs text-[var(--text-muted)] font-normal">/ 10.00</span>
+                {gpa} <span className="text-xs text-[var(--text-muted)] font-normal">/ {cgpaScale}</span>
               </div>
             </div>
           </div>

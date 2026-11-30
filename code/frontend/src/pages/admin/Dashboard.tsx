@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { useUniversityStore } from '../../store/universityStore';
 import { useCampusSyncStore } from '../../store/campusSyncStore';
 import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
 import { EndpointExplorer } from '../../components/api/EndpointExplorer';
@@ -16,6 +17,17 @@ import { Button } from '../../components/ui/Button';
 
 export default function AdminDashboard() {
   const self = useAuthStore(s => s.user);
+  const uni = useUniversityStore();
+  const [uniForm, setUniForm] = useState({
+    universityName: uni.universityName,
+    shortName: uni.shortName,
+    currentSemester: uni.currentSemester,
+    academicYear: uni.academicYear,
+    cgpaScale: uni.cgpaScale,
+    attendanceThreshold: uni.attendanceThreshold,
+    currencyCode: uni.currencyCode,
+    supportEmail: uni.supportEmail,
+  });
   const { syncEvents, logGovernanceEvent } = useCampusSyncStore();
   const [stats, setStats] = useState<any>(null);
   const [users, setUsers] = useState<any[]>([]);
@@ -73,6 +85,19 @@ export default function AdminDashboard() {
   useEffect(() => {
     load();
   }, [page]);
+
+  async function handleSaveUniversityConfig(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    setNotice('');
+    try {
+      await uni.updateConfig(uniForm);
+      logGovernanceEvent(self?.name || 'Admin', 'UNIVERSITY_CONFIG_UPDATED', `${uniForm.shortName} · ${uniForm.currentSemester} · CGPA /${uniForm.cgpaScale}`);
+      setNotice('University configuration saved and applied across all portals.');
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
 
   async function handleSaveProtocol(e: React.FormEvent) {
     e.preventDefault();
@@ -659,6 +684,62 @@ export default function AdminDashboard() {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6"
           >
+            {/* University Identity & Academic Settings */}
+            <div className="p-6 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
+                <div>
+                  <h3 className="font-bold text-base flex items-center gap-2">
+                    <Building2 size={18} className="text-emerald-500" />
+                    <span>University Identity & Academic Settings</span>
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                    Adapt UniCore for any university: institution name, active semester, CGPA scale (10.00 / 4.00), and attendance rule.
+                  </p>
+                </div>
+              </div>
+              <form onSubmit={handleSaveUniversityConfig} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <input
+                  required
+                  placeholder="University Full Name"
+                  value={uniForm.universityName}
+                  onChange={e => setUniForm({ ...uniForm, universityName: e.target.value })}
+                  className="px-3 py-2 text-xs bg-[var(--bg-color)] sm:col-span-2"
+                />
+                <input
+                  required
+                  placeholder="Short Name (e.g. TIET Patiala)"
+                  value={uniForm.shortName}
+                  onChange={e => setUniForm({ ...uniForm, shortName: e.target.value })}
+                  className="px-3 py-2 text-xs bg-[var(--bg-color)]"
+                />
+                <input
+                  required
+                  placeholder="Academic Year (e.g. 2026–27)"
+                  value={uniForm.academicYear}
+                  onChange={e => setUniForm({ ...uniForm, academicYear: e.target.value })}
+                  className="px-3 py-2 text-xs bg-[var(--bg-color)]"
+                />
+                <input
+                  required
+                  placeholder="Current Semester"
+                  value={uniForm.currentSemester}
+                  onChange={e => setUniForm({ ...uniForm, currentSemester: e.target.value })}
+                  className="px-3 py-2 text-xs bg-[var(--bg-color)] sm:col-span-2"
+                />
+                <select
+                  value={uniForm.cgpaScale}
+                  onChange={e => setUniForm({ ...uniForm, cgpaScale: e.target.value })}
+                  className="px-3 py-2 text-xs bg-[var(--bg-color)]"
+                >
+                  <option value="10.00">CGPA Scale: / 10.00</option>
+                  <option value="4.00">GPA Scale: / 4.00</option>
+                </select>
+                <Button type="submit" className="text-xs font-bold">
+                  Save University Config
+                </Button>
+              </form>
+            </div>
+
             {/* Campus Protocols & Policy Engine */}
             <div className="p-6 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-[var(--border-color)]">
