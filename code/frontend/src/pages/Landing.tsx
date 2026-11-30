@@ -11,7 +11,7 @@ import { Button } from '../components/ui/Button';
 
 export default function Landing() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'student' | 'faculty' | 'admin'>('student');
+  const [activeTab, setActiveTab] = useState<'student' | 'faculty' | 'staff' | 'admin'>('student');
   const [isDark, setIsDark] = useState(() => document.body.classList.contains('dark'));
 
   const toggleTheme = () => {
@@ -39,15 +39,30 @@ export default function Landing() {
       title: 'Faculty Course Suite',
       subtitle: 'Roster evaluation, attendance reconciliation, and syllabus distribution.',
       metrics: [
-        { label: 'Teaching Sections', value: '3 Offerings', status: 'Spring 2026' },
+        { label: 'Teaching Sections', value: '3 Offerings', status: 'Fall 2026' },
         { label: 'Total Enrolled', value: '184 Students', status: 'Capacity 96%' },
         { label: 'Attendance Logged', value: '42 Lectures', status: '100% Up to Date' },
         { label: 'Pending Grades', value: '0 Submissions', status: 'All Verified' }
       ],
       sampleFeed: [
-        { title: 'Algorithms Design (CSED204)', desc: 'Midterm grades published to academic registry', time: '25m ago' },
+        { title: 'Software Engineering (UCS503)', desc: 'Lecture attendance synced to student portals', time: '25m ago' },
         { title: 'Department Meeting', desc: 'Curriculum revision review with Dean of Academics', time: '4h ago' },
         { title: 'Attendance Audit', desc: 'Flagged 3 students below 75% threshold warning', time: 'Yesterday' }
+      ]
+    },
+    staff: {
+      title: 'Staff Operations & Logistics Desk',
+      subtitle: 'Hostel bed grids, library circulation, mess rebates, and warden gate pass approvals.',
+      metrics: [
+        { label: 'Hostel Occupancy', value: '84 / 120 Beds', status: 'Block A–C Live' },
+        { label: 'Library Circulation', value: '38 Active Loans', status: 'Fine Guard Active' },
+        { label: 'Mess Rebate Queue', value: '4 Requests', status: 'Ready for Review' },
+        { label: 'Out-Pass Queue', value: '2 Pending', status: 'Synced to Student' }
+      ],
+      sampleFeed: [
+        { title: 'Out-Pass Review (GP-2026-104)', desc: 'Received live request from Student portal for Chandigarh visit', time: '4m ago' },
+        { title: 'Hostel Bed Allotment', desc: 'Allocated Block B Room 304 and synced residency profile', time: '35m ago' },
+        { title: 'Mess Rebate Approved', desc: 'Cleared 6-day hackathon rebate for 1024030440', time: '2h ago' }
       ]
     },
     admin: {
@@ -213,8 +228,8 @@ export default function Landing() {
                 <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
                 <span className="ml-3 text-xs font-mono text-[var(--text-muted)]">unicore://campus.live.session</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-gray-200/60 dark:bg-slate-800 p-1 rounded-xl">
-                {(['student', 'faculty', 'admin'] as const).map(tab => (
+              <div className="flex items-center gap-1.5 bg-gray-200/60 dark:bg-slate-800 p-1 rounded-xl overflow-x-auto">
+                {(['student', 'faculty', 'staff', 'admin'] as const).map(tab => (
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
@@ -282,6 +297,61 @@ export default function Landing() {
               </AnimatePresence>
             </div>
           </motion.div>
+        </section>
+
+        {/* Cross-Role Synchronization Section */}
+        <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+          <div className="p-8 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-color)] space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-500">Unified Campus Sync Bus</span>
+                <h2 className="text-2xl lg:text-3xl font-bold tracking-tight mt-1">Four Specialized Roles, One Synchronized Core</h2>
+              </div>
+              <Button onClick={() => navigate('/sign')} className="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold px-5 h-10 shrink-0">
+                Test Live Role Sync <ArrowRight size={14} className="ml-1.5" />
+              </Button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  role: 'Student',
+                  color: 'text-blue-500 bg-blue-500/10 border-blue-500/20',
+                  flow: 'Submits Gate Passes & Mess Rebates; views live attendance & hostel room.',
+                  sync: 'Syncs with Staff & Faculty'
+                },
+                {
+                  role: 'Faculty',
+                  color: 'text-violet-500 bg-violet-500/10 border-violet-500/20',
+                  flow: 'Logs lecture attendance, syllabus progress, and student advising alerts.',
+                  sync: 'Updates Student Meters & Admin Audit'
+                },
+                {
+                  role: 'Staff',
+                  color: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
+                  flow: 'Approves Gate Passes & Mess Rebates; manages Hostel beds & Library fines.',
+                  sync: 'Clears Student Holds & Logs Audit'
+                },
+                {
+                  role: 'Admin',
+                  color: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
+                  flow: 'Provisions accounts, monitors VM telemetry, and audits all cross-role events.',
+                  sync: 'Observes All Campus Roles'
+                }
+              ].map(item => (
+                <div key={item.role} className="p-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] flex flex-col justify-between gap-3">
+                  <div>
+                    <span className={`inline-block px-2.5 py-0.5 rounded-md border text-xs font-bold mb-3 ${item.color}`}>
+                      {item.role}
+                    </span>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">{item.flow}</p>
+                  </div>
+                  <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 pt-2 border-t border-[var(--border-color)]/60">
+                    {item.sync}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Feature Highlights Grid */}

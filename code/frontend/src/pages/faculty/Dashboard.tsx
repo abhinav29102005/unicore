@@ -8,10 +8,13 @@ import {
 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { useCampusSyncStore } from '../../store/campusSyncStore';
+import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
 import { Button } from '../../components/ui/Button';
 
 export default function FacultyDashboard() {
   const user = useAuthStore(s => s.user);
+  const markCourseAttendance = useCampusSyncStore(s => s.markCourseAttendance);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'courses' | 'attendance' | 'curriculum' | 'advising'>('courses');
@@ -61,6 +64,7 @@ export default function FacultyDashboard() {
   };
 
   const handleSaveAttendance = () => {
+    markCourseAttendance(selectedOfferingCode || 'UCS503', true, user?.name || 'Faculty Instructor');
     setAttendanceSaved(true);
     setTimeout(() => setAttendanceSaved(false), 3000);
   };
@@ -180,6 +184,9 @@ export default function FacultyDashboard() {
           <span className="text-xs text-[var(--text-muted)] mt-1 block">&lt;75% Threshold</span>
         </div>
       </motion.div>
+
+      {/* Live Cross-Role Sync Bus */}
+      <RoleSyncFeed currentRole="Faculty" />
 
       {/* Domain Navigation Tabs */}
       <div className="flex items-center gap-2 border-b border-[var(--border-color)] pb-3 overflow-x-auto scrollbar-none">

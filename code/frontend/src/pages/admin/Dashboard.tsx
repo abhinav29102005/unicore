@@ -9,10 +9,13 @@ import {
 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { useCampusSyncStore } from '../../store/campusSyncStore';
+import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
 import { Button } from '../../components/ui/Button';
 
 export default function AdminDashboard() {
   const self = useAuthStore(s => s.user);
+  const { syncEvents, logGovernanceEvent } = useCampusSyncStore();
   const [stats, setStats] = useState<any>(null);
   const [users, setUsers] = useState<any[]>([]);
   const [catalog, setCatalog] = useState<any>({ departments: [], programs: [] });
@@ -274,6 +277,9 @@ export default function AdminDashboard() {
           </div>
         </motion.div>
       )}
+
+      {/* Live Cross-Role Sync Bus */}
+      <RoleSyncFeed currentRole="Admin" />
 
       {/* Admin Navigation Tabs */}
       <div className="flex items-center gap-2 border-b border-[var(--border-color)] pb-3 overflow-x-auto scrollbar-none">

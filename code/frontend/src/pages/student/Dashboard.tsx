@@ -8,10 +8,13 @@ import {
 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { useCampusSyncStore } from '../../store/campusSyncStore';
+import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
 import { Button } from '../../components/ui/Button';
 
 export default function StudentDashboard() {
   const user = useAuthStore(s => s.user);
+  const { gatePasses, messRebates, submitGatePass, submitMessRebate, attendanceRecords, hostelRoom, libraryFineAmount } = useCampusSyncStore();
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'academics' | 'attendance' | 'campus'>('academics');
@@ -34,11 +37,19 @@ export default function StudentDashboard() {
 
   const handleGatePassSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    submitGatePass({
+      studentName: user?.name || 'Aarav Sharma',
+      rollNo: user?.rollNo || '1024030440',
+      destination: gatePassDestination,
+      reason: gatePassReason,
+      outDate: '2026-12-05 16:00',
+      inDate: '2026-12-07 20:00'
+    });
     setGatePassSubmitted(true);
     setTimeout(() => {
       setIsGatePassOpen(false);
       setGatePassSubmitted(false);
-    }, 2000);
+    }, 1200);
   };
 
   if (error) {
@@ -180,6 +191,9 @@ export default function StudentDashboard() {
           </span>
         </div>
       </motion.div>
+
+      {/* Live Cross-Role Sync Bus */}
+      <RoleSyncFeed currentRole="Student" />
 
       {/* Navigation Tabs */}
       <div className="flex items-center gap-2 border-b border-[var(--border-color)] pb-3 overflow-x-auto scrollbar-none">
@@ -370,7 +384,7 @@ export default function StudentDashboard() {
                 </div>
                 <div className="flex justify-between py-2 border-b border-[var(--border-color)]">
                   <span className="text-[var(--text-muted)]">Room & Bed Identifier:</span>
-                  <span className="font-semibold">Room {hostel?.room_number || '204'} • Bed 1</span>
+                  <span className="font-semibold">{hostel?.room_number ? `Room ${hostel.room_number} • Bed 1` : hostelRoom}</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-[var(--border-color)]">
                   <span className="text-[var(--text-muted)]">Warden on Duty:</span>

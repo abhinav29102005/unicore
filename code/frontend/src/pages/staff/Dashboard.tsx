@@ -8,9 +8,17 @@ import {
   Coffee, AlertTriangle, Key, ExternalLink, RefreshCw
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { useCampusSyncStore } from '../../store/campusSyncStore';
+import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
 import { Button } from '../../components/ui/Button';
 
 export default function StaffDashboard() {
+  const {
+    gatePasses: syncedPasses,
+    messRebates: syncedRebates,
+    reviewGatePass,
+    reviewMessRebate
+  } = useCampusSyncStore();
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'hostel' | 'library' | 'dining' | 'passes'>('hostel');
@@ -66,10 +74,12 @@ export default function StaffDashboard() {
 
   const handleGatePassAction = (id: string, action: 'Approved' | 'Rejected') => {
     setGatePasses(prev => prev.map(p => p.id === id ? { ...p, status: action } : p));
+    reviewGatePass(id, action, 'Operations Officer (Warden)');
   };
 
   const handleRebateAction = (id: string, action: 'Approved' | 'Rejected') => {
     setMessRebates(prev => prev.map(r => r.id === id ? { ...r, status: action } : r));
+    reviewMessRebate(id, action, 'Operations Officer (Mess)');
   };
 
   if (error) {
@@ -178,6 +188,9 @@ export default function StaffDashboard() {
           <span className="text-xs text-[var(--text-muted)] mt-1 block">19:30 – 22:00 IST</span>
         </div>
       </motion.div>
+
+      {/* Live Cross-Role Sync Bus */}
+      <RoleSyncFeed currentRole="Staff" />
 
       {/* Domain Navigation Tabs */}
       <div className="flex items-center gap-2 border-b border-[var(--border-color)] pb-3 overflow-x-auto scrollbar-none">
