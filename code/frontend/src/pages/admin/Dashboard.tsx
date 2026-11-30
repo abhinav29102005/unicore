@@ -19,6 +19,8 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<any>(null);
   const [users, setUsers] = useState<any[]>([]);
   const [catalog, setCatalog] = useState<any>({ departments: [], programs: [] });
+  const [protocols, setProtocols] = useState<any[]>([]);
+  const [protoForm, setProtoForm] = useState({ code: '', title: '', value: '', unit: '', domain: 'Academics' });
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
   const [totalUsers, setTotalUsers] = useState(0);
@@ -50,16 +52,18 @@ export default function AdminDashboard() {
 
   async function load() {
     try {
-      const [s, u, c] = await Promise.all([
+      const [s, u, c, p] = await Promise.all([
         api('/admin/stats').catch(() => ({ total_students: 148, total_faculty: 12, hostel_occupancy: 84, hostel_capacity: 120, active_issues: 38, unpaid_fines: 4 })),
         api(`/admin/users?page=${page}&limit=25`).catch(() => ({ users: [], pagination: { pages: 1, total: 0 } })),
-        api('/catalog').catch(() => ({ departments: [], programs: [] }))
+        api('/catalog').catch(() => ({ departments: [], programs: [] })),
+        api('/protocols').catch(() => [])
       ]);
       setStats(s);
       setUsers(u.users || []);
       setPages(u.pagination?.pages || 1);
       setTotalUsers(u.pagination?.total || (u.users ? u.users.length : 0));
       setCatalog(c || { departments: [], programs: [] });
+      setProtocols(Array.isArray(p) ? p : []);
     } catch (x) {
       setError((x as Error).message);
     }
@@ -68,6 +72,27 @@ export default function AdminDashboard() {
   useEffect(() => {
     load();
   }, [page]);
+
+  async function handleSaveProtocol(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    setNotice('');
+    try {
+      const saved = await api('/admin/protocols', {
+        method: 'POST',
+        body: JSON.stringify(protoForm)
+      });
+      setProtocols(prev => {
+        const exists = prev.some(x => x.code === saved.code);
+        return exists ? prev.map(x => x.code === saved.code ? saved : x) : [saved, ...prev];
+      });
+      logGovernanceEvent(self?.name || 'Admin', 'PROTOCOL_UPDATED', `${saved.code} = ${saved.protocolValue} ${saved.unit}`);
+      setNotice(`Protocol ${saved.code} saved to server database.`);
+      setProtoForm({ code: '', title: '', value: '', unit: '', domain: 'Academics' });
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
 
   async function handleAction(id: string, kind: 'disable' | 'reset-password') {
     setError('');
@@ -633,6 +658,74 @@ export default function AdminDashboard() {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6"
           >
+            {/* Campus Protocols & Policy Engine */}
+            <div className="p-6 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-[var(--border-color)]">
+                <div>
+                  <h3 className="font-bold text-base flex items-center gap-2">
+                    <Sliders size={18} className="text-emerald-500" />
+                    <span>Campus Protocols & Institutional Policies (Live DB)</span>
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">Edit or create active university thresholds persisted in the Spring Boot database.</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {protocols.map(p => (
+                  <div key={p.id || p.code} className="p-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] flex flex-col justify-between gap-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[11px] font-bold text-emerald-500">{p.code}</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--surface-color)] border border-[var(--border-color)] text-[var(--text-muted)]">{p.domain}</span>
+                    </div>
+                    <div className="text-xs font-semibold">{p.title}</div>
+                    <div className="flex items-center justify-between pt-2 border-t border-[var(--border-color)]/60">
+                      <span className="text-base font-extrabold">{p.protocolValue} <span className="text-xs font-normal text-[var(--text-muted)]">{p.unit}</span></span>
+                      <button
+                        type="button"
+                        onClick={() => setProtoForm({ code: p.code, title: p.title, value: p.protocolValue, unit: p.unit || '', domain: p.domain || 'Governance' })}
+                        className="text-xs font-semibold text-emerald-500 hover:underline"
+                      >
+                        Edit
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <form onSubmit={handleSaveProtocol} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 pt-3 border-t border-[var(--border-color)]">
+                <input
+                  required
+                  placeholder="Code (e.g. MIN_ATTENDANCE_PCT)"
+                  value={protoForm.code}
+                  onChange={e => setProtoForm({ ...protoForm, code: e.target.value })}
+                  className="px-3 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] text-xs font-mono"
+                />
+                <input
+                  required
+                  placeholder="Policy Title"
+                  value={protoForm.title}
+                  onChange={e => setProtoForm({ ...protoForm, title: e.target.value })}
+                  className="px-3 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] text-xs lg:col-span-2"
+                />
+                <input
+                  required
+                  placeholder="Value (e.g. 75)"
+                  value={protoForm.value}
+                  onChange={e => setProtoForm({ ...protoForm, value: e.target.value })}
+                  className="px-3 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] text-xs"
+                />
+                <input
+                  placeholder="Unit (%, INR, IST)"
+                  value={protoForm.unit}
+                  onChange={e => setProtoForm({ ...protoForm, unit: e.target.value })}
+                  className="px-3 py-2 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] text-xs"
+                />
+                <Button type="submit" className="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold">
+                  Save Protocol
+                </Button>
+              </form>
+            </div>
+
             <div className="grid md:grid-cols-2 gap-6">
               {/* Academic Departments */}
               <div className="p-6 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">

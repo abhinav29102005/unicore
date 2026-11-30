@@ -37,14 +37,21 @@ export default function StudentDashboard() {
 
   const handleGatePassSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    submitGatePass({
+    const payload = {
       studentName: user?.name || 'Aarav Sharma',
       rollNo: user?.rollNo || '1024030440',
       destination: gatePassDestination,
       reason: gatePassReason,
       outDate: '2026-12-05 16:00',
       inDate: '2026-12-07 20:00'
-    });
+    };
+    submitGatePass(payload);
+    if (user?.rollNo) {
+      api(`/student/${encodeURIComponent(user.rollNo)}/gate-pass`, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
     setGatePassSubmitted(true);
     setTimeout(() => {
       setIsGatePassOpen(false);

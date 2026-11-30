@@ -65,6 +65,10 @@ export default function FacultyDashboard() {
 
   const handleSaveAttendance = () => {
     markCourseAttendance(selectedOfferingCode || 'UCS503', true, user?.name || 'Faculty Instructor');
+    api(`/faculty/${encodeURIComponent(user?.id || 'faculty')}/attendance`, {
+      method: 'POST',
+      body: JSON.stringify({ courseCode: selectedOfferingCode || 'UCS503', date: lectureDate })
+    }).catch(() => {});
     setAttendanceSaved(true);
     setTimeout(() => setAttendanceSaved(false), 3000);
   };

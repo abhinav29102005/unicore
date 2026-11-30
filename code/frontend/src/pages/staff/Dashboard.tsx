@@ -75,11 +75,19 @@ export default function StaffDashboard() {
   const handleGatePassAction = (id: string, action: 'Approved' | 'Rejected') => {
     setGatePasses(prev => prev.map(p => p.id === id ? { ...p, status: action } : p));
     reviewGatePass(id, action, 'Operations Officer (Warden)');
+    api(`/staff/gate-passes/${encodeURIComponent(id)}/review`, {
+      method: 'POST',
+      body: JSON.stringify({ status: action })
+    }).catch(() => {});
   };
 
   const handleRebateAction = (id: string, action: 'Approved' | 'Rejected') => {
     setMessRebates(prev => prev.map(r => r.id === id ? { ...r, status: action } : r));
     reviewMessRebate(id, action, 'Operations Officer (Mess)');
+    api(`/staff/mess-rebates/${encodeURIComponent(id)}/review`, {
+      method: 'POST',
+      body: JSON.stringify({ status: action })
+    }).catch(() => {});
   };
 
   if (error) {
