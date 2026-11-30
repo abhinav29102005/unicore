@@ -78,7 +78,7 @@ const DOCUMENTS_DATA = {
     ],
     markdownFile: "IMPLEMENTATION_AUDIT.md",
     latexFile: "implementation_audit.tex",
-    pdfFile: "./pdfs/project_proposal.pdf",
+    pdfFile: "./pdfs/UniCore_Research_Proposal.pdf",
     pdfFileName: "implementation_audit.pdf",
     sections: [
       { id: "audit-summary", title: "1. Executive Summary" },
@@ -99,7 +99,7 @@ const DOCUMENTS_DATA = {
     ],
     markdownFile: "DATABASE_SCHEMA.md",
     latexFile: "database_schema.tex",
-    pdfFile: "./pdfs/project_proposal.pdf",
+    pdfFile: "./pdfs/UniCore_Research_Proposal.pdf",
     pdfFileName: "database_schema.pdf",
     sections: [
       { id: "schema-overview", title: "1. Normalization & Isolation" },
@@ -120,7 +120,7 @@ const DOCUMENTS_DATA = {
     ],
     markdownFile: "API_REFERENCE.md",
     latexFile: "api_reference.tex",
-    pdfFile: "./pdfs/project_proposal.pdf",
+    pdfFile: "./pdfs/UniCore_Research_Proposal.pdf",
     pdfFileName: "api_reference.pdf",
     sections: [
       { id: "api-auth", title: "1. Authentication & CSRF" },
