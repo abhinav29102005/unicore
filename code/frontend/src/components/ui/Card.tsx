@@ -8,7 +8,13 @@ export function cn(...inputs: ClassValue[]) {
 
 export function Card({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn('bg-[var(--surface-color)] rounded-xl border border-[var(--border-color)] shadow-sm', className)} {...props}>
+    <div
+      className={cn(
+        'bg-[var(--surface-color)] rounded-[2px] border-2 border-[var(--border-color)] shadow-[var(--brutal-shadow)]',
+        className
+      )}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -24,7 +30,7 @@ export function CardHeader({ className, children, ...props }: React.HTMLAttribut
 
 export function CardTitle({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h3 className={cn('font-semibold leading-none tracking-tight', className)} {...props}>
+    <h3 className={cn('font-bold leading-none tracking-tight', className)} {...props}>
       {children}
     </h3>
   );

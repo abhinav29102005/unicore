@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #10b981;
-  --color-primary-dark: #059669;
-  --color-secondary: #3b82f6;
-  
-  --color-background-light: #ffffff;
-  --color-surface-light: #f3f4f6;
-  --color-text-light: #111827;
-  --color-text-muted-light: #6b7280;
+  --color-primary: #00e572;
+  --color-primary-dark: #00c45f;
+  --color-secondary: #faff00;
+  --color-danger: #ff3366;
 
-  --color-background-dark: #0f172a;
-  --color-surface-dark: #1e293b;
-  --color-text-dark: #f8fafc;
-  --color-text-muted-dark: #94a3b8;
+  --color-background-light: #fffdf5;
+  --color-surface-light: #ffffff;
+  --color-text-light: #09090b;
+  --color-text-muted-light: #3f3f46;
+
+  --color-background-dark: #0b0b0e;
+  --color-surface-dark: #16161d;
+  --color-text-dark: #f4f4f5;
+  --color-text-muted-dark: #a1a1aa;
 }
 
 @layer base {
@@ -22,7 +23,12 @@
     --surface-color: var(--color-surface-light);
     --text-color: var(--color-text-light);
     --text-muted: var(--color-text-muted-light);
-    --border-color: #e5e7eb;
+    --border-color: #09090b;
+    --brutal-shadow: 4px 4px 0px 0px #09090b;
+    --brutal-shadow-sm: 2px 2px 0px 0px #09090b;
+    --brutal-shadow-lg: 6px 6px 0px 0px #09090b;
+    --brutal-accent: #faff00;
+    --brutal-ink-on-primary: #09090b;
   }
 
   .dark {
@@ -30,12 +36,84 @@
     --surface-color: var(--color-surface-dark);
     --text-color: var(--color-text-dark);
     --text-muted: var(--color-text-muted-dark);
-    --border-color: #334155;
+    --border-color: #f4f4f5;
+    --brutal-shadow: 4px 4px 0px 0px #00e572;
+    --brutal-shadow-sm: 2px 2px 0px 0px #00e572;
+    --brutal-shadow-lg: 6px 6px 0px 0px #00e572;
+    --brutal-accent: #faff00;
+    --brutal-ink-on-primary: #09090b;
   }
 
   body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    background-image: radial-gradient(color-mix(in srgb, var(--border-color) 16%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* ============================================================================
+ * NEO-BRUTALIST UI OVERRIDES (LIGHT & DARK MODE)
+ * Sharp corners, bold 2px ink borders, zero-blur hard offset shadows
+ * ============================================================================ */
+@layer utilities {
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl {
+    border-radius: 2px !important;
+  }
+
+  .border {
+    border-width: 2px !important;
+    border-color: var(--border-color);
+  }
+
+  .shadow-sm {
+    box-shadow: var(--brutal-shadow-sm) !important;
+  }
+
+  .shadow,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: var(--brutal-shadow) !important;
+  }
+
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: var(--brutal-shadow-lg) !important;
+  }
+
+  /* High-contrast brutalist emerald CTA buttons */
+  .bg-emerald-500 {
+    background-color: #00e572 !important;
+    color: #09090b !important;
+    border: 2px solid var(--border-color) !important;
+    box-shadow: var(--brutal-shadow-sm) !important;
+    font-weight: 700 !important;
+  }
+
+  .bg-emerald-500:hover {
+    background-color: #faff00 !important;
+    color: #09090b !important;
+  }
+
+  /* Brutalist inputs */
+  input, select, textarea {
+    border-width: 2px !important;
+    border-color: var(--border-color) !important;
+    border-radius: 2px !important;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none !important;
+    box-shadow: var(--brutal-shadow-sm) !important;
   }
 }
