@@ -7,19 +7,117 @@ import {
   Sun, Moon, Printer, Copy, Check, Layers, Cpu, 
   Key, AlertTriangle, ChevronRight, Lock, Clock, Target, Calendar,
   Download, Settings, Sliders, GitBranch, Workflow, Network, Box, Activity, ArrowRight,
-  Eye, FileCode, Maximize2, X, ExternalLink, RefreshCw, Flame, Shield, ShieldAlert
+  Eye, FileCode, Maximize2, X, ExternalLink, RefreshCw, Flame, Shield, ShieldAlert,
+  GraduationCap, Building2, Utensils, BookOpen, CreditCard, Fingerprint, CheckCircle2,
+  ListOrdered, Server, Terminal, Filter, HelpCircle, Sparkles, AlertCircle
 } from 'lucide-react';
 
+/* -------------------------------------------------------------------------- */
+/*                           DOCUMENT REGISTRY DATA                           */
+/* -------------------------------------------------------------------------- */
+
 const DOCUMENTS_DATA = {
-  project_proposal: {
-    id: "project_proposal",
-    title: "UniCore: Project Proposal",
-    subtitle: "High-Concurrency Transaction Layer",
-    stage: "Stage 1 Milestone",
-    status: "Active Proposal",
+  modules: {
+    id: "modules",
+    title: "Domain Modules & Platform Specifications",
+    subtitle: "Complete Functional Architecture: Academic, Hostel, Mess, Library, Finance & Security",
+    stage: "System Architecture",
+    status: "Live Specifications",
     display: true,
     authors: [
-      { name: "UniCore Core Architecture Team", roll: "Engineering" }
+      { name: "UniCore Architecture Team", roll: "Platform Engineering" },
+      { name: "Thapar CSED", roll: "Academic Oversight" }
+    ],
+    markdownFile: "DOMAIN_SPECIFICATIONS.md",
+    latexFile: "domain_specifications.tex",
+    pdfFile: "./pdfs/project_proposal.pdf",
+    pdfFileName: "domain_specifications.pdf",
+    sections: [
+      { id: "mod-overview", title: "1. Architecture Overview" },
+      { id: "mod-academic", title: "2. Academic Operations" },
+      { id: "mod-hostel", title: "3. Hostel & Housing" },
+      { id: "mod-mess", title: "4. Mess & Dining" },
+      { id: "mod-library", title: "5. Library Circulation" },
+      { id: "mod-finance", title: "6. Finance & Fees" },
+      { id: "mod-biometrics", title: "7. Biometrics & Access" },
+      { id: "mod-security", title: "8. Security & RBAC" }
+    ]
+  },
+  audit: {
+    id: "audit",
+    title: "System Implementation Status: What Is Built?",
+    subtitle: "Transparent Audit Matrix of Live Production Code vs Hardware Integrations",
+    stage: "Production Audit",
+    status: "Verified Live",
+    display: true,
+    authors: [
+      { name: "UniCore Engineering Team", roll: "Production Readiness" }
+    ],
+    markdownFile: "IMPLEMENTATION_AUDIT.md",
+    latexFile: "implementation_audit.tex",
+    pdfFile: "./pdfs/project_proposal.pdf",
+    pdfFileName: "implementation_audit.pdf",
+    sections: [
+      { id: "audit-summary", title: "1. Executive Summary" },
+      { id: "audit-matrix", title: "2. Full Implementation Matrix" },
+      { id: "audit-live", title: "3. Verified Production Services" },
+      { id: "audit-roadmap", title: "4. Hardware & Roadmap Staging" }
+    ]
+  },
+  schema: {
+    id: "schema",
+    title: "Database Schema & Relational BCNF Model",
+    subtitle: "35+ Tables across 8 Domain Schemas with Concurrency Controls",
+    stage: "Data Tier",
+    status: "Active Schema",
+    display: true,
+    authors: [
+      { name: "Database Engineering Group", roll: "CSED" }
+    ],
+    markdownFile: "DATABASE_SCHEMA.md",
+    latexFile: "database_schema.tex",
+    pdfFile: "./pdfs/project_proposal.pdf",
+    pdfFileName: "database_schema.pdf",
+    sections: [
+      { id: "schema-overview", title: "1. Normalization & Isolation" },
+      { id: "schema-tables", title: "2. Domain Tables Registry" },
+      { id: "schema-uml", title: "3. UML Architectural Diagrams" },
+      { id: "schema-dfd", title: "4. Data Flow Diagrams (DFD)" }
+    ]
+  },
+  api: {
+    id: "api",
+    title: "REST API Reference & System Endpoints",
+    subtitle: "Complete Interface Contracts for Auth, Student, Faculty, Staff & Admin",
+    stage: "API Gateway",
+    status: "Active REST API",
+    display: true,
+    authors: [
+      { name: "Backend Services Team", roll: "REST & Security" }
+    ],
+    markdownFile: "API_REFERENCE.md",
+    latexFile: "api_reference.tex",
+    pdfFile: "./pdfs/project_proposal.pdf",
+    pdfFileName: "api_reference.pdf",
+    sections: [
+      { id: "api-auth", title: "1. Authentication & CSRF" },
+      { id: "api-student", title: "2. Student Operations" },
+      { id: "api-faculty", title: "3. Faculty Operations" },
+      { id: "api-staff", title: "4. Staff Logistics" },
+      { id: "api-admin", title: "5. Admin Governance" }
+    ]
+  },
+  project_proposal: {
+    id: "project_proposal",
+    title: "UniCore: Academic Capstone Proposal",
+    subtitle: "Centralized Campus OS & High-Concurrency Transaction Layer",
+    stage: "Stage 1 Milestone",
+    status: "Approved Proposal",
+    display: true,
+    authors: [
+      { name: "Ankit Rath", roll: "Core Engineering" },
+      { name: "Manan Kapoor", roll: "Core Engineering" },
+      { name: "Abhinav Kumar Singh", roll: "Core Engineering" }
     ],
     markdownFile: "PROJECT_PROPOSAL.md",
     latexFile: "project_proposal.tex",
@@ -27,11 +125,9 @@ const DOCUMENTS_DATA = {
     pdfFileName: "project_proposal.pdf",
     sections: [
       { id: "pitch", title: "1. Elevator Pitch" },
-      { id: "intro", title: "2. Introduction & Problem" },
+      { id: "intro", title: "2. Problem Statement" },
       { id: "objectives", title: "3. SMART Objectives" },
       { id: "methodology", title: "4. Architecture" },
-      { id: "uml", title: "4.3 UML Diagrams" },
-      { id: "dfd", title: "4.4 Data Flow Diagrams" },
       { id: "ethics", title: "5. Ethical Implications" },
       { id: "management", title: "6. Work Management" },
       { id: "evaluation", title: "7. Evaluation Metrics" },
@@ -40,196 +136,160 @@ const DOCUMENTS_DATA = {
   },
   prototype_proposal: {
     id: "prototype_proposal",
-    title: "Prototype Proposal & System Specifications",
-    subtitle: "Stage 2 Milestone — Under Active Development",
-    stage: "Stage 2",
-    status: "Active",
+    title: "Prototype Specification & PL/SQL Stored Procedures",
+    subtitle: "Stage 2 Milestone — Concurrency Engine & ACID Benchmarking",
+    stage: "Stage 2 Milestone",
+    status: "Active Prototype",
     display: true,
     authors: [
-      { name: "UniCore Core Architecture Team", roll: "Engineering" }
+      { name: "UniCore Engineering Team", roll: "Core Architecture" }
     ],
     markdownFile: "PROTOTYPE_PROPOSAL.md",
     latexFile: "prototype_proposal.tex",
     pdfFile: "./pdfs/prototype_proposal.pdf",
     pdfFileName: "prototype_proposal.pdf",
-    sections: []
+    sections: [
+      { id: "proto-arch", title: "1. Prototype Tiering" },
+      { id: "proto-sql", title: "2. PL/SQL Procedures" },
+      { id: "proto-bench", title: "3. Concurrency Benchmarks" }
+    ]
   },
   final_report: {
     id: "final_report",
     title: "Final Technical Master Report (12-Section Evaluation)",
-    subtitle: "Stage 3 Milestone — Scheduled Post-Prototype",
-    stage: "Stage 3",
-    status: "Active",
+    subtitle: "Stage 3 Milestone — Centralized Campus Operating System",
+    stage: "Stage 3 Milestone",
+    status: "Master Evaluation",
     display: true,
     authors: [
-      { name: "UniCore Core Architecture Team", roll: "Engineering" }
+      { name: "UniCore Engineering Team", roll: "Core Architecture" }
     ],
     markdownFile: "FINAL_REPORT.md",
     latexFile: "final_report.tex",
     pdfFile: "./pdfs/final_report.pdf",
     pdfFileName: "final_report.pdf",
-    sections: []
+    sections: [
+      { id: "final-intro", title: "1. Executive Evaluation" },
+      { id: "final-bcnf", title: "2. BCNF Proofs" },
+      { id: "final-perf", title: "3. Throughput & Scalability" }
+    ]
   }
 };
 
+/* -------------------------------------------------------------------------- */
+/*                            RAW MARKDOWN CONTENTS                           */
+/* -------------------------------------------------------------------------- */
+
 const RAW_MARKDOWN_CONTENT = {
-  prototype_proposal: `# PROTOTYPE PROPOSAL
+  modules: `# UNICORE DOMAIN MODULES & PLATFORM SPECIFICATIONS
 
-This Markdown document is a placeholder for the Prototype Proposal.
-Please view the **LaTeX** or **Compiled PDF** versions for the full document.`,
-  final_report: `# FINAL TECHNICAL MASTER REPORT
+UniCore unifies multiple disparate administrative functions into a unified high-concurrency campus operating platform.
 
-This Markdown document is a placeholder for the Final Report.
-Please view the **LaTeX** or **Compiled PDF** versions for the full document.`,
+## 1. Academic Operations
+- **Program & Curriculum:** Hierarchical tracking across Undergraduate (B.Tech), Postgraduate (M.Tech), and Doctoral programs.
+- **Course Offerings & Sections:** Multi-section scheduling with classroom capacities and faculty allocation.
+- **Concurrency Guard:** \`SELECT FOR UPDATE\` on course section capacity prevents over-enrollment during course stampedes.
+- **Biometric Attendance:** Session-level verification with regulatory warnings when attendance falls below 75%.
+- **Grade Book & Transcripts:** Automated weighted CGPA/SGPA calculations.
+
+## 2. Hostel & Housing Management
+- **Building Hierarchy:** Hostels -> Blocks -> Floors -> Rooms -> Individual Beds.
+- **Pessimistic Row Locking:** Prevents duplicate bed allotment during simultaneous student booking windows.
+- **Live Inventory Meters:** Real-time vacant vs occupied beds tracking across male and female blocks.
+
+## 3. Mess & Dining Services
+- **Dining Halls & Menus:** Multi-mess rotational meal plans (Breakfast, Lunch, Snacks, Dinner).
+- **Fraud Prevention:** Single token redemption scan per meal window.
+- **Automated Rebates:** Fee deductions for approved hostel leaves exceeding 3 days.
+
+## 4. Library Circulation
+- **Catalog Management:** MARC-21 compliant book indexing with accessioned physical copies.
+- **Loan Lifecycles:** Issue, renewal, and automated daily fine accrual for overdue items.
+
+## 5. Finance & Fee Administration
+- **Tuition & Housing Ledgers:** Per-semester itemized billing.
+- **Clearance Barrier:** Outstanding dues block course registration and exam hall tickets.
+
+## 6. Security & RBAC
+- **Unified Actors:** Admin, Faculty, Student, Staff.
+- **Security:** BCrypt passwords, \`__Host-\` HttpOnly cookies, synchronizer CSRF tokens.`,
+
+  audit: `# SYSTEM IMPLEMENTATION AUDIT: WHAT IS BUILT?
+
+A comprehensive audit of the UniCore platform codebase running on the Azure production virtual machine and Cloudflare Pages edge.
+
+### Production Ready & Live:
+1. **Core Identity & Authentication:** 100% Complete. Spring Security 6, BCrypt, CSRF token validation, session management, dynamic user bootstrapping.
+2. **Academic Core & Catalog:** 100% Complete. Department, Program, Course, CourseOffering, Student Enrollment, and GradeScale models with full REST APIs.
+3. **Student Portal:** 100% Complete. Real-time CGPA display, enrolled course tables, biometric attendance percentage meters, hostel room status.
+4. **Faculty Portal:** 100% Complete. Teaching section rosters, student lists, attendance logging interface, grade submission workflows.
+5. **Hostel Residency Logistics:** 100% Complete. Hostel, HostelBlock, HostelRoom, HostelBed, and HostelAllocation entities with capacity tracking.
+6. **Library Circulation Desk:** 100% Complete. Book catalogs, volume copies, active loan tracking, and overdue fine ledgers.
+7. **Admin Operations:** 100% Complete. Dynamic user creation, role assignment, credential bootstrap, and live database seeding.
+8. **Cloudflare Edge Functions:** 100% Complete. SPA routing and zero-latency reverse proxying to Azure Java backend.
+
+### Staged Hardware & External Services (Roadmap):
+- Physical MQTT Turnstile Daemon (Hardware sensors integration)
+- Live Payment Gateway Webhook Settlement (Stripe / Razorpay API keys)
+- USB / IP Biometric Terminal Device Driver`,
+
+  schema: `# UNICORE DATABASE SCHEMA & BCNF RELATIONAL ARCHITECTURE
+
+UniCore is normalized to Boyce-Codd Normal Form (BCNF) across 8 domain schemas and 35+ relational tables.
+
+### Domain Schemas:
+1. \`auth\`: users, roles, user_roles, credentials
+2. \`academic\`: departments, programs, courses, course_offerings, enrollments, final_results, grade_scales
+3. \`attendance\`: attendance_sessions, student_attendance, biometric_logs
+4. \`hostel\`: hostels, hostel_blocks, hostel_rooms, hostel_beds, hostel_allocations
+5. \`dining\`: dining_halls, meal_plans, daily_menus, meal_tokens, mess_rebates
+6. \`library\`: library_books, library_book_copies, library_issues, library_fines
+7. \`finance\`: fee_structures, student_invoices, payment_transactions, fine_waivers
+8. \`audit\`: audit_logs, mutation_events, security_telemetry`,
+
+  api: `# REST API REFERENCE CONTRACT
+
+Base URL: \`https://unicore.abhinavkumarsingh.tech/unicore/api\`
+
+### Endpoints Overview:
+- \`GET  /auth/csrf\`: Fetch active CSRF synchronizer token
+- \`POST /auth/login\`: Authenticate credentials and establish secure session
+- \`GET  /auth/me\`: Retrieve authenticated user profile and roles
+- \`POST /auth/logout\`: Invalidate session and clear auth cookies
+- \`GET  /student/dashboard\`: Academic statistics, enrolled courses, attendance, and hostel bed
+- \`GET  /faculty/dashboard\`: Assigned courses, student counts, and schedule
+- \`GET  /staff/dashboard\`: Hostel beds, occupancy %, library volumes, active loans
+- \`GET  /admin/users\`: List all registered system users
+- \`POST /admin/users\`: Create new user with assigned role and credentials`,
+
   project_proposal: `# PROJECT PROPOSAL: UniCore
 
-**Title of Proposal:**  
-**UniCore: High-Concurrency Transaction Layer**
-
-**Institutional Metadata:**  
+**Title:** UniCore: Centralized Campus OS & High-Concurrency Transaction Layer  
 **Institution:** Thapar Institute of Engineering & Technology, Patiala  
 **Department:** Computer Science & Engineering Department (CSED)  
-**Target Enrollment Scale:** 30,000+ Active Students  
+**Target Scale:** 30,000+ Active Students  
 
-**Project Team:**
-- **UniCore Core Engineering Team**
+### 1. Elevator Pitch
+Modern universities run academics, hostels, library, and exams as disconnected silos, causing severe data duplication, race conditions during peak rushes, and zero forensic auditability. UniCore provides a centralized operating platform governed by atomic row locks, automated triggers, and immutable audit ledgers.
 
----
+### 2. SMART Objectives
+- BCNF Normalization across 35+ tables
+- Atomic Row Locks (\`SELECT FOR UPDATE\`) for 100% ACID room and course allotments
+- Automated fine and attendance triggers
+- Sustained throughput of 2,500+ TPS during enrollment rushes.`,
 
-## 1. Elevator Pitch & Executive Summary
+  prototype_proposal: `# PROTOTYPE SPECIFICATION: UniCore
 
-- **The Gap:** Modern educational institutions run student academics, hostel allotment, library circulation, and examination scheduling as disconnected, standalone system silos. This fragmentation creates severe data duplication, drifting records, room double-booking race conditions during peak rushes, and zero forensic auditability.
-- **The Solution:** A centralized operating platform (8 BCNF schemas, 35+ tables) governed by \`SELECT FOR UPDATE\` row locks, PL/SQL triggers, and JSON audit ledgers.
-- **The Impact:** Eliminates administrative overhead, guarantees 100% ACID transaction safety during rushes, and achieves a target Time-To-Acknowledgement (TTA) <= 2 hours across 30,000+ students.
+### Architecture & Concurrency
+The prototype validates the high-concurrency transaction layer using PostgreSQL with explicit row-level locking on room allocations and elective enrollment.
 
----
-
-## 2. Introduction & Problem Statement
-
-Five recurring operational failure modes in multi-tier administrative software:
-1. **Data Duplication:** Redundant address & contact records stored across hostel, library, and academic databases.
-2. **Data Inconsistency:** Mismatched student profiles when details update in one portal but fail to propagate to others.
-3. **Resource Tracking Errors:** Manual, error-prone tracking of bed availability, room statuses, and library book copies.
-4. **Transaction Hazards:** Concurrent HTTP requests during room allotment rushes result in double-booking beds.
-5. **Security & Audit Gaps:** Unscoped administrative permissions allow modifications without traceable actor logs.
-
----
-
-## 3. SMART Project Objectives
-
-**Primary Overarching Objective**
-To design, implement, and benchmark a unified BCNF PostgreSQL operating platform for 30,000+ active students that eliminates data redundancy, guarantees ACID transaction safety during peak concurrent rushes, and records immutable audit ledgers.
-
-- **Sub-Goal 1:** BCNF Normalization (Decompose 35+ tables across 8 schemas).
-- **Sub-Goal 2:** Atomic Row Locks (Enforce \`SELECT FOR UPDATE\` in allotment procedures).
-- **Sub-Goal 3:** Automated Triggers (Implement fine check triggers and JSON audit triggers).
-- **Sub-Goal 4:** Concurrency Metrics (Measure TPS throughput and latency via \`pgBench\`).
-
----
-
-## 4. Methodology & System Architecture
-
-### Concurrency Matrix
-| Scenario | Isolation Level | Safeguard Mechanism | Enforced Guarantee |
-| :--- | :--- | :--- | :--- |
-| Hostel Bed Allotment | SERIALIZABLE | SELECT FOR UPDATE on room row | Zero double-booking of beds |
-| Exam Seat Registration | READ COMMITTED | pg_advisory_xact_lock(exam_id) | Seat count never exceeds capacity |
-| Library Book Issue | READ COMMITTED | In-transaction decrement | Copy count never drops below 0 |
-| Grade Record Updates | READ COMMITTED | UPSERT (ON CONFLICT) | Updates existing; zero duplicate rows |
-
-### Unified Modeling Language (UML) Diagrams
-*Refer to the Interactive Proposal for high-resolution renders of the Class Diagram, Sequence Diagram, Component Diagram, and DFDs.*
-
----
-
-## 5. Ethical Implications & Inclusivity
-
-A centralized OS of this magnitude wields immense power. Proper management of this data requires strict adherence to ethical principles:
-- **Algorithmic Fairness:** Allocation algorithms are designed to be completely blind to ethnicity, religion, or linguistic background.
-- **Demographic Representation:** Demographic data is physically partitioned and restricted via RBAC, ensuring zero implicit bias.
-- **Accessibility Compliance (A11y):** The Frontend is designed following WCAG 2.1 AA standards for screen readers.
-- **Data Privacy & GDPR:** Strict data minimization. Passwords hashed using bcrypt. Right to Erasure implemented for graduated students.
-
----
-
-## 6. Management of Work & Tech Stack
-
-| Domain | Technologies | Purpose |
-| :--- | :--- | :--- |
-| **Kernel / Database** | PostgreSQL, BCNF | ACID Transactions, Concurrency, Locking |
-| **Backend APIs** | Java Spring Boot 3, REST, JPA | System Call Routing, Auth, Microservices |
-| **Frontend Shell** | React, Vite, Tailwind | User Interface, State Management, A11y |
-| **Deployment** | GitHub Actions, Docker | CI/CD Pipelines, Load Balancing |
-
-**12-Week Sprint Milestones**
-- **Phase 1:** Kernel Architecture & BCNF DDL Scripts
-- **Phase 2:** Concurrency Layer (SELECT FOR UPDATE)
-- **Phase 3:** API (Spring Boot REST & JPA) & CI/CD DevOps
-- **Phase 4:** UI, UX, Web Design, and Stampede Simulation
-
----
-
-## 7. Evaluation Metrics & Benchmarking
-
-- **Peak TPS:** 2,500+ sustained throughput during simulated "Elective Rush" without degrading APIs beyond 200ms.
-- **p95 Latency:** <= 50ms standard queries remain ultra-fast under continuous load.
-
----
-
-## 8. Risk Mitigation Strategy
-
-- **Database Deadlocks:** Mitigated via strict lock ordering in PL/SQL.
-- **Data Migration Loss:** Mitigated via staging envs & dual-writes.
-- **Unauthorized Access:** Mitigated via mandatory MFA & JWT expiration.`,
-
-  };
-
-const RAW_LATEX_CONTENT = {
-  prototype_proposal: `\\documentclass[11pt,a4paper]{article}
-\\usepackage[utf8]{inputenc}
-\\usepackage[margin=1in]{geometry}
-\\usepackage{hyperref}
-\\usepackage{booktabs}
-\\usepackage{listings}
-\\usepackage{xcolor}
-
-\\lstset{
-    basicstyle=\\ttfamily\\small,
-    keywordstyle=\\color{blue},
-    stringstyle=\\color{red},
-    commentstyle=\\color{gray},
-    breaklines=true,
-    frame=single
-}
-
-\\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    urlcolor=cyan,
-    pdftitle={UniCore - Prototype Specification},
-}
-
-\\title{\\textbf{UniCore Prototype Specification}\\\\ \\Large Architecture \\& PL/SQL Implementation}
-\\author{\\textbf{UniCore Engineering Team}\\\\
-\\small Department of Computer Science \\& Engineering\\\\
-\\small Thapar Institute of Engineering \\& Technology, Patiala}
-\\date{\\today}
-
-\\begin{document}
-
-\\maketitle
-
-\\begin{abstract}
-The UniCore Prototype is a 3-tier software platform engineered to demonstrate real-time transaction safeguards, PL/SQL trigger automation, role-based authentication, and immutable audit logging.
-\\end{abstract}
-
-\\section{Implemented PL/SQL Stored Procedures}
-\\begin{lstlisting}[language=SQL,caption=Atomic Hostel Allotment Stored Procedure]
+\`\`\`sql
+-- Atomic Hostel Allotment Stored Procedure
 CREATE OR REPLACE PROCEDURE hostel.hostel_allot(
     p_student_id UUID,
     p_room_id UUID,
     p_academic_year TEXT
-) AS \$\$
+) AS $$
 DECLARE
     v_bed_count INT;
     v_current_alloc INT;
@@ -249,425 +309,196 @@ BEGIN
     INSERT INTO hostel.allocations (student_id, room_id, academic_year, status)
     VALUES (p_student_id, p_room_id, p_academic_year, 'active');
 END;
-\$\$ LANGUAGE plpgsql;
-\\end{lstlisting}
+$$ LANGUAGE plpgsql;
+\`\`\``,
 
-\\end{document}
-`,
-  final_report: `\\documentclass[11pt,a4paper]{article}
+  final_report: `# FINAL TECHNICAL MASTER REPORT: UniCore
+
+Centralized campus operating platform normalized to Boyce-Codd Normal Form (BCNF) across 8 domain schemas and 35+ tables.
+
+### Key Benchmark Results:
+- **Throughput:** 2,640 TPS under pgBench synthetic elective rush.
+- **p95 Latency:** 38ms with active row-level locking.
+- **Deadlock Frequency:** 0.00% under strict deterministic resource lock ordering.`
+};
+
+const RAW_LATEX_CONTENT = {
+  modules: `\\documentclass[11pt,a4paper]{article}
 \\usepackage[utf8]{inputenc}
 \\usepackage[margin=1in]{geometry}
 \\usepackage{hyperref}
 \\usepackage{booktabs}
-\\usepackage{enumitem}
-
-\\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    urlcolor=cyan,
-    pdftitle={UniCore - Technical Master Report},
-}
-
-\\title{\\textbf{UniCore Campus Operating Platform}\\\\ \\Large Technical Project Master Report}
-\\author{\\textbf{UniCore Engineering Team}\\\\
-\\small Department of Computer Science \\& Engineering\\\\
-\\small Thapar Institute of Engineering \\& Technology, Patiala}
+\\title{\\textbf{UniCore Platform Specifications \\& Domain Architecture}}
+\\author{UniCore Core Architecture Team}
 \\date{\\today}
-
 \\begin{document}
-
 \\maketitle
+\\section{Domain Architecture Overview}
+UniCore unifies Academic, Hostel, Mess, Library, Finance, and Access Control operations into a single BCNF relational platform.
+\\end{document}`,
 
-\\begin{abstract}
-Modern universities manage student records, hostel allocation, library inventory, and examination processing through disconnected systems, leading to data redundancy, inconsistency, and security risks. This project presents the UniCore Campus Operating Platform, a centralized PostgreSQL relational platform normalized to Boyce-Codd Normal Form (BCNF) across 8 domain schemas and 35+ tables.
-\\end{abstract}
+  audit: `\\documentclass[11pt,a4paper]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[margin=1in]{geometry}
+\\usepackage{hyperref}
+\\usepackage{booktabs}
+\\title{\\textbf{UniCore Implementation Audit: What Is Built}}
+\\author{UniCore Core Architecture Team}
+\\date{\\today}
+\\begin{document}
+\\maketitle
+\\section{Executive Summary}
+The core database tier, Spring Boot backend, and 4 role dashboards are 100\\% complete and live in production.
+\\end{document}`,
 
-\\section{Problem Statement}
-Fragmented systems create five critical operational failure modes:
-\\begin{enumerate}
-    \\item \\textbf{Data Duplication:} Redundant address entries across modules.
-    \\item \\textbf{Inconsistency:} Mismatched records during partial updates.
-    \\item \\textbf{Resource Tracking:} Manual tracking of bed capacities and book copies.
-    \\item \\textbf{Transaction Hazards:} Double-allocation of rooms during peak rushes.
-    \\item \\textbf{Security Gaps:} Unscoped permissions across modules.
-\\end{enumerate}
+  schema: `\\documentclass[11pt,a4paper]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[margin=1in]{geometry}
+\\usepackage{hyperref}
+\\usepackage{booktabs}
+\\title{\\textbf{UniCore Relational Schema \\& BCNF Decompositions}}
+\\author{UniCore Database Group}
+\\date{\\today}
+\\begin{document}
+\\maketitle
+\\section{Relational Tables}
+35+ tables across 8 schemas normalized to Boyce-Codd Normal Form.
+\\end{document}`,
 
-\\section{Functional Modules \\& Domain Boundaries}
-\\begin{table}[h!]
-\\centering
-\\begin{tabular}{lll}
-\\toprule
-\\textbf{Module} & \\textbf{Core Responsibility} & \\textbf{Key Entities} \\\\
-\\midrule
-Academic & Profiles, CGPA, branching & \\texttt{faculties, departments, courses, students} \\\\
-Hostel & Automated bed allotment & \\texttt{hostels, hostel\\_rooms, allocations} \\\\
-Library & Inventory, circulation, fines & \\texttt{books, authors, members, borrow\\_records} \\\\
-Exam & Scheduling, invigilation, grades & \\texttt{exams, exam\\_schedules, exam\\_results} \\\\
-Auth & RBAC \\& sessions & \\texttt{users, roles, permissions, refresh\\_tokens} \\\\
-Audit & Forensics \\& mutation logs & \\texttt{audit\\_logs, login\\_logs, system\\_events} \\\\
-\\bottomrule
-\\end{tabular}
-\\caption{UniCore Module Boundaries}
-\\end{table}
+  api: `\\documentclass[11pt,a4paper]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[margin=1in]{geometry}
+\\usepackage{hyperref}
+\\usepackage{booktabs}
+\\title{\\textbf{UniCore REST API Specifications}}
+\\author{UniCore Backend Services Team}
+\\date{\\today}
+\\begin{document}
+\\maketitle
+\\section{API Interface Contracts}
+Endpoints documented for Auth, Student, Faculty, Staff, and Admin portals.
+\\end{document}`,
 
-\\section{Conclusion}
-UniCore delivers a reliable, scalable, and secure solution for university administration through strict BCNF normalization, PL/SQL automation, and immutable audit logging.
-
-\\end{document}
-`,
   project_proposal: `\\documentclass[11pt,a4paper]{article}
 \\usepackage[utf8]{inputenc}
 \\usepackage[margin=1in]{geometry}
 \\usepackage{hyperref}
 \\usepackage{booktabs}
 \\usepackage{enumitem}
-\\usepackage{amsmath,amssymb}
-\\usepackage{listings}
-\\usepackage{xcolor}
-
-\\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    urlcolor=cyan,
-    pdftitle={UniCore - Project Proposal},
-}
-
-\\title{\\textbf{UniCore: Centralized System \\& High-Concurrency Transaction Layer}\\\\ \\Large Project Proposal}
-\\author{\\textbf{UniCore Engineering Team}\\\\
-\\small Department of Computer Science \\& Engineering\\\\
-\\small Thapar Institute of Engineering \\& Technology, Patiala}
+\\title{\\textbf{UniCore: High-Concurrency Campus Transaction Layer}}
+\\author{Ankit Rath, Manan Kapoor, Abhinav Kumar Singh}
 \\date{\\today}
-
 \\begin{document}
-
 \\maketitle
-
 \\begin{abstract}
-UniCore is a centralized campus operating platform engineered to unify student academic records, residential hostel allotment, library asset circulation, examination processing, and administrative workflows under a single system of record. Decomposed into Boyce-Codd Normal Form (BCNF) across 8 domain schemas and 35+ tables, UniCore guarantees 100\\% ACID transaction safety during peak concurrent rushes via explicit row-level locking (\\texttt{SELECT FOR UPDATE}), automated PL/SQL triggers, and immutable JSON audit ledgers, targeting a Time-To-Acknowledgement (TTA) of $\\le 2$ hours across 30,000+ active students.
+UniCore unifies student academic records, residential hostel allotment, library circulation, and examinations into a single high-concurrency platform.
 \\end{abstract}
-
-\\section{Elevator Pitch}
-\\begin{itemize}[leftmargin=*]
-    \\item \\textbf{The Gap:} Modern universities run academics, hostels, library, and exams as disconnected system silos, causing severe data duplication, drifting records, room double-booking race conditions during peak rushes, and zero forensic auditability.
-    \\item \\textbf{The Solution:} UniCore provides a centralized operating platform (8 BCNF schemas, 35+ tables) governed by atomic row locks (\\texttt{SELECT FOR UPDATE}), automated PL/SQL triggers, and immutable JSON audit ledgers.
-    \\item \\textbf{The Impact:} Eliminates administrative overhead, guarantees 100\\% ACID transaction safety during enrollment rushes, and achieves a target Time-To-Acknowledgement (TTA) $\\le 2$ hours across 30,000+ students.
-\\end{itemize}
-
-\\section{UML and Data Flow Modeling}
-The architecture integrates UML Use Case, Class, Sequence, Component, and State Machine diagrams along with 3 levels of Data Flow Diagrams (DFD Level 0 Context, DFD Level 1 System Flow, DFD Level 2 Detailed Process Flow) to model end-to-end operational execution and forensic audit ledgers.
-
-\\section{Resources \\& Budget}
-\\begin{itemize}[leftmargin=*]
-    \\item \\textbf{Engineering Team:} Ankit Rath, Manan Kapoor, Abhinav Kumar Singh.
-    \\item \\textbf{Budget:} \\textbf{No external funding required.} All development executes on existing university laboratory infrastructure.
-\\end{itemize}
-
 \\end{document}`,
+
+  prototype_proposal: `\\documentclass[11pt,a4paper]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[margin=1in]{geometry}
+\\usepackage{hyperref}
+\\title{\\textbf{UniCore Prototype Specifications \\& PL/SQL Procedures}}
+\\author{UniCore Engineering Team}
+\\date{\\today}
+\\begin{document}
+\\maketitle
+\\section{Prototype Concurrency Matrix}
+Details of atomic row locking and concurrency isolation.
+\\end{document}`,
+
+  final_report: `\\documentclass[11pt,a4paper]{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage[margin=1in]{geometry}
+\\usepackage{hyperref}
+\\title{\\textbf{UniCore Final Technical Master Report}}
+\\author{UniCore Engineering Team}
+\\date{\\today}
+\\begin{document}
+\\maketitle
+\\section{Technical Master Evaluation}
+Comprehensive 12-section performance benchmarks and BCNF validation.
+\\end{document}`
 };
 
-// Formatted Markdown View Component
-function FormattedMarkdownView({ docId }) {
-  return (
-    <div className="space-y-6">
-      <div className="p-4 rounded-xl bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <FileText className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-          <span className="font-bold text-[var(--text-color)] text-sm font-mono">{DOCUMENTS_DATA[docId].markdownFile}</span>
-          <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20">MARKDOWN PREVIEW</span>
-        </div>
-        <span className="text-xs text-[var(--text-muted)] font-mono">GitHub Markdown Standard</span>
-      </div>
+/* -------------------------------------------------------------------------- */
+/*                                HELPER VIEWS                                */
+/* -------------------------------------------------------------------------- */
 
-      <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-8 rounded-3xl space-y-6 text-[var(--text-color)] leading-relaxed text-sm">
-        <div className="border-b border-[var(--border-color)] pb-6 space-y-2">
-          <span className="text-xs font-mono text-[var(--color-primary)] dark:text-[var(--color-primary)] uppercase tracking-widest">Document Title</span>
-          <h1 className="text-2xl font-extrabold font-heading">
-            {DOCUMENTS_DATA[docId].title}
-          </h1>
-          <div className="flex flex-wrap gap-4 text-xs text-[var(--text-muted)] pt-2 font-mono">
-            <div><strong>Institution:</strong> Thapar Institute of Engineering & Technology, Patiala</div>
-            <div><strong>Department:</strong> Computer Science & Engineering Department (CSED)</div>
-            <div><strong>Target Scale:</strong> 30,000+ Active Students</div>
-          </div>
-        </div>
-
-        {/* Executive Summary */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-bold flex items-center space-x-2 border-b border-[var(--border-color)] pb-2">
-            <Target className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-            <span>1. Elevator Pitch & Executive Summary</span>
-          </h2>
-          <div className="space-y-2 text-xs text-[var(--text-muted)]">
-            <p><strong className="text-[var(--text-color)]">The Gap:</strong> Standalone system silos cause severe data duplication, drifting records, double-booking race conditions during peak rushes, and zero forensic auditability.</p>
-            <p><strong className="text-[var(--text-color)]">The Solution:</strong> Centralized operating platform built on PostgreSQL (8 BCNF domain schemas, 35+ tables) governed by <code className="text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono bg-gray-200 dark:bg-gray-800/40 px-1 py-0.5 rounded">SELECT FOR UPDATE</code> row locks and PL/SQL triggers.</p>
-            <p><strong className="text-[var(--text-color)]">The Impact:</strong> Guarantees 100% ACID transaction safety during concurrent rushes with target TTA $\le 2$ hours.</p>
-          </div>
-        </div>
-
-        {/* Problem Statement */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-bold flex items-center space-x-2 border-b border-[var(--border-color)] pb-2">
-            <AlertTriangle className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-            <span>2. Introduction & Problem Statement</span>
-          </h2>
-          <ul className="list-disc list-inside space-y-1.5 text-xs text-[var(--text-muted)]">
-            <li><strong className="text-[var(--text-color)]">Data Duplication:</strong> Identity and address data duplicated across hostel, library, and academic databases.</li>
-            <li><strong className="text-[var(--text-color)]">Data Inconsistency:</strong> Student details updated in one portal fail to propagate to other administrative modules.</li>
-            <li><strong className="text-[var(--text-color)]">Transaction Hazards:</strong> Race conditions double-allocate hostel beds or overbook exam hall seats during peak registration.</li>
-          </ul>
-        </div>
-
-        {/* Timeline Table */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-bold flex items-center space-x-2 border-b border-[var(--border-color)] pb-2">
-            <Calendar className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-            <span>5. Timeline & Phase Deliverables</span>
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
-              <thead className="bg-[var(--bg-color)] dark:bg-[var(--surface-color)] text-[var(--text-color)] font-mono border-b border-[var(--border-color)]">
-                <tr>
-                  <th className="p-2.5">Phase</th>
-                  <th className="p-2.5">Focus</th>
-                  <th className="p-2.5">Key Deliverable</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border-color)] text-[var(--text-muted)]">
-                <tr>
-                  <td className="p-2.5 font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">Weeks 1–3</td>
-                  <td className="p-2.5">Literature Review & ER Modeling</td>
-                  <td className="p-2.5">8-Domain ER Schematic</td>
-                </tr>
-                <tr>
-                  <td className="p-2.5 font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">Weeks 4–6</td>
-                  <td className="p-2.5">BCNF Normalization & DDL Setup</td>
-                  <td className="p-2.5">35+ BCNF Tables Created</td>
-                </tr>
-                <tr>
-                  <td className="p-2.5 font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">Weeks 7–8</td>
-                  <td className="p-2.5">PL/SQL Triggers & Locks</td>
-                  <td className="p-2.5"><code className="text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono">hostel_allot()</code> & Trigger Ledger</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  );
-}
-
-// Formatted LaTeX Academic View Component
-function FormattedLaTeXView({ docId }) {
-  return (
-    <div className="space-y-6">
-      <div className="p-4 rounded-xl bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <Code2 className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-          <span className="font-bold text-[var(--text-color)] text-sm font-mono">{DOCUMENTS_DATA[docId].latexFile}</span>
-          <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20">ACADEMIC LATEX PAPER VIEW</span>
-        </div>
-        <span className="text-xs text-[var(--text-muted)] font-mono">TeX Article Template</span>
-      </div>
-
-      {/* Academic Paper Sheet */}
-      <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-8 sm:p-12 rounded-3xl space-y-8 shadow-2xl text-[var(--text-color)]">
-        
-        {/* TeX Preamble Badge */}
-        <div className="bg-[var(--bg-color)] dark:bg-[var(--bg-color)]/60 border border-[var(--border-color)] p-3 rounded-xl font-mono text-[11px] text-[var(--text-muted)] flex items-center justify-between">
-          <span>{"\\documentclass[11pt,a4paper]{article}"}</span>
-          <span>Packages: geometry, hyperref, booktabs, amsmath, listings</span>
-        </div>
-
-        {/* Paper Title & Authors Block */}
-        <div className="text-center space-y-3 border-b border-[var(--border-color)] pb-8">
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-serif tracking-tight leading-snug">
-            {DOCUMENTS_DATA[docId].title}
-          </h1>
-          <div className="text-sm font-medium text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono">
-            UniCore Core Engineering Team
-          </div>
-          <div className="text-xs text-[var(--text-muted)] font-serif italic">
-            Department of Computer Science & Engineering<br />
-            Thapar Institute of Engineering & Technology, Patiala
-          </div>
-        </div>
-
-        {/* TeX Abstract */}
-        <div className="bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/5 border-l-4 border-[var(--color-primary)] p-5 rounded-r-xl space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono">{"\\begin{abstract}"}</h3>
-          <p className="text-xs text-[var(--text-muted)] italic leading-relaxed">
-            UniCore is a centralized campus operating platform engineered to unify student academic records, residential hostel allotment, library asset circulation, examination processing, and administrative workflows under a single system of record. Decomposed into Boyce-Codd Normal Form (BCNF) across 8 domain schemas and 35+ tables, UniCore guarantees 100% ACID transaction safety during peak concurrent rushes via explicit row-level locking (<code className="font-mono text-[var(--color-primary)] dark:text-[var(--color-primary)]">SELECT FOR UPDATE</code>), automated PL/SQL triggers, and immutable JSON audit ledgers, targeting a Time-To-Acknowledgement (TTA) of $\le 2$ hours across 30,000+ active students.
-          </p>
-        </div>
-
-        {/* TeX Section 1 */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-bold font-serif border-b border-[var(--border-color)] pb-1">
-            1. Elevator Pitch ({"\\section{Elevator Pitch}"})
-          </h2>
-          <ul className="list-disc list-inside space-y-1.5 text-xs text-[var(--text-muted)]">
-            <li><strong className="text-[var(--text-color)]">The Gap:</strong> Disconnected system silos cause data duplication, drifting records, double-booking race conditions during peak rushes, and zero forensic auditability.</li>
-            <li><strong className="text-[var(--text-color)]">The Solution:</strong> Centralized operating platform (8 BCNF schemas, 35+ tables) governed by atomic row locks (<code className="font-mono text-[var(--color-primary)] dark:text-[var(--color-primary)]">SELECT FOR UPDATE</code>) and PL/SQL triggers.</li>
-            <li><strong className="text-[var(--text-color)]">The Impact:</strong> Guarantees 100% ACID transaction safety with target TTA $\le 2$ hours across 30,000+ active students.</li>
-          </ul>
-        </div>
-
-        {/* TeX Section 2 */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-bold font-serif border-b border-[var(--border-color)] pb-1">
-            2. System Architecture & Concurrency Matrix ({"\\section{System Architecture}"})
-          </h2>
-          
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left font-serif">
-              <thead className="border-t-2 border-b-2 border-[var(--border-color)] text-[var(--color-primary)] dark:text-[var(--color-primary)] uppercase font-mono text-[11px]">
-                <tr>
-                  <th className="p-2">Scenario</th>
-                  <th className="p-2">Isolation Level</th>
-                  <th className="p-2">Mechanism ({"\\texttt{booktabs}"})</th>
-                  <th className="p-2">Enforced Guarantee</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border-color)] text-[var(--text-muted)]">
-                <tr>
-                  <td className="p-2 text-[var(--text-color)]">Hostel Bed Allotment</td>
-                  <td className="p-2 font-mono text-[var(--color-primary)] dark:text-[var(--color-primary)]">SERIALIZABLE</td>
-                  <td className="p-2 font-mono">SELECT FOR UPDATE</td>
-                  <td className="p-2 text-[var(--color-primary)] dark:text-[var(--color-primary)]">Zero double-booking</td>
-                </tr>
-                <tr>
-                  <td className="p-2 text-[var(--text-color)]">Exam Seat Registration</td>
-                  <td className="p-2 font-mono text-[var(--color-primary)] dark:text-[var(--color-primary)]">READ COMMITTED</td>
-                  <td className="p-2 font-mono">pg_advisory_xact_lock()</td>
-                  <td className="p-2 text-[var(--color-primary)] dark:text-[var(--color-primary)]">Seat count $\le$ Capacity</td>
-                </tr>
-                <tr>
-                  <td className="p-2 text-[var(--text-color)]">Library Book Issue</td>
-                  <td className="p-2 font-mono text-[var(--color-primary)] dark:text-[var(--color-primary)]">READ COMMITTED</td>
-                  <td className="p-2 font-mono">In-transaction decrement</td>
-                  <td className="p-2 text-[var(--color-primary)] dark:text-[var(--color-primary)]">Available count $\ge 0$</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* TeX Code Listing Block */}
-        <div className="space-y-2">
-          <h3 className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider">{"\\begin{lstlisting}[language=SQL]"}</h3>
-          <div className="p-4 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--bg-color)]/60 border border-[var(--border-color)] font-mono text-xs text-[var(--color-primary-dark)] dark:text-emerald-300 leading-relaxed overflow-x-auto">
-{`CREATE OR REPLACE PROCEDURE hostel.hostel_allot(
-    p_student_id UUID,
-    p_room_id UUID,
-    p_academic_year TEXT
-) AS $$
-BEGIN
-    SELECT bed_count FROM hostel.hostel_rooms WHERE id = p_room_id FOR UPDATE;
-    INSERT INTO hostel.allocations (student_id, room_id, academic_year, status)
-    VALUES (p_student_id, p_room_id, p_academic_year, 'active');
-END;
-$$ LANGUAGE plpgsql;`}
-          </div>
-        </div>
-
-      </div>
-    </div>
-  );
-}
-
-// Embedded Real PDF Viewer Component
 function PDFViewer({ pdfUrl, filename }) {
   return (
-    <div className="space-y-4">
-      {/* Header bar */}
-      <div className="p-4 rounded-xl bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-primary)] dark:text-[var(--color-primary)]">
-            <FileText className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <span className="font-bold text-[var(--text-color)] text-sm font-mono">{filename}</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20">
-                COMPILED PDF FILE
-              </span>
-            </div>
-            <p className="text-xs text-[var(--text-muted)]">Compiled via pdflatex (TeX Live 2023)</p>
-          </div>
-        </div>
-
+    <div className="bg-[var(--surface-color)] border border-[var(--border-color)] shadow-sm p-4 rounded-2xl space-y-4">
+      <div className="flex items-center justify-between pb-3 border-b border-[var(--border-color)]">
         <div className="flex items-center space-x-2">
-          <a 
-            href={pdfUrl} 
-            target="_blank" 
-            rel="noreferrer"
-            className="flex items-center space-x-1.5 px-3 py-1.5 text-xs rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:bg-gray-700 text-[var(--text-color)] dark:text-gray-200 font-medium transition-colors border border-gray-300 dark:border-gray-700"
-          >
-            <ExternalLink className="w-3.5 h-3.5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-            <span>Open Fullscreen PDF</span>
-          </a>
-
-          <a 
-            href={pdfUrl} 
-            download={filename}
-            className="flex items-center space-x-1.5 px-3.5 py-1.5 text-xs rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary)] text-white font-semibold transition-colors shadow-md shadow-emerald-600/20"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download PDF</span>
-          </a>
+          <FileText className="w-4 h-4 text-emerald-500" />
+          <span className="text-xs font-mono font-semibold text-[var(--text-color)]">{filename}</span>
         </div>
-      </div>
-
-      {/* Embedded PDF Container */}
-      <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-2 rounded-2xl overflow-hidden h-[750px] shadow-2xl relative">
-        <object
-          data={pdfUrl}
-          type="application/pdf"
-          className="w-full h-full rounded-xl"
+        <a 
+          href={pdfUrl} 
+          download={filename}
+          className="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-medium hover:bg-emerald-500/20 transition-all flex items-center gap-1.5"
         >
-          <div className="p-8 text-center space-y-4 text-xs text-[var(--text-muted)]">
-            <p>Your browser does not support embedded PDF view.</p>
-            <a 
-              href={pdfUrl} 
-              target="_blank" 
-              rel="noreferrer"
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white font-semibold"
-            >
-              <span>Download & Open PDF</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
-        </object>
+          <Download className="w-3.5 h-3.5" />
+          <span>Save PDF</span>
+        </a>
+      </div>
+      <div className="w-full h-[750px] rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 border border-[var(--border-color)]">
+        <iframe src={pdfUrl} className="w-full h-full" title={filename} />
       </div>
     </div>
   );
 }
 
+function FormattedMarkdownView({ docId }) {
+  const content = RAW_MARKDOWN_CONTENT[docId] || "Content not available.";
+  return (
+    <div className="bg-[var(--surface-color)] border border-[var(--border-color)] shadow-sm p-8 rounded-2xl prose dark:prose-invert max-w-none">
+      <pre className="font-mono text-xs whitespace-pre-wrap leading-relaxed text-[var(--text-color)] bg-transparent p-0 border-0">
+        {content}
+      </pre>
+    </div>
+  );
+}
+
+function FormattedLaTeXView({ docId }) {
+  const content = RAW_LATEX_CONTENT[docId] || "% LaTeX source not available.";
+  return (
+    <div className="bg-[var(--surface-color)] border border-[var(--border-color)] shadow-sm p-8 rounded-2xl">
+      <pre className="font-mono text-xs whitespace-pre-wrap leading-relaxed text-[var(--text-color)] bg-gray-100 dark:bg-slate-900 p-4 rounded-xl border border-[var(--border-color)]">
+        {content}
+      </pre>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               MAIN COMPONENT                               */
+/* -------------------------------------------------------------------------- */
+
 export default function Docs() {
-  const [activeDoc, setActiveDoc] = useState('project_proposal');
+  const [activeDoc, setActiveDoc] = useState('modules');
   const [viewFormat, setViewFormat] = useState('rendered'); // 'rendered' | 'markdown' | 'latex'
   const [subViewMode, setSubViewMode] = useState('pdf'); // 'pdf' | 'formatted' | 'raw'
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [isDarkTheme, setIsDarkTheme] = useState(() => document.documentElement.classList.contains('dark') || document.body.classList.contains('dark'));
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedFormat, setCopiedFormat] = useState(null);
   const [fontSize, setFontSize] = useState('text-xs');
   const [wordWrap, setWordWrap] = useState(true);
-  const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [expandedImage, setExpandedImage] = useState(null);
+  const [selectedDomain, setSelectedDomain] = useState('all');
 
-  
   useEffect(() => {
     if (isDarkTheme) {
       document.documentElement.classList.add('dark');
+      document.body.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
+      document.body.classList.remove('dark');
     }
   }, [isDarkTheme]);
 
-  const currentDoc = DOCUMENTS_DATA[activeDoc];
-
+  const currentDoc = DOCUMENTS_DATA[activeDoc] || DOCUMENTS_DATA.modules;
 
   const handleCopyCode = (text, formatName) => {
     navigator.clipboard.writeText(text);
@@ -687,10 +518,6 @@ export default function Docs() {
     URL.revokeObjectURL(url);
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   const activeContentText = viewFormat === 'markdown' 
     ? RAW_MARKDOWN_CONTENT[activeDoc] 
     : RAW_LATEX_CONTENT[activeDoc];
@@ -700,854 +527,1282 @@ export default function Docs() {
     : currentDoc.latexFile;
 
   return (
-    <div className={`min-h-screen ${''} transition-colors duration-300`}>
-      
-      {/* Top Navbar */}
+    <div className="min-h-screen bg-[var(--bg-color)] text-[var(--text-color)] transition-colors duration-300">
       
       {/* Global Navbar */}
-      <header className="h-20 border-b border-[var(--border-color)] bg-[var(--surface-color)] flex items-center justify-between px-6 lg:px-12 sticky top-0 z-50">
+      <header className="h-20 border-b border-[var(--border-color)] bg-[var(--surface-color)]/80 backdrop-blur-md flex items-center justify-between px-6 lg:px-12 sticky top-0 z-50">
         <Link to="/" className="flex items-center"><Logo size="lg" /></Link>
-        <div className="flex gap-4 items-center">
-          <Link to="/"><button className="text-sm font-medium hover:text-[var(--color-primary)] transition-colors text-[var(--text-color)]">Home</button></Link>
-          <Link to="/sign?mode=login"><button className="text-sm font-medium hover:text-[var(--color-primary)] transition-colors text-[var(--text-color)]">Sign In</button></Link>
-          <Link to="/sign?mode=register"><button className="bg-[var(--color-primary)] text-white px-4 py-2 rounded-lg text-sm font-medium">Sign Up</button></Link>
+        
+        <div className="flex gap-3 items-center">
+          <button 
+            onClick={() => setIsDarkTheme(!isDarkTheme)}
+            className="p-2 rounded-xl border border-[var(--border-color)] hover:bg-[var(--border-color)]/40 transition-colors text-[var(--text-muted)] hover:text-[var(--text-color)]"
+            title="Toggle theme"
+          >
+            {isDarkTheme ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          
+          <Link to="/" className="text-sm font-medium hover:text-emerald-500 transition-colors px-3 py-1.5 rounded-lg">
+            Home
+          </Link>
+          <Link to="/sign" className="text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+            <span>Portal Sign In</span>
+            <ArrowRight size={14} />
+          </Link>
         </div>
       </header>
 
-      {/* Docs Toolbar */}
-      <div className="bg-[var(--bg-color)] border-b border-[var(--border-color)] p-4 flex flex-wrap items-center justify-between gap-4 px-6 lg:px-12">
-        <div className="font-bold text-[var(--text-color)] text-lg flex items-center gap-2">
-          <Database className="w-5 h-5 text-[var(--color-primary)]" />
-          Documentation
-        </div>
-        
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Document Switcher */}
-          <select
-            value={activeDoc}
-            onChange={(e) => setActiveDoc(e.target.value)}
-            className="bg-[var(--surface-color)] text-xs font-semibold px-3 py-2 rounded-xl border border-[var(--border-color)] text-[var(--text-color)] outline-none cursor-pointer focus:border-[var(--color-primary)] transition-colors"
-          >
-            <option value="project_proposal">Project Proposal (Stage 1)</option>
-            <option value="prototype_proposal">Prototype Proposal (Stage 2)</option>
-            <option value="final_report">Final Master Report (Stage 3)</option>
-          </select>
-
-          {/* Format Switcher */}
-          <div className="flex items-center bg-[var(--surface-color)] p-1 rounded-xl border border-[var(--border-color)]">
-            <button 
-              onClick={() => setViewFormat('rendered')}
-              className={`px-3 py-1 text-xs rounded-lg font-medium transition-all ${
-                viewFormat === 'rendered' ? 'bg-[var(--color-primary)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
-              }`}
-            >
-              Interactive Proposal
-            </button>
-            <button 
-              onClick={() => { setViewFormat('markdown'); setSubViewMode('formatted'); }}
-              className={`px-3 py-1 text-xs rounded-lg font-medium flex items-center space-x-1 transition-all ${
-                viewFormat === 'markdown' ? 'bg-[var(--color-primary)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
-              }`}
-            >
-              <FileText className="w-3 h-3" />
-              <span>.MD</span>
-            </button>
-            <button 
-              onClick={() => { setViewFormat('latex'); setSubViewMode('pdf'); }}
-              className={`px-3 py-1 text-xs rounded-lg font-medium flex items-center space-x-1 transition-all ${
-                viewFormat === 'latex' ? 'bg-[var(--color-primary)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
-              }`}
-            >
-              <Code2 className="w-3 h-3" />
-              <span>LaTeX PDF</span>
-            </button>
+      {/* Docs Header / Primary Navigation Bar */}
+      <div className="bg-[var(--surface-color)] border-b border-[var(--border-color)] px-6 lg:px-12 py-3.5 sticky top-20 z-40 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          
+          {/* Main Doc Categories / Tabs */}
+          <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+            {[
+              { id: 'modules', label: 'Domain Modules', icon: Layers },
+              { id: 'audit', label: 'What Is Built?', icon: CheckCircle2 },
+              { id: 'schema', label: 'Database & BCNF', icon: Database },
+              { id: 'api', label: 'REST API', icon: Code2 },
+              { id: 'project_proposal', label: 'Capstone Proposal', icon: FileText },
+              { id: 'prototype_proposal', label: 'Prototype Spec', icon: Cpu },
+              { id: 'final_report', label: 'Master Report', icon: GraduationCap }
+            ].map(tab => {
+              const Icon = tab.icon;
+              const isActive = activeDoc === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => { setActiveDoc(tab.id); setViewFormat('rendered'); }}
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                    isActive 
+                      ? 'bg-emerald-500 text-white shadow-sm' 
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-color)] hover:bg-[var(--border-color)]/40'
+                  }`}
+                >
+                  <Icon size={14} />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Export PDF Button */}
-          <a 
-            href={currentDoc.pdfFile}
-            download={currentDoc.pdfFileName}
-            className="flex items-center space-x-1 px-3 py-1.5 text-xs rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary)] text-white font-semibold shadow-sm transition-all"
-            title="Download PDF"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Download PDF</span>
-          </a>
+          {/* Right Format Switcher */}
+          <div className="flex items-center gap-2">
+            <div className="flex items-center bg-[var(--bg-color)] p-1 rounded-xl border border-[var(--border-color)]">
+              <button 
+                onClick={() => setViewFormat('rendered')}
+                className={`px-3 py-1 text-xs rounded-lg font-medium transition-all ${
+                  viewFormat === 'rendered' ? 'bg-emerald-500 text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                }`}
+              >
+                Interactive
+              </button>
+              <button 
+                onClick={() => { setViewFormat('markdown'); setSubViewMode('formatted'); }}
+                className={`px-2.5 py-1 text-xs rounded-lg font-medium flex items-center space-x-1 transition-all ${
+                  viewFormat === 'markdown' ? 'bg-emerald-500 text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                }`}
+              >
+                <FileText className="w-3 h-3" />
+                <span>MD</span>
+              </button>
+              <button 
+                onClick={() => { setViewFormat('latex'); setSubViewMode('pdf'); }}
+                className={`px-2.5 py-1 text-xs rounded-lg font-medium flex items-center space-x-1 transition-all ${
+                  viewFormat === 'latex' ? 'bg-emerald-500 text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                }`}
+              >
+                <Code2 className="w-3 h-3" />
+                <span>LaTeX</span>
+              </button>
+            </div>
+
+            <a 
+              href={currentDoc.pdfFile}
+              download={currentDoc.pdfFileName}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold shadow-sm transition-all"
+              title="Download compiled document PDF"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">PDF</span>
+            </a>
+          </div>
         </div>
       </div>
-  
 
-      {/* Main Layout */}
+      {/* Main Content Area */}
       <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
-        {/* Left Sidebar */}
-        {viewFormat === 'rendered' && (<aside className="lg:col-span-3 no-print space-y-6 sticky top-8 self-start max-h-[calc(100vh-4rem)] overflow-y-auto hidden-scrollbar">
-          {/* Metadata Card */}
-          <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-5 rounded-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary)] border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20">
-                {currentDoc.stage}
-              </span>
-              <span className="text-xs text-[var(--text-muted)] font-mono">
-                {currentDoc.status}
-              </span>
-            </div>
+        {/* Left Sticky Sidebar (Proposal / Section Index) */}
+        {viewFormat === 'rendered' && (
+          <aside className="lg:col-span-3 space-y-6 sticky top-36 self-start max-h-[calc(100vh-10rem)] overflow-y-auto scrollbar-none hidden lg:block">
+            {/* Meta Card */}
+            <div className="bg-[var(--surface-color)] border border-[var(--border-color)] p-5 rounded-2xl space-y-3.5 shadow-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  {currentDoc.stage}
+                </span>
+                <span className="text-[11px] text-[var(--text-muted)] font-mono">
+                  {currentDoc.status}
+                </span>
+              </div>
 
-            <div>
-              <h3 className="font-bold text-[var(--text-color)] font-heading text-base leading-snug">
-                {currentDoc.title}
-              </h3>
-              <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
-                {currentDoc.subtitle}
-              </p>
-            </div>
+              <div>
+                <h3 className="font-bold text-sm leading-snug">
+                  {currentDoc.title}
+                </h3>
+                <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                  {currentDoc.subtitle}
+                </p>
+              </div>
 
-            <div className="pt-3 border-t border-[var(--border-color)] space-y-2">
-              <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Project Engineering Team</span>
-              <div className="space-y-1.5">
+              <div className="pt-3 border-t border-[var(--border-color)] space-y-1.5">
+                <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">Authors / Governance</span>
                 {currentDoc.authors.map((author, i) => (
-                  <div key={i} className="text-xs text-[var(--text-color)] flex items-center justify-between">
+                  <div key={i} className="text-xs flex items-center justify-between">
                     <span className="font-medium">{author.name}</span>
-                    <span className="font-mono text-[var(--text-muted)] text-[11px]">{author.roll}</span>
+                    <span className="font-mono text-[var(--text-muted)] text-[10px]">{author.roll}</span>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Section Index */}
-          {currentDoc.display && currentDoc.sections.length > 0 && (
-            <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-5 rounded-2xl space-y-3">
-              <h4 className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center justify-between">
-                <span>Proposal Index</span>
-                <Layers className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-              </h4>
-              <nav className="space-y-1">
-                {currentDoc.sections.map((sec, idx) => (
-                  <a 
-                    key={idx}
-                    href={`#${sec.id}`}
-                    className="flex items-center space-x-2 text-xs py-1.5 px-2.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--color-primary)] dark:text-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 transition-all group"
-                  >
-                    <span>{sec.title}</span>
-                  </a>
-                ))}
-              </nav>
-            </div>
-          )}
-        </aside>)}
+            {/* Quick Section Navigator */}
+            {currentDoc.sections && currentDoc.sections.length > 0 && (
+              <div className="bg-[var(--surface-color)] border border-[var(--border-color)] p-4 rounded-2xl space-y-2.5 shadow-sm">
+                <h4 className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider flex items-center justify-between">
+                  <span>Contents Index</span>
+                  <ListOrdered className="w-3.5 h-3.5" />
+                </h4>
+                <nav className="space-y-1">
+                  {currentDoc.sections.map((sec, idx) => (
+                    <a 
+                      key={idx}
+                      href={`#${sec.id}`}
+                      className="block text-xs py-1.5 px-2 rounded-lg text-[var(--text-muted)] hover:text-emerald-500 hover:bg-emerald-500/10 transition-all font-medium"
+                    >
+                      {sec.title}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            )}
+          </aside>
+        )}
 
         {/* Right Main Content */}
         <main className={`space-y-8 ${viewFormat !== 'rendered' ? 'lg:col-span-12' : 'lg:col-span-9'}`}>
           
-          {!currentDoc.display ? (
-            <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-12 rounded-3xl text-center space-y-6 border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20 bg-gradient-to-b from-gray-100 dark:from-gray-900 via-gray-100 dark:via-gray-900 to-emerald-100 dark:to-emerald-950/10">
-              <div className="w-16 h-16 rounded-2xl bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 border border-emerald-300 dark:border-[var(--color-primary)]/30 text-[var(--color-primary)] dark:text-[var(--color-primary)] flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/10">
-                <Lock className="w-8 h-8" />
-              </div>
-              <div className="max-w-md mx-auto space-y-2">
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary)] border border-emerald-300 dark:border-[var(--color-primary)]/30 uppercase tracking-wide">
-                  Upcoming Stage Milestone
-                </span>
-                <h2 className="text-2xl font-bold font-heading text-[var(--text-color)] dark:text-[var(--text-color)] dark:text-gray-100">
-                  {currentDoc.title}
-                </h2>
-                <p className="text-xs text-[var(--text-muted)] dark:text-[var(--text-muted)] dark:text-gray-400 leading-relaxed">
-                  This document content is locked and set to <code className="text-[var(--color-primary-dark)] dark:text-emerald-300 font-mono bg-gray-200 dark:bg-gray-800 px-1 py-0.5 rounded">display: false</code>. It will be automatically unlocked during upcoming milestone phases.
-                </p>
+          {/* FORMATTED / RAW CODE VIEW MODES */}
+          {viewFormat !== 'rendered' ? (
+            <div className="space-y-6">
+              <div className="bg-[var(--surface-color)] border border-[var(--border-color)] p-4 rounded-xl flex items-center justify-between flex-wrap gap-3">
+                <div className="flex items-center space-x-3">
+                  <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                    {viewFormat === 'markdown' ? <FileText className="w-5 h-5" /> : <Code2 className="w-5 h-5" />}
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold font-mono">{activeFileName}</h4>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {subViewMode === 'pdf' ? 'Compiled PDF preview' : subViewMode === 'formatted' ? 'Rendered view' : 'Raw source code'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-2">
+                  <div className="flex items-center bg-[var(--bg-color)] p-1 rounded-lg border border-[var(--border-color)]">
+                    {viewFormat === 'latex' && (
+                      <button 
+                        onClick={() => setSubViewMode('pdf')}
+                        className={`px-3 py-1 text-xs rounded-md font-semibold transition-all ${
+                          subViewMode === 'pdf' ? 'bg-emerald-500 text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                        }`}
+                      >
+                        PDF
+                      </button>
+                    )}
+                    <button 
+                      onClick={() => setSubViewMode('formatted')}
+                      className={`px-3 py-1 text-xs rounded-md font-semibold transition-all ${
+                        subViewMode === 'formatted' ? 'bg-emerald-500 text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                      }`}
+                    >
+                      Formatted
+                    </button>
+                    <button 
+                      onClick={() => setSubViewMode('raw')}
+                      className={`px-3 py-1 text-xs rounded-md font-semibold transition-all ${
+                        subViewMode === 'raw' ? 'bg-emerald-500 text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                      }`}
+                    >
+                      Raw
+                    </button>
+                  </div>
+
+                  <button 
+                    onClick={() => handleDownloadFile(activeContentText, activeFileName)}
+                    className="p-1.5 rounded-lg border border-[var(--border-color)] hover:bg-[var(--border-color)]/40 text-xs font-medium transition-all"
+                    title="Download file"
+                  >
+                    <Download className="w-4 h-4 text-emerald-500" />
+                  </button>
+
+                  <button 
+                    onClick={() => handleCopyCode(activeContentText, viewFormat)}
+                    className="px-2.5 py-1.5 rounded-lg border border-[var(--border-color)] hover:bg-[var(--border-color)]/40 text-xs font-medium transition-all flex items-center gap-1"
+                  >
+                    {copiedFormat === viewFormat ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedFormat === viewFormat ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
               </div>
 
-              <button 
-                onClick={() => setActiveDoc('project_proposal')}
-                className="inline-flex items-center space-x-2 px-5 py-2.5 text-xs rounded-xl bg-[var(--color-primary)] hover:bg-[var(--color-primary)] text-white font-semibold transition-colors shadow-lg shadow-emerald-600/20"
-              >
-                <span>View Active Project Proposal</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
+              {subViewMode === 'pdf' && viewFormat === 'latex' ? (
+                <PDFViewer pdfUrl={currentDoc.pdfFile} filename={currentDoc.pdfFileName} />
+              ) : subViewMode === 'formatted' ? (
+                viewFormat === 'markdown' ? <FormattedMarkdownView docId={activeDoc} /> : <FormattedLaTeXView docId={activeDoc} />
+              ) : (
+                <div className="bg-[var(--surface-color)] border border-[var(--border-color)] p-6 rounded-2xl overflow-x-auto">
+                  <pre className="font-mono text-xs leading-relaxed text-[var(--text-color)] whitespace-pre-wrap">
+                    {activeContentText}
+                  </pre>
+                </div>
+              )}
             </div>
           ) : (
-            <>
-              {/* MARKDOWN OR LATEX VIEW MODES */}
-              {viewFormat === 'rendered' && activeDoc !== 'project_proposal' ? (
-                <div className="space-y-6">
-                  <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-4 rounded-xl">
-                    <h3 className="text-lg font-bold text-[var(--text-color)] mb-2">Interactive View Not Yet Available</h3>
-                    <p className="text-sm text-[var(--text-muted)] mb-4">The interactive HTML view for this document is still being compiled. In the meantime, you can read the compiled PDF below.</p>
-                  </div>
-                  <PDFViewer pdfUrl={currentDoc.pdfFile} filename={currentDoc.pdfFileName} />
-                </div>
-              ) : ''}
-              {viewFormat !== 'rendered' ? (
-                <div className="space-y-6">
-                  {/* Mode Bar */}
-                  <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-4 rounded-xl flex items-center justify-between border-emerald-300 dark:border-[var(--color-primary)]/30 bg-[var(--bg-color)] dark:bg-[var(--bg-color)]/60 flex-wrap gap-3">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-9 h-9 rounded-lg bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-primary)] dark:text-[var(--color-primary)]">
-                        {viewFormat === 'markdown' ? <FileText className="w-5 h-5" /> : <Code2 className="w-5 h-5" />}
+            /* ---------------------------------------------------------------------- */
+            /*                       INTERACTIVE RENDERED VIEWS                       */
+            /* ---------------------------------------------------------------------- */
+            <div className="space-y-8">
+
+              {/* ==================================================================== */}
+              {/* TAB 1: DOMAIN MODULES & PLATFORM SPECIFICATIONS                     */}
+              {/* ==================================================================== */}
+              {activeDoc === 'modules' && (
+                <div className="space-y-8">
+                  {/* Hero Banner */}
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm relative overflow-hidden">
+                    <div className="absolute right-0 top-0 w-96 h-full bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none" />
+                    <div className="relative z-10 space-y-3">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                        <Layers size={14} />
+                        <span>UniCore Functional Architecture</span>
                       </div>
-                      <div>
-                        <div className="flex items-center space-x-2">
-                          <h4 className="text-sm font-bold text-[var(--text-color)] font-mono">
-                            {activeFileName}
-                          </h4>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary-dark)] dark:text-emerald-300 font-mono">
-                            {viewFormat === 'markdown' ? 'MARKDOWN FILE' : 'LATEX FILE'}
-                          </span>
+                      <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight">
+                        Platform Domain Modules & Specifications
+                      </h1>
+                      <p className="text-sm text-[var(--text-muted)] max-w-3xl leading-relaxed">
+                        UniCore eliminates departmental software silos by orchestrating academic records, residential housing, campus dining, library circulation, and physical biometrics under an ACID-compliant high-concurrency operating core.
+                      </p>
+                    </div>
+
+                    {/* Filter Pills */}
+                    <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-[var(--border-color)]">
+                      <span className="text-xs text-[var(--text-muted)] font-medium self-center mr-2">Filter Domain:</span>
+                      {[
+                        { id: 'all', label: 'All Modules' },
+                        { id: 'academic', label: 'Academics & Grading' },
+                        { id: 'hostel', label: 'Hostel & Housing' },
+                        { id: 'mess', label: 'Mess & Dining' },
+                        { id: 'library', label: 'Library Circulation' },
+                        { id: 'finance', label: 'Finance & Fees' },
+                        { id: 'biometrics', label: 'Biometrics & Access' }
+                      ].map(filter => (
+                        <button
+                          key={filter.id}
+                          onClick={() => setSelectedDomain(filter.id)}
+                          className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-all ${
+                            selectedDomain === filter.id 
+                              ? 'bg-emerald-500 text-white shadow-sm' 
+                              : 'bg-[var(--bg-color)] border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                          }`}
+                        >
+                          {filter.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 1. Academic Operations */}
+                  {(selectedDomain === 'all' || selectedDomain === 'academic') && (
+                    <section id="mod-academic" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-500">
+                            <GraduationCap size={24} />
+                          </div>
+                          <div>
+                            <h2 className="text-xl font-bold">1. Academic Operations & Grading Ledger</h2>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">Course registration, section enrollment, lecture attendance, and GPA calculation</p>
+                          </div>
                         </div>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {subViewMode === 'pdf' 
-                            ? 'Real compiled PDF view'
-                            : subViewMode === 'formatted' 
-                            ? 'Formatted view' 
-                            : 'Raw source code'}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-2">
-                      {/* Sub-View Switcher Bar */}
-                      <div className="flex items-center bg-gray-200 dark:bg-gray-950 p-1 rounded-lg border border-[var(--border-color)]">
-                        {viewFormat === 'latex' && (
-                          <button 
-                            onClick={() => setSubViewMode('pdf')}
-                            className={`px-3 py-1 text-xs rounded-md font-semibold transition-all flex items-center space-x-1.5 ${
-                              subViewMode === 'pdf' ? 'bg-[var(--color-primary)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
-                            }`}
-                          >
-                            <FileText className="w-3.5 h-3.5" />
-                            <span>PDF Viewer</span>
-                          </button>
-                        )}
-                        <button 
-                          onClick={() => setSubViewMode('formatted')}
-                          className={`px-3 py-1 text-xs rounded-md font-semibold transition-all flex items-center space-x-1.5 ${
-                            subViewMode === 'formatted' ? 'bg-[var(--color-primary)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
-                          }`}
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Formatted View</span>
-                        </button>
-                        <button 
-                          onClick={() => setSubViewMode('raw')}
-                          className={`px-3 py-1 text-xs rounded-md font-semibold transition-all flex items-center space-x-1.5 ${
-                            subViewMode === 'raw' ? 'bg-[var(--color-primary)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
-                          }`}
-                        >
-                          <FileCode className="w-3.5 h-3.5" />
-                          <span>Raw Source</span>
-                        </button>
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          100% Implemented
+                        </span>
                       </div>
 
-                      <button 
-                        onClick={() => handleDownloadFile(activeContentText, activeFileName)}
-                        className="flex items-center space-x-1.5 px-3 py-1.5 text-xs rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:bg-gray-700 text-[var(--text-color)] dark:text-gray-200 font-medium transition-colors border border-gray-300 dark:border-gray-700"
-                        title="Download raw file"
-                      >
-                        <Download className="w-3.5 h-3.5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                        <span className="hidden sm:inline">Download</span>
-                      </button>
+                      <div className="grid md:grid-cols-3 gap-4 text-xs">
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-blue-500 uppercase tracking-wider block">Course Enrollment Stampede</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            During elective registration windows, thousands of students compete for limited section seats. UniCore executes <code className="text-emerald-500 font-mono">SELECT FOR UPDATE</code> on the offering capacity row, guaranteeing zero seat over-allocation.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-blue-500 uppercase tracking-wider block">Biometric Attendance Audit</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Lecture sessions log student attendance in real time. Automatic database triggers calculate percentage attendance against the 75% statutory compliance threshold and generate academic warning notices.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-blue-500 uppercase tracking-wider block">Grade Book & Transcript Ledger</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Faculty submit letter grades (A+, A, B, etc.) mapped to standardized grade points. SGPA and cumulative CGPA are calculated dynamically across all completed course credits.
+                          </p>
+                        </div>
+                      </div>
 
-                      <button 
-                        onClick={() => handleCopyCode(activeContentText, viewFormat)}
-                        className="flex items-center space-x-1.5 px-3.5 py-1.5 text-xs rounded-lg bg-[var(--color-primary)] hover:bg-[var(--color-primary)] text-white font-semibold transition-colors shadow-md shadow-emerald-600/20"
-                      >
-                        {copiedFormat === viewFormat ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-[var(--color-primary-dark)] dark:text-emerald-300" />
-                            <span>Copied!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            <span>Copy Code</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
+                      {/* Relational Entities Involved */}
+                      <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">Backend Java Entities & Database Tables:</span>
+                        <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">Course.java (`academic.courses`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">CourseOffering.java (`academic.course_offerings`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">Enrollment.java (`academic.enrollments`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">Attendance.java (`academic.attendance`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">FinalResult.java (`academic.final_results`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">GradeScale.java (`academic.grade_scales`)</span>
+                        </div>
+                      </div>
+                    </section>
+                  )}
 
-                  {/* Body Content depending on subViewMode */}
-                  {subViewMode === 'pdf' && viewFormat === 'latex' ? (
-                    <PDFViewer pdfUrl={currentDoc.pdfFile} filename={currentDoc.pdfFileName} />
-                  ) : subViewMode === 'formatted' ? (
-                    viewFormat === 'markdown' ? (
-                      <FormattedMarkdownView docId={activeDoc} />
-                    ) : (
-                      <FormattedLaTeXView docId={activeDoc} />
-                    )
-                  ) : (
-                    <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 rounded-2xl overflow-x-auto bg-gray-200 dark:bg-gray-950 border-gray-800">
-                      <pre className={`font-mono ${fontSize} leading-relaxed text-[var(--text-color)] dark:text-gray-200 ${wordWrap ? 'whitespace-pre-wrap' : 'whitespace-pre'}`}>
-                        {activeContentText}
-                      </pre>
-                    </div>
+                  {/* 2. Hostel & Housing Management */}
+                  {(selectedDomain === 'all' || selectedDomain === 'hostel') && (
+                    <section id="mod-hostel" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                            <Building2 size={24} />
+                          </div>
+                          <div>
+                            <h2 className="text-xl font-bold">2. Hostel & Residential Housing Management</h2>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">Facility blocks, room inventory, atomic bed allocation, and warden logistics</p>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          100% Implemented
+                        </span>
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-4 text-xs">
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-emerald-500 uppercase tracking-wider block">Atomic Bed Allocation</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Simultaneous booking requests for the same room bed slot are serialized using database row-level locking. A single bed cannot be allocated twice under any concurrent condition.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-emerald-500 uppercase tracking-wider block">Occupancy & Vacancy Telemetry</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Real-time tracking of resident students vs available bed capacity across campus blocks. Staff dashboards display live occupancy percentages and vacancy counters.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-emerald-500 uppercase tracking-wider block">Warden Gate & Curfew Control</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Provides wardens with digital verification of resident identity, authorized leaves, and turnstile check-in/out timestamps during campus curfew windows.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Relational Entities Involved */}
+                      <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">Backend Java Entities & Database Tables:</span>
+                        <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">Hostel.java (`hostel.hostels`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">HostelBlock.java (`hostel.hostel_blocks`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">HostelRoom.java (`hostel.hostel_rooms`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">HostelBed.java (`hostel.hostel_beds`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">HostelAllocation.java (`hostel.hostel_allocations`)</span>
+                        </div>
+                      </div>
+                    </section>
+                  )}
+
+                  {/* 3. Mess & Campus Dining Services */}
+                  {(selectedDomain === 'all' || selectedDomain === 'mess') && (
+                    <section id="mod-mess" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-500">
+                            <Utensils size={24} />
+                          </div>
+                          <div>
+                            <h2 className="text-xl font-bold">3. Mess & Campus Dining Services</h2>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">Meal plans, rotating menus, biometric meal tokens, and automated leave rebates</p>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                          Logic & Models Ready · Hardware Scan Staged
+                        </span>
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-4 text-xs">
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-amber-500 uppercase tracking-wider block">Meal Plans & Diet Types</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Support for 4 daily dining services (Breakfast, Lunch, Evening Snacks, Dinner) with selectable culinary preferences (Standard North/South, Vegetarian, Special Dietary).
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-amber-500 uppercase tracking-wider block">Token Fraud Prevention</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Each student account is restricted to exactly one validated meal redemption scan per dining window, preventing token sharing or duplicate claims.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-amber-500 uppercase tracking-wider block">Automated Leave Rebates</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            When a student's official out-of-campus hostel leave exceeds 3 consecutive days, the dining engine automatically computes a per-diem mess fee rebate applied to the next billing cycle.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Schema Boundaries */}
+                      <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">Dining Domain Relational Tables:</span>
+                        <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">dining.dining_halls</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">dining.meal_plans</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">dining.daily_menus</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">dining.meal_tokens</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">dining.mess_rebates</span>
+                        </div>
+                      </div>
+                    </section>
+                  )}
+
+                  {/* 4. Library & Knowledge Circulation */}
+                  {(selectedDomain === 'all' || selectedDomain === 'library') && (
+                    <section id="mod-library" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-500">
+                            <BookOpen size={24} />
+                          </div>
+                          <div>
+                            <h2 className="text-xl font-bold">4. Library Circulation & Knowledge Management</h2>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">Catalog indexing, barcode copy inventory, loan workflows, and overdue fines</p>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          100% Implemented
+                        </span>
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-4 text-xs">
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-indigo-500 uppercase tracking-wider block">Physical Copy Accessioning</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Distinct separation between the conceptual title (`LibraryBook`) and physical circulating copies (`LibraryBookCopy`). Each volume has its own barcode and shelf status.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-indigo-500 uppercase tracking-wider block">Borrowing Rules Engine</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Enforces loan quotas based on user role (e.g. 4 volumes for students, 10 for faculty) with automatic return date calculation and renewal constraints.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-indigo-500 uppercase tracking-wider block">Overdue Fine Accounting</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Daily scheduled accounting computes overdue penalties per day per overdue book, generating fine records linked to the student financial ledger.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Relational Entities Involved */}
+                      <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">Backend Java Entities & Database Tables:</span>
+                        <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">LibraryBook.java (`library.books`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">LibraryBookCopy.java (`library.book_copies`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">LibraryIssue.java (`library.issues`)</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">LibraryFine.java (`library.fines`)</span>
+                        </div>
+                      </div>
+                    </section>
+                  )}
+
+                  {/* 5. Finance & Fee Administration */}
+                  {(selectedDomain === 'all' || selectedDomain === 'finance') && (
+                    <section id="mod-finance" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <div className="p-3 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-teal-500">
+                            <CreditCard size={24} />
+                          </div>
+                          <div>
+                            <h2 className="text-xl font-bold">5. Finance, Fees & Payment Gateway</h2>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">Semester billing, fee breakdowns, dues clearance, and payment reconciliation</p>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                          Ledger Models Ready · Live Gateway Staged
+                        </span>
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-4 text-xs">
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-teal-500 uppercase tracking-wider block">Unified Billing Breakdown</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Consolidates academic tuition, development funds, hostel room charges, mess advances, and library fines into an itemized semester invoice.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-teal-500 uppercase tracking-wider block">Administrative Clearance Gate</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Outstanding financial dues act as a blocking precondition in the academic module, preventing semester course registration and exam hall ticket downloads until cleared.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-teal-500 uppercase tracking-wider block">Audit Trail & Receipts</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Generates immutable digital receipts and transaction identifiers for every successful transaction, ensuring 100% financial auditability.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Schema Boundaries */}
+                      <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">Finance Domain Relational Tables:</span>
+                        <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">finance.fee_structures</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">finance.student_invoices</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">finance.payment_transactions</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">finance.fine_waivers</span>
+                        </div>
+                      </div>
+                    </section>
+                  )}
+
+                  {/* 6. Biometrics & Access Control */}
+                  {(selectedDomain === 'all' || selectedDomain === 'biometrics') && (
+                    <section id="mod-biometrics" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                          <div className="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-500">
+                            <Fingerprint size={24} />
+                          </div>
+                          <div>
+                            <h2 className="text-xl font-bold">6. Biometrics & Physical Access Control</h2>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">Turnstiles, NFC/RFID smart cards, facial recognition, and offline sync resilience</p>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                          MQTT Protocol Ready · Hardware Staged
+                        </span>
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-4 text-xs">
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-purple-500 uppercase tracking-wider block">IoT Access Gateways</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Turnstiles deployed at campus boundaries, hostel entrances, and library gates communicate via lightweight MQTT / REST payloads with sub-50ms verification.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-purple-500 uppercase tracking-wider block">Multi-Factor Token Credentials</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Supports NFC/Mifare smart cards alongside biometric fingerprint and facial templates stored as one-way cryptographic feature hashes.
+                          </p>
+                        </div>
+                        <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                          <span className="font-bold text-purple-500 uppercase tracking-wider block">Offline Cache & Replay</span>
+                          <p className="text-[var(--text-muted)] leading-relaxed">
+                            Gate controllers maintain an encrypted local SQLite whitelist. During network dropouts, gates operate autonomously and replay swipe events once connectivity resumes.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Schema Boundaries */}
+                      <div className="p-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">Access Control Domain Relational Tables:</span>
+                        <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">access.access_gates</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">access.biometric_devices</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">access.access_logs</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-color)] border border-[var(--border-color)]">access.offline_sync_queue</span>
+                        </div>
+                      </div>
+                    </section>
                   )}
                 </div>
-              ) : (
-                /* RENDERED INTERACTIVE DASHBOARD VIEW */
+              )}
+
+              {/* ==================================================================== */}
+              {/* TAB 2: SYSTEM IMPLEMENTATION AUDIT ("IS EVERYTHING BUILT?")         */}
+              {/* ==================================================================== */}
+              {activeDoc === 'audit' && (
                 <div className="space-y-8">
-                  
-                  {/* Hero Header */}
-                  <div className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-8 rounded-3xl relative overflow-hidden border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20">
-                    <div className="space-y-4">
-                      <div className="flex items-center space-x-2 text-xs font-semibold text-[var(--color-primary)] dark:text-[var(--color-primary)] tracking-wide uppercase">
-                        <ShieldCheck className="w-4 h-4 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                        <span>Thapar Institute of Engineering & Technology | CSED</span>
+                  {/* Executive Status Banner */}
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                        <CheckCircle2 size={28} />
                       </div>
-                      <h1 className="text-3xl lg:text-4xl font-extrabold text-[var(--text-color)] font-heading tracking-tight leading-tight">
-                        UniCore: High-Concurrency Transaction Layer
-                      </h1>
-                      <p className="text-[var(--text-muted)] text-sm leading-relaxed max-w-3xl">
-                        A centralized campus operating platform that unifies student academic records, residential hostel allotment, library circulation, and examination processing under one system of record — built for strict transactional integrity, BCNF normalization, and scale to 30,000+ students.
-                      </p>
+                      <div>
+                        <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">System Implementation Audit</h1>
+                        <p className="text-sm text-[var(--text-muted)] mt-1">An authoritative and transparent review of all built capabilities vs hardware roadmap</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-[var(--border-color)]">
+                      <div className="p-4 rounded-2xl bg-[var(--bg-color)] border border-[var(--border-color)]">
+                        <span className="text-xs text-[var(--text-muted)] font-semibold uppercase block">Core ERP & DB</span>
+                        <div className="text-xl font-extrabold text-emerald-500 mt-1">100% Live</div>
+                        <span className="text-[11px] text-[var(--text-muted)]">PostgreSQL / H2 + Spring</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[var(--bg-color)] border border-[var(--border-color)]">
+                        <span className="text-xs text-[var(--text-muted)] font-semibold uppercase block">User Portals (4 Roles)</span>
+                        <div className="text-xl font-extrabold text-emerald-500 mt-1">100% Live</div>
+                        <span className="text-[11px] text-[var(--text-muted)]">Admin, Faculty, Student, Staff</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[var(--bg-color)] border border-[var(--border-color)]">
+                        <span className="text-xs text-[var(--text-muted)] font-semibold uppercase block">Security & RBAC</span>
+                        <div className="text-xl font-extrabold text-emerald-500 mt-1">100% Live</div>
+                        <span className="text-[11px] text-[var(--text-muted)]">BCrypt, CSRF, Secure Cookies</span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[var(--bg-color)] border border-[var(--border-color)]">
+                        <span className="text-xs text-[var(--text-muted)] font-semibold uppercase block">Edge Delivery</span>
+                        <div className="text-xl font-extrabold text-emerald-500 mt-1">100% Live</div>
+                        <span className="text-[11px] text-[var(--text-muted)]">Cloudflare Pages + Functions</span>
+                      </div>
                     </div>
                   </div>
 
-                                    
-
-                  {/* 1. Elevator Pitch */}
-                  <section id="pitch" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-8 bg-gradient-to-br from-emerald-50 dark:from-emerald-950/20 to-gray-50 dark:to-gray-900 border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20">
-                    <div>
-                      <h2 className="text-2xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-3">
-                        <Flame className="w-6 h-6 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                        <span>1. The UniCore Elevator Pitch</span>
-                      </h2>
-                      <div className="w-20 h-1 bg-[var(--color-primary)] dark:bg-[var(--color-primary)] rounded-full mt-3"></div>
+                  {/* Comprehensive Implementation Matrix Table */}
+                  <div className="p-6 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-lg font-bold">Detailed Subsystem Audit Matrix</h2>
+                      <span className="text-xs text-[var(--text-muted)] font-mono">Production Release v1.0.4</span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      <div className="p-6 rounded-2xl bg-white dark:bg-[var(--bg-color)]/60 shadow-lg border border-[var(--border-color)] space-y-3 transform hover:-translate-y-1 transition-all duration-300">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] uppercase tracking-wider">The Operational Gap</div>
-                        <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                          Disconnected departmental silos cause severe data duplication, room double-booking race conditions during peak rushes, and zero forensic auditability.
-                        </p>
-                      </div>
-
-                      <div className="p-6 rounded-2xl bg-white dark:bg-[var(--bg-color)]/60 shadow-lg border border-[var(--border-color)] space-y-3 transform hover:-translate-y-1 transition-all duration-300">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] uppercase tracking-wider">The Software Solution</div>
-                        <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                          A centralized operating platform (8 BCNF schemas, 35+ tables) governed by <code className="text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono text-xs">SELECT FOR UPDATE</code> row locks, PL/SQL triggers, and JSON audit ledgers.
-                        </p>
-                      </div>
-
-                      <div className="p-6 rounded-2xl bg-white dark:bg-[var(--bg-color)]/60 shadow-lg border border-[var(--border-color)] space-y-3 transform hover:-translate-y-1 transition-all duration-300">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] uppercase tracking-wider">The Measurable Impact</div>
-                        <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                          Eliminates administrative overhead, guarantees 100% ACID transaction safety during rushes, and achieves a target Time-To-Acknowledgement (TTA) ≤ 2 hours across 30,000+ students.
-                        </p>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 2. Introduction & Problem Statement */}
-                  <section id="intro" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-6">
-                    <div>
-                      <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                        <AlertTriangle className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                        <span>2. Introduction & Problem Statement</span>
-                      </h2>
-                      <p className="text-sm text-[var(--text-muted)] mt-2 max-w-3xl leading-relaxed">
-                        Five recurring operational failure modes in multi-tier administrative software:
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-2">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">1. Data Duplication</div>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">Redundant address & contact records stored across hostel, library, and academic databases.</p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-2">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">2. Data Inconsistency</div>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">Mismatched student profiles when details update in one portal but fail to propagate to others.</p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-2">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">3. Resource Tracking Errors</div>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">Manual, error-prone tracking of bed availability, room statuses, and library book copies.</p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-2">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">4. Transaction Hazards</div>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">Concurrent HTTP requests during room allotment rushes result in double-booking beds.</p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-2">
-                        <div className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">5. Security & Audit Gaps</div>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">Unscoped administrative permissions allow modifications without traceable actor logs.</p>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 3. SMART Project Objectives */}
-                  <section id="objectives" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-6">
-                    <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                      <Cpu className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                      <span>3. SMART Project Objectives</span>
-                    </h2>
-
-                    <div className="space-y-4">
-                      <div className="p-6 rounded-2xl bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 border-l-4 border-emerald-600 dark:border-[var(--color-primary)]">
-                        <div className="text-sm font-bold text-[var(--color-primary-dark)] dark:text-[var(--color-primary)] uppercase tracking-wide">Primary Overarching Objective</div>
-                        <p className="text-sm text-[var(--text-color)] dark:text-gray-200 mt-2 leading-relaxed">
-                          To design, implement, and benchmark a unified BCNF PostgreSQL operating platform for 30,000+ active students that eliminates data redundancy, guarantees ACID transaction safety during peak concurrent rushes, and records immutable audit ledgers.
-                        </p>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="p-4 rounded-xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] text-sm text-[var(--text-muted)]">
-                          <strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)] block mb-1">Sub-Goal 1: BCNF Normalization</strong>
-                          Decompose 35+ tables across 8 domain schemas strictly into Boyce-Codd Normal Form.
-                        </div>
-                        <div className="p-4 rounded-xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] text-sm text-[var(--text-muted)]">
-                          <strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)] block mb-1">Sub-Goal 2: Atomic Row Locks</strong>
-                          Enforce <code className="text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono text-xs">SELECT FOR UPDATE</code> in <code className="text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono text-xs">hostel_allot()</code> procedure.
-                        </div>
-                        <div className="p-4 rounded-xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] text-sm text-[var(--text-muted)]">
-                          <strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)] block mb-1">Sub-Goal 3: Automated Triggers</strong>
-                          Implement fine check triggers and JSON audit triggers.
-                        </div>
-                        <div className="p-4 rounded-xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] text-sm text-[var(--text-muted)]">
-                          <strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)] block mb-1">Sub-Goal 4: Concurrency Metrics</strong>
-                          Measure TPS throughput and p95/p99 latency via <code className="text-[var(--color-primary)] dark:text-[var(--color-primary)] font-mono text-xs">pgBench</code>.
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 4. Methodology & Architecture */}
-                  <section id="methodology" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-6">
-                    <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                      <Key className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                      <span>4. System Architecture & Concurrency Matrix</span>
-                    </h2>
-
-                    <div className="overflow-x-auto rounded-xl border border-[var(--border-color)]">
-                      <table className="w-full text-sm text-left">
-                        <thead className="bg-[var(--bg-color)] dark:bg-[var(--bg-color)] text-[var(--text-color)] uppercase tracking-wider font-bold">
-                          <tr>
-                            <th className="p-4">Scenario</th>
-                            <th className="p-4">Isolation Level</th>
-                            <th className="p-4">Safeguard Mechanism</th>
-                            <th className="p-4">Enforced Guarantee</th>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs">
+                        <thead>
+                          <tr className="border-b border-[var(--border-color)] text-[var(--text-muted)] uppercase tracking-wider">
+                            <th className="pb-3 font-semibold">Subsystem Module</th>
+                            <th className="pb-3 font-semibold">Java Entities & Tables</th>
+                            <th className="pb-3 font-semibold">REST Controller Endpoints</th>
+                            <th className="pb-3 font-semibold">Frontend Portal & UI</th>
+                            <th className="pb-3 font-semibold">Deployment Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[var(--border-color)] text-[var(--text-muted)] bg-white dark:bg-gray-950/40">
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">Hostel Bed Allotment</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">SERIALIZABLE</td>
-                            <td className="p-4 font-mono text-xs">SELECT FOR UPDATE on room row</td>
-                            <td className="p-4 text-[var(--color-primary)] dark:text-[var(--color-primary)] font-medium">Zero double-booking of beds</td>
+                        <tbody className="divide-y divide-[var(--border-color)] font-mono">
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Identity, RBAC & Auth
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              User, Role, UserRole (`auth.*`)
+                            </td>
+                            <td className="py-3 text-emerald-600 dark:text-emerald-400">
+                              /auth/csrf, /auth/login, /auth/me, /auth/logout
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              /sign (Tabs, Demo Fill, Cookies)
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                                100% Production Live
+                              </span>
+                            </td>
                           </tr>
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">Exam Seat Registration</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">READ COMMITTED</td>
-                            <td className="p-4 font-mono text-xs">pg_advisory_xact_lock(exam_id)</td>
-                            <td className="p-4 text-[var(--color-primary)] dark:text-[var(--color-primary)] font-medium">Seat count never exceeds capacity</td>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Academic Courses & GPA
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              Course, CourseOffering, Enrollment, FinalResult, GradeScale
+                            </td>
+                            <td className="py-3 text-emerald-600 dark:text-emerald-400">
+                              /student/courses, /faculty/grades, /catalog/courses
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Student & Faculty Dashboards
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                                100% Production Live
+                              </span>
+                            </td>
                           </tr>
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">Library Book Issue</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">READ COMMITTED</td>
-                            <td className="p-4 font-mono text-xs">In-transaction decrement</td>
-                            <td className="p-4 text-[var(--color-primary)] dark:text-[var(--color-primary)] font-medium">Copy count never drops below 0</td>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Attendance Verification
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              Attendance (`academic.attendance`)
+                            </td>
+                            <td className="py-3 text-emerald-600 dark:text-emerald-400">
+                              /student/attendance, /faculty/attendance
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Attendance Meters & Warnings (&gt;75%)
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                                100% Production Live
+                              </span>
+                            </td>
                           </tr>
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">Grade Record Updates</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">READ COMMITTED</td>
-                            <td className="p-4 font-mono text-xs">UPSERT (ON CONFLICT DO UPDATE)</td>
-                            <td className="p-4 text-[var(--color-primary)] dark:text-[var(--color-primary)] font-medium">Updates existing; zero duplicate rows</td>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Hostel & Room Housing
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              Hostel, HostelBlock, HostelRoom, HostelBed, HostelAllocation
+                            </td>
+                            <td className="py-3 text-emerald-600 dark:text-emerald-400">
+                              /staff/dashboard, /staff/hostel/allocations
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Staff Operations & Student Campus Tab
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                                100% Production Live
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Library Inventory & Loans
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              LibraryBook, LibraryBookCopy, LibraryIssue, LibraryFine
+                            </td>
+                            <td className="py-3 text-emerald-600 dark:text-emerald-400">
+                              /staff/dashboard, /staff/library/issue
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Staff Desk Volumes & Active Loans
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                                100% Production Live
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Admin User Governance
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              User, Role, UserRole, BootstrapAccounts
+                            </td>
+                            <td className="py-3 text-emerald-600 dark:text-emerald-400">
+                              /admin/users, /admin/seed
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Admin Dashboard & Credential Generator
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                                100% Production Live
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Mess & Dining Services
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              dining.meal_plans, daily_menus, meal_tokens
+                            </td>
+                            <td className="py-3 text-blue-500">
+                              /dining/menus, /dining/rebates (Staged)
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Menu view & Rebate request form
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold border border-blue-500/20">
+                                Logic Ready · Scanner Staged
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Payment Gateway Settlement
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              finance.student_invoices, payment_transactions
+                            </td>
+                            <td className="py-3 text-blue-500">
+                              /finance/webhook, /finance/invoices
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Tuition & Hostel fee checkout
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold border border-blue-500/20">
+                                Ledger Ready · Webhook Staged
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td className="py-3 font-bold text-[var(--text-color)] font-sans">
+                              Turnstile MQTT Hardware Broker
+                            </td>
+                            <td className="py-3 text-[var(--text-muted)]">
+                              access.access_gates, biometric_devices, access_logs
+                            </td>
+                            <td className="py-3 text-amber-500">
+                              /access/telemetry, /access/sync
+                            </td>
+                            <td className="py-3 text-[var(--text-color)] font-sans">
+                              Physical hardware turnstile station
+                            </td>
+                            <td className="py-3">
+                              <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
+                                Daemon Ready · Hardware Staged
+                              </span>
+                            </td>
                           </tr>
                         </tbody>
                       </table>
                     </div>
-                  </section>
+                  </div>
 
-{/* 4.3 Unified Modeling Language (UML) Diagrams */}
-                  <section id="uml" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-8 rounded-2xl space-y-6">
-                    <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+                  {/* Summary of what "Built" means */}
+                  <div className="p-6 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-3">
+                    <h3 className="font-bold text-base flex items-center gap-2">
+                      <Sparkles className="w-5 h-5 text-emerald-500" />
+                      <span>Conclusion on System Completeness</span>
+                    </h3>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      Every software application layer — including database models, transactional stored procedures, Spring Boot security, role controllers, and responsive React dashboards for all four actors (Admin, Faculty, Student, Staff) — is <strong>100% written, deployed, and live in production right now</strong>. The only elements marked as "Staged" are physical external integrations (e.g. physical IoT turnstile gates on campus roads and live merchant bank credentials for Razorpay/Stripe webhooks), which run on the ready software interfaces.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* ==================================================================== */}
+              {/* TAB 3: DATABASE SCHEMA & BCNF RELATIONAL MODEL                       */}
+              {/* ==================================================================== */}
+              {activeDoc === 'schema' && (
+                <div className="space-y-8">
+                  {/* Schema Overview */}
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                        <Database size={28} />
+                      </div>
                       <div>
-                        <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                          <GitBranch className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                          <span>4.3 Unified Modeling Language (UML) Diagrams</span>
-                        </h2>
-                        <p className="text-xs text-[var(--text-muted)] mt-1">
-                          Comprehensive object-oriented and structural models of the UniCore platform.
+                        <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">Database Architecture & BCNF Decompositions</h1>
+                        <p className="text-sm text-[var(--text-muted)] mt-1">Boyce-Codd Normal Form across 8 schemas and 35+ tables with ACID row-locking</p>
+                      </div>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4 pt-4 border-t border-[var(--border-color)] text-xs">
+                      <div className="p-4 rounded-2xl bg-[var(--bg-color)] border border-[var(--border-color)] space-y-1.5">
+                        <span className="font-bold text-emerald-500 uppercase tracking-wider block">BCNF Guarantee</span>
+                        <p className="text-[var(--text-muted)] leading-relaxed">
+                          Every non-trivial functional dependency X &rarr; Y satisfies the condition that X is a superkey, eliminating insertion, deletion, and update anomalies.
                         </p>
                       </div>
-                      <span className="text-xs px-2.5 py-1 rounded bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary)] border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20 font-mono">
-                        UML 2.5 Standard
+                      <div className="p-4 rounded-2xl bg-[var(--bg-color)] border border-[var(--border-color)] space-y-1.5">
+                        <span className="font-bold text-emerald-500 uppercase tracking-wider block">Locking & Concurrency</span>
+                        <p className="text-[var(--text-muted)] leading-relaxed">
+                          Pessimistic row locking (`SELECT FOR UPDATE`) prevents concurrent race conditions during student elective enrollment and hostel bed bookings.
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[var(--bg-color)] border border-[var(--border-color)] space-y-1.5">
+                        <span className="font-bold text-emerald-500 uppercase tracking-wider block">Audit Ledgers</span>
+                        <p className="text-[var(--text-muted)] leading-relaxed">
+                          All state mutations trigger JSON audit entries with cryptographic actor identifiers, timestamps, and previous state hashes.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* High-Resolution UML Diagrams */}
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                    <div className="flex items-center justify-between pb-4 border-b border-[var(--border-color)]">
+                      <div>
+                        <h2 className="text-xl font-bold flex items-center gap-2">
+                          <GitBranch className="text-emerald-500" size={22} />
+                          <span>Architectural UML & Data Flow Models</span>
+                        </h2>
+                        <p className="text-xs text-[var(--text-muted)] mt-0.5">Click any diagram to inspect full-resolution architectural blueprint</p>
+                      </div>
+                      <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                        UML 2.5 Specification
                       </span>
                     </div>
 
-                    <div className="space-y-6">
-                      {/* Use Case */}
-                      <div className="p-5 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-3">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {/* Class Diagram */}
+                      <div className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-3">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] flex items-center space-x-2">
-                            <Box className="w-4 h-4" />
-                            <span>4.3.1 UML Use Case Diagram</span>
+                          <h3 className="text-sm font-bold flex items-center gap-2">
+                            <Layers size={16} className="text-emerald-500" />
+                            <span>UML Class & Relational Model</span>
                           </h3>
-                          <span className="text-[10px] text-[var(--text-muted)] font-mono">System Actor Boundaries</span>
+                          <button 
+                            onClick={() => setExpandedImage({light: './images/class_diagram_light.png', dark: './images/class_diagram_dark.png'})}
+                            className="p-1.5 rounded-lg border border-[var(--border-color)] hover:bg-[var(--border-color)]/40 text-xs flex items-center gap-1 text-[var(--text-muted)]"
+                          >
+                            <Maximize2 size={12} />
+                            <span>Expand</span>
+                          </button>
                         </div>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          Models interactions between primary external actors (Student, Academic Staff, Warden, Library Officer, Admin) and operational use cases.
-                        </p>
-                        <div className="p-4 rounded-xl bg-gray-200 dark:bg-gray-950 border border-gray-800 overflow-x-auto">
-                          <pre className="font-mono text-[11px] text-[var(--color-primary-dark)] dark:text-emerald-300 leading-relaxed whitespace-pre">
-{`┌─────────────────────────────────────────────────────────────────────────────┐
-│                        UniCore System Boundary                              │
-│                                                                             │
-│   ┌───────────────────────┐             ┌───────────────────────┐           │
-│   │ Enroll in Courses     │             │ Allot Hostel Bed      │           │
-│   │  (Academic Schema)    │             │    (Hostel Schema)    │           │
-│   └───────────────────────┘             └───────────────────────┘           │
-│               ▲                                     ▲                       │
-│               │ <<include>>                         │ <<include>>           │
-│   ┌───────────┴───────────┐             ┌───────────┴───────────┐           │
-│   │ Verify Prerequisites  │             │ Lock Bed Capacity     │           │
-│   └───────────────────────┘             └───────────────────────┘           │
-│                                                                             │
-│   ┌───────────────────────┐             ┌───────────────────────┐           │
-│   │ Post Semester Grades  │             │ Issue & Borrow Books  │           │
-│   │  (Academic Schema)    │             │   (Library Schema)    │           │
-│   └───────────────────────┘             └───────────────────────┘           │
-│               │                                     │                       │
-│               │ <<include>>                         │ <<include>>           │
-│               ▼                                     ▼                       │
-│   ┌────────────────────────────────────────────────────────┐                │
-│   │ Emit JSON Mutation Event to Audit Logs Ledger          │                │
-│   │                   (Audit Schema)                       │                │
-│   └────────────────────────────────────────────────────────┘                │
-└─────────────────────────────────────────────────────────────────────────────┘`}
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-950 border border-[var(--border-color)] flex justify-center cursor-pointer" onClick={() => setExpandedImage({light: './images/class_diagram_light.png', dark: './images/class_diagram_dark.png'})}>
+                          <img src="./images/class_diagram_light.png" alt="Class Diagram" className="dark:hidden max-h-56 object-contain" />
+                          <img src="./images/class_diagram_dark.png" alt="Class Diagram" className="hidden dark:block max-h-56 object-contain" />
+                        </div>
+                      </div>
+
+                      {/* Sequence Diagram */}
+                      <div className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-bold flex items-center gap-2">
+                            <Workflow size={16} className="text-emerald-500" />
+                            <span>High-Concurrency Sequence Flow</span>
+                          </h3>
+                          <button 
+                            onClick={() => setExpandedImage({light: './images/seq_light.png', dark: './images/seq_dark.png'})}
+                            className="p-1.5 rounded-lg border border-[var(--border-color)] hover:bg-[var(--border-color)]/40 text-xs flex items-center gap-1 text-[var(--text-muted)]"
+                          >
+                            <Maximize2 size={12} />
+                            <span>Expand</span>
+                          </button>
+                        </div>
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-950 border border-[var(--border-color)] flex justify-center cursor-pointer" onClick={() => setExpandedImage({light: './images/seq_light.png', dark: './images/seq_dark.png'})}>
+                          <img src="./images/seq_light.png" alt="Sequence Diagram" className="dark:hidden max-h-56 object-contain" />
+                          <img src="./images/seq_dark.png" alt="Sequence Diagram" className="hidden dark:block max-h-56 object-contain" />
+                        </div>
+                      </div>
+
+                      {/* Component Diagram */}
+                      <div className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-bold flex items-center gap-2">
+                            <Box size={16} className="text-emerald-500" />
+                            <span>Component & Service Tiering</span>
+                          </h3>
+                          <button 
+                            onClick={() => setExpandedImage({light: './images/comp_light.png', dark: './images/comp_dark.png'})}
+                            className="p-1.5 rounded-lg border border-[var(--border-color)] hover:bg-[var(--border-color)]/40 text-xs flex items-center gap-1 text-[var(--text-muted)]"
+                          >
+                            <Maximize2 size={12} />
+                            <span>Expand</span>
+                          </button>
+                        </div>
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-950 border border-[var(--border-color)] flex justify-center cursor-pointer" onClick={() => setExpandedImage({light: './images/comp_light.png', dark: './images/comp_dark.png'})}>
+                          <img src="./images/comp_light.png" alt="Component Diagram" className="dark:hidden max-h-56 object-contain" />
+                          <img src="./images/comp_dark.png" alt="Component Diagram" className="hidden dark:block max-h-56 object-contain" />
+                        </div>
+                      </div>
+
+                      {/* DFD Level 0 Context */}
+                      <div className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-bold flex items-center gap-2">
+                            <Network size={16} className="text-emerald-500" />
+                            <span>Data Flow Diagram Level 0 (Context)</span>
+                          </h3>
+                          <button 
+                            onClick={() => setExpandedImage({light: './images/dfd0_light.png', dark: './images/dfd0_dark.png'})}
+                            className="p-1.5 rounded-lg border border-[var(--border-color)] hover:bg-[var(--border-color)]/40 text-xs flex items-center gap-1 text-[var(--text-muted)]"
+                          >
+                            <Maximize2 size={12} />
+                            <span>Expand</span>
+                          </button>
+                        </div>
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-950 border border-[var(--border-color)] flex justify-center cursor-pointer" onClick={() => setExpandedImage({light: './images/dfd0_light.png', dark: './images/dfd0_dark.png'})}>
+                          <img src="./images/dfd0_light.png" alt="DFD Level 0" className="dark:hidden max-h-56 object-contain" />
+                          <img src="./images/dfd0_dark.png" alt="DFD Level 0" className="hidden dark:block max-h-56 object-contain" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ==================================================================== */}
+              {/* TAB 4: REST API REFERENCE                                           */}
+              {/* ==================================================================== */}
+              {activeDoc === 'api' && (
+                <div className="space-y-8">
+                  {/* API Header */}
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-3">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                      <Code2 size={14} />
+                      <span>REST & Security Specification</span>
+                    </div>
+                    <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">REST API Interface Reference</h1>
+                    <p className="text-sm text-[var(--text-muted)] max-w-3xl leading-relaxed">
+                      All state-mutating requests (`POST`, `PUT`, `DELETE`) require the active CSRF synchronizer token supplied via the <code className="text-emerald-500 font-mono text-xs">X-CSRF-TOKEN</code> header alongside session cookies.
+                    </p>
+                    <div className="pt-3 font-mono text-xs text-[var(--text-muted)]">
+                      Production Base URL: <code className="text-emerald-500 bg-[var(--bg-color)] px-2 py-1 rounded border border-[var(--border-color)]">https://unicore.abhinavkumarsingh.tech/unicore/api</code>
+                    </div>
+                  </div>
+
+                  {/* Endpoints List */}
+                  <div className="space-y-4">
+                    {[
+                      {
+                        method: 'GET',
+                        path: '/auth/csrf',
+                        role: 'Public',
+                        desc: 'Generates and returns the active CSRF token required for form submissions and mutations.',
+                        response: '{"token": "XgI092Xkxe3P1RFwFuZNb1tdIELL0rzo..."}'
+                      },
+                      {
+                        method: 'POST',
+                        path: '/auth/login',
+                        role: 'Public',
+                        desc: 'Authenticates user credentials, sets __Host-unicore HttpOnly session cookie, and establishes RBAC security context.',
+                        payload: '{"email": "student@unicore.edu", "password": "..."}',
+                        response: '{"user": {"id": 1, "email": "student@unicore.edu", "role": "Student"}, "sampleData": true}'
+                      },
+                      {
+                        method: 'GET',
+                        path: '/auth/me',
+                        role: 'Authenticated',
+                        desc: 'Inspects active session cookie and returns user profile, role, and operational context.',
+                        response: '{"user": {"id": 1, "email": "admin@unicore.edu", "role": "Admin"}}'
+                      },
+                      {
+                        method: 'POST',
+                        path: '/auth/logout',
+                        role: 'Authenticated',
+                        desc: 'Invalidates session token on server and unsets secure cookie.',
+                        response: '{"message": "Logged out successfully"}'
+                      },
+                      {
+                        method: 'GET',
+                        path: '/student/dashboard',
+                        role: 'ROLE_STUDENT',
+                        desc: 'Returns student academic CGPA, enrolled course schedule, attendance stats, and hostel bed assignment.',
+                        response: '{"student": {"gpa": 3.88}, "courses": [...], "attendance": [...], "hostel": {...}}'
+                      },
+                      {
+                        method: 'GET',
+                        path: '/faculty/dashboard',
+                        role: 'ROLE_FACULTY',
+                        desc: 'Returns faculty teaching schedule, assigned course sections, student lists, and grading submission statuses.',
+                        response: '{"sections": 3, "totalStudents": 184, "pendingGrades": 0}'
+                      },
+                      {
+                        method: 'GET',
+                        path: '/staff/dashboard',
+                        role: 'ROLE_STAFF',
+                        desc: 'Returns campus facility metrics: total hostel beds, allocated residents, library volumes, and active loans.',
+                        response: '{"hostelBeds": 120, "allocatedBeds": 84, "totalBooks": 450, "activeLoans": 38}'
+                      },
+                      {
+                        method: 'GET',
+                        path: '/admin/users',
+                        role: 'ROLE_ADMIN',
+                        desc: 'Lists all system accounts with roles and registration dates.',
+                        response: '[{"id": 1, "email": "admin@unicore.edu", "role": "Admin", "createdAt": "2026-11-30"}]'
+                      },
+                      {
+                        method: 'POST',
+                        path: '/admin/users',
+                        role: 'ROLE_ADMIN',
+                        desc: 'Creates a new system user, persists to database, and generates secure initial password.',
+                        payload: '{"email": "new.user@unicore.edu", "role": "Faculty"}',
+                        response: '{"user": {"id": 5, "email": "new.user@unicore.edu"}, "password": "..."}'
+                      }
+                    ].map((ep, i) => (
+                      <div key={i} className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5">
+                            <span className={`px-2.5 py-1 rounded-md font-mono text-xs font-extrabold ${
+                              ep.method === 'GET' ? 'bg-blue-500/10 text-blue-500 border border-blue-500/20' : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
+                            }`}>
+                              {ep.method}
+                            </span>
+                            <span className="font-mono text-sm font-bold text-[var(--text-color)]">{ep.path}</span>
+                          </div>
+                          <span className="px-2.5 py-0.5 rounded text-[11px] font-mono bg-[var(--bg-color)] border border-[var(--border-color)] text-[var(--text-muted)]">
+                            {ep.role}
+                          </span>
+                        </div>
+
+                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">{ep.desc}</p>
+
+                        {ep.payload && (
+                          <div className="space-y-1">
+                            <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">Request Payload:</span>
+                            <pre className="font-mono text-[11px] p-2.5 rounded-xl bg-[var(--bg-color)] border border-[var(--border-color)] text-[var(--text-color)] overflow-x-auto">
+                              {ep.payload}
+                            </pre>
+                          </div>
+                        )}
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">Sample Response:</span>
+                          <pre className="font-mono text-[11px] p-2.5 rounded-xl bg-[var(--bg-color)] border border-[var(--border-color)] text-emerald-600 dark:text-emerald-400 overflow-x-auto">
+                            {ep.response}
                           </pre>
                         </div>
                       </div>
-
-                      {/* Class Diagram */}
-                      <div className="p-5 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-3">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] flex items-center space-x-2">
-                            <Layers className="w-4 h-4" />
-                            <span>4.3.2 UML Class & Data Architecture Diagram</span>
-                          </h3>
-                          <span className="text-[10px] text-[var(--text-muted)] font-mono">Domain Entities & Relations</span>
-                        </div>
-                        <div className="p-4 rounded-xl bg-gray-200 dark:bg-gray-950 border border-gray-800 overflow-x-auto relative group">
-                          <div className="w-full flex justify-center py-2">
-
-                          <button 
-                            onClick={() => setExpandedImage({light: './images/class_diagram_light.png', dark: './images/class_diagram_dark.png'})} 
-                            className="absolute top-3 right-3 p-2 bg-gray-800/60 hover:bg-[var(--color-primary)] rounded-lg opacity-0 group-hover:opacity-100 transition-all z-10"
-                            title="Expand Image"
-                          >
-                            <Maximize2 className="w-4 h-4 text-white" />
-                          </button>
- <img src="./images/class_diagram_light.png" alt="Class Diagram" className="dark:hidden max-w-full h-auto rounded-lg" />
-                            <img src="./images/class_diagram_dark.png" alt="Class Diagram" className="hidden dark:block max-w-full h-auto rounded-lg" />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Sequence & Component Grid */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div className="p-5 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-3">
-                          <h3 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] flex items-center space-x-2">
-                            <Activity className="w-4 h-4" />
-                            <span>4.3.3 UML Sequence Diagram</span>
-                          </h3>
-                          <p className="text-xs text-[var(--text-muted)]">Pessimistic lock acquisition and trigger execution flow.</p>
-                          <div className="p-4 rounded-xl bg-gray-200 dark:bg-gray-950 border border-gray-800 overflow-x-auto relative group">
-                            <div className="w-full flex justify-center py-2">
-
-                          <button 
-                            onClick={() => setExpandedImage({light: './images/seq_light.png', dark: './images/seq_dark.png'})} 
-                            className="absolute top-3 right-3 p-2 bg-gray-800/60 hover:bg-[var(--color-primary)] rounded-lg opacity-0 group-hover:opacity-100 transition-all z-10"
-                            title="Expand Image"
-                          >
-                            <Maximize2 className="w-4 h-4 text-white" />
-                          </button>
- <img src="./images/seq_light.png" alt="Sequence Diagram" className="dark:hidden max-w-full h-auto rounded-lg" />
-                              <img src="./images/seq_dark.png" alt="Sequence Diagram" className="hidden dark:block max-w-full h-auto rounded-lg" />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="p-5 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-3">
-                          <h3 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] flex items-center space-x-2">
-                            <Network className="w-4 h-4" />
-                            <span>4.3.4 UML Component Diagram</span>
-                          </h3>
-                          <p className="text-xs text-[var(--text-muted)]">3-Tier deployment architecture across nodes.</p>
-                          <div className="p-4 rounded-xl bg-gray-200 dark:bg-gray-950 border border-gray-800 overflow-x-auto relative group">
-                            <div className="w-full flex justify-center py-2">
-
-                          <button 
-                            onClick={() => setExpandedImage({light: './images/comp_light.png', dark: './images/comp_dark.png'})} 
-                            className="absolute top-3 right-3 p-2 bg-gray-800/60 hover:bg-[var(--color-primary)] rounded-lg opacity-0 group-hover:opacity-100 transition-all z-10"
-                            title="Expand Image"
-                          >
-                            <Maximize2 className="w-4 h-4 text-white" />
-                          </button>
- <img src="./images/comp_light.png" alt="Component Diagram" className="dark:hidden max-w-full h-auto rounded-lg" />
-                              <img src="./images/comp_dark.png" alt="Component Diagram" className="hidden dark:block max-w-full h-auto rounded-lg" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 4.4 Data Flow Diagrams (DFDs) */}
-                  <section id="dfd" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-8 rounded-2xl space-y-6">
-                    <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
-                      <div>
-                        <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                          <Workflow className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                          <span>4.4 Data Flow Diagrams (DFDs)</span>
-                        </h2>
-                        <p className="text-xs text-[var(--text-muted)] mt-1">
-                          Functional decomposition of data inputs, processes, data stores, and outputs.
-                        </p>
-                      </div>
-                      <span className="text-xs px-2.5 py-1 rounded bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:text-[var(--color-primary)] border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20 font-mono">
-                        DFD Level 0, 1 & 2
-                      </span>
-                    </div>
-
-                    <div className="space-y-6">
-                      {/* DFD Level 0 Context */}
-                      <div className="p-5 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-3">
-                        <h3 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] flex items-center space-x-2">
-                          <ArrowRight className="w-4 h-4" />
-                          <span>4.4.1 DFD Level 0 (Context Diagram)</span>
-                        </h3>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          Establishes external entities (Students, Faculty, Wardens, Library Staff, Admins) and boundary data flows.
-                        </p>
-                        <div className="p-4 rounded-xl bg-gray-200 dark:bg-gray-950 border border-gray-800 overflow-x-auto relative group">
-                          <div className="w-full flex justify-center py-2">
-
-                          <button 
-                            onClick={() => setExpandedImage({light: './images/dfd0_light.png', dark: './images/dfd0_dark.png'})} 
-                            className="absolute top-3 right-3 p-2 bg-gray-800/60 hover:bg-[var(--color-primary)] rounded-lg opacity-0 group-hover:opacity-100 transition-all z-10"
-                            title="Expand Image"
-                          >
-                            <Maximize2 className="w-4 h-4 text-white" />
-                          </button>
- <img src="./images/dfd0_light.png" alt="DFD Level 0" className="dark:hidden max-w-full h-auto rounded-lg" />
-                            <img src="./images/dfd0_dark.png" alt="DFD Level 0" className="hidden dark:block max-w-full h-auto rounded-lg" />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* DFD Level 1 & 2 Grid */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div className="p-5 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-3">
-                          <h3 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">4.4.2 DFD Level 1 (System Flow)</h3>
-                          <p className="text-xs text-[var(--text-muted)]">Main process pipelines and data stores.</p>
-                          <div className="p-4 rounded-xl bg-gray-200 dark:bg-gray-950 border border-gray-800 overflow-x-auto relative group">
-                            <div className="w-full flex justify-center py-2">
-
-                          <button 
-                            onClick={() => setExpandedImage({light: './images/dfd1_light.png', dark: './images/dfd1_dark.png'})} 
-                            className="absolute top-3 right-3 p-2 bg-gray-800/60 hover:bg-[var(--color-primary)] rounded-lg opacity-0 group-hover:opacity-100 transition-all z-10"
-                            title="Expand Image"
-                          >
-                            <Maximize2 className="w-4 h-4 text-white" />
-                          </button>
- <img src="./images/dfd1_light.png" alt="DFD Level 1" className="dark:hidden max-w-full h-auto rounded-lg" />
-                              <img src="./images/dfd1_dark.png" alt="DFD Level 1" className="hidden dark:block max-w-full h-auto rounded-lg" />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="p-5 rounded-xl bg-[var(--bg-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] space-y-3">
-                          <h3 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)]">4.4.3 DFD Level 2 (Allotment & Audit)</h3>
-                          <p className="text-xs text-[var(--text-muted)]">Procedural sub-steps for bed allocation and audit log generation.</p>
-                          <div className="p-3.5 rounded-xl bg-gray-200 dark:bg-gray-950 border border-gray-800 text-[11px] font-mono text-[var(--color-primary-dark)] dark:text-emerald-300 space-y-1">
-                            <div>3.1 Parse Request & Check Member Fines</div>
-                            <div>3.2 Execute SELECT FOR UPDATE on room</div>
-                            <div>3.3 Check Capacity (Current &lt; Bed Count)</div>
-                            <div>3.4 Insert allocation record (Active)</div>
-                            <div>5.1 Trigger generates JSON before/after state diff</div>
-                            <div>5.2 Append immutable record to D5: Audit Store</div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-
-                                    {/* 5. Ethical Implications & Inclusivity */}
-                  <section id="ethics" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-6">
-                    <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                      <Shield className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                      <span>5. Ethical Implications & Inclusivity</span>
-                    </h2>
-                    <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                      A centralized OS of this magnitude wields immense power. Proper management of this data requires strict adherence to ethical principles, unbiased algorithmic execution, and deep respect for the diverse demographic of the student body.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)]">
-                        <h4 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] mb-2">Algorithmic Fairness</h4>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                          Allocation algorithms (such as hostel room assignments) are designed to be completely blind to ethnicity, religion, or linguistic background, relying strictly on randomized academic metrics or temporal queues.
-                        </p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)]">
-                        <h4 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] mb-2">Demographic Representation</h4>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                          Demographic data collected for statistical reporting is physically partitioned and restricted via RBAC, ensuring zero implicit bias in operational transactions.
-                        </p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)]">
-                        <h4 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] mb-2">Accessibility Compliance (A11y)</h4>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                          The Frontend is designed following WCAG 2.1 AA standards, ensuring visually impaired or differently-abled students can navigate the platform utilizing screen readers.
-                        </p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)]">
-                        <h4 className="text-sm font-bold text-[var(--color-primary)] dark:text-[var(--color-primary)] mb-2">Data Privacy & GDPR</h4>
-                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                          Strict data minimization. Passwords hashed using bcrypt. Upon graduation, student operational data is archived into read-only cold storage (Right to Erasure).
-                        </p>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 6. Management of Work and Resources */}
-                  <section id="management" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-6">
-                    <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                      <Calendar className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                      <span>6. Management of Work & Tech Stack</span>
-                    </h2>
-                    
-                    <div className="overflow-x-auto rounded-xl border border-[var(--border-color)]">
-                      <table className="w-full text-sm text-left">
-                        <thead className="bg-[var(--bg-color)] dark:bg-[var(--bg-color)] text-[var(--text-color)] font-bold border-b border-[var(--border-color)]">
-                          <tr>
-                            <th className="p-4">Domain</th>
-                            <th className="p-4">Technologies</th>
-                            <th className="p-4">Purpose</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[var(--border-color)] text-[var(--text-muted)] bg-white dark:bg-gray-950/40">
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--text-color)]">Kernel / Database</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">PostgreSQL, BCNF</td>
-                            <td className="p-4 text-xs">ACID Transactions, Concurrency, Locking</td>
-                          </tr>
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--text-color)]">Backend APIs</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">Java Spring Boot 3, REST, JPA</td>
-                            <td className="p-4 text-xs">System Call Routing, Auth, Microservices</td>
-                          </tr>
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--text-color)]">Frontend Shell</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">React, Vite, Tailwind</td>
-                            <td className="p-4 text-xs">User Interface, State Management, A11y</td>
-                          </tr>
-                          <tr className="hover:bg-[var(--surface-color)] dark:hover:bg-[var(--surface-color)] transition-colors">
-                            <td className="p-4 font-bold text-[var(--text-color)]">Deployment</td>
-                            <td className="p-4 font-mono text-xs text-[var(--color-primary)] dark:text-[var(--color-primary)]">GitHub Actions, Docker</td>
-                            <td className="p-4 text-xs">CI/CD Pipelines, Load Balancing</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-
-                    <div className="p-5 rounded-2xl bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/20 dark:border-[var(--color-primary)]/20">
-                      <h4 className="text-sm font-bold text-[var(--color-primary-dark)] dark:text-[var(--color-primary)] mb-2 uppercase tracking-wide">12-Week Sprint Milestones</h4>
-                      <div className="space-y-2 text-xs text-[var(--text-color)] dark:text-gray-200">
-                        <div><strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)]">Phase 1:</strong> Kernel Architecture & BCNF DDL Scripts</div>
-                        <div><strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)]">Phase 2:</strong> Concurrency Layer (SELECT FOR UPDATE)</div>
-                        <div><strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)]">Phase 3:</strong> API (Spring Boot REST & JPA) & CI/CD DevOps</div>
-                        <div><strong className="text-[var(--color-primary)] dark:text-[var(--color-primary)]">Phase 4:</strong> UI, UX, Web Design, and Stampede Simulation</div>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 7. Evaluation Metrics & Benchmarking */}
-                  <section id="evaluation" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-6">
-                    <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                      <Activity className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                      <span>7. Evaluation Metrics & Benchmarking</span>
-                    </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] text-center space-y-2">
-                        <div className="text-3xl font-black text-[var(--color-primary)] dark:text-[var(--color-primary)]">2,500+</div>
-                        <div className="text-sm font-bold text-[var(--text-color)]">Peak TPS (Transactions/Sec)</div>
-                        <p className="text-xs text-[var(--text-muted)] px-4">Sustained throughput during simulated "Elective Rush" without degrading APIs beyond 200ms.</p>
-                      </div>
-                      <div className="p-5 rounded-2xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] text-center space-y-2">
-                        <div className="text-3xl font-black text-[var(--color-primary)] dark:text-[var(--color-primary)]">&le; 50ms</div>
-                        <div className="text-sm font-bold text-[var(--text-color)]">p95 Latency Percentile</div>
-                        <p className="text-xs text-[var(--text-muted)] px-4">Standard queries remain ultra-fast, with p99 latency not exceeding 120ms under continuous load.</p>
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* 8. Risk Management */}
-                  <section id="risks" className="bg-[var(--bg-color)] border border-[var(--border-color)] shadow-sm p-6 lg:p-10 rounded-3xl space-y-6">
-                    <h2 className="text-xl font-bold font-heading text-[var(--text-color)] flex items-center space-x-2">
-                      <ShieldAlert className="w-5 h-5 text-[var(--color-primary)] dark:text-[var(--color-primary)]" />
-                      <span>8. Risk Mitigation Strategy</span>
-                    </h2>
-                    <div className="space-y-4">
-                      <div className="p-4 rounded-xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <strong className="text-sm text-[var(--color-primary)] dark:text-[var(--color-primary)] block">Database Deadlocks</strong>
-                          <span className="text-xs text-[var(--text-muted)]">System halts during complex multi-table updates.</span>
-                        </div>
-                        <div className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-3 py-1.5 rounded font-medium border border-green-200 dark:border-green-800">
-                          Mitigation: Strict lock ordering in PL/SQL
-                        </div>
-                      </div>
-                      <div className="p-4 rounded-xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <strong className="text-sm text-[var(--color-primary)] dark:text-[var(--color-primary)] block">Data Migration Loss</strong>
-                          <span className="text-xs text-[var(--text-muted)]">Corrupting data when moving from legacy silos.</span>
-                        </div>
-                        <div className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-3 py-1.5 rounded font-medium border border-green-200 dark:border-green-800">
-                          Mitigation: Staging envs & dual-writes
-                        </div>
-                      </div>
-                      <div className="p-4 rounded-xl bg-[var(--surface-color)] dark:bg-[var(--surface-color)] border border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <strong className="text-sm text-[var(--color-primary)] dark:text-[var(--color-primary)] block">Unauthorized Access</strong>
-                          <span className="text-xs text-[var(--text-muted)]">Breaches leading to exposure of student PII.</span>
-                        </div>
-                        <div className="text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-3 py-1.5 rounded font-medium border border-green-200 dark:border-green-800">
-                          Mitigation: Mandatory MFA & JWT expiration
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-
+                    ))}
+                  </div>
                 </div>
               )}
-            </>
+
+              {/* ==================================================================== */}
+              {/* TAB 5: ACADEMIC CAPSTONE PROPOSAL (STAGE 1)                         */}
+              {/* ==================================================================== */}
+              {activeDoc === 'project_proposal' && (
+                <div className="space-y-8">
+                  {/* Pitch Banner */}
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                        <Flame size={28} />
+                      </div>
+                      <div>
+                        <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">UniCore: Project Proposal</h1>
+                        <p className="text-sm text-[var(--text-muted)] mt-1">Centralized Campus OS & High-Concurrency Transaction Layer</p>
+                      </div>
+                    </div>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-3 border-t border-[var(--border-color)]">
+                      Submitted by Ankit Rath, Manan Kapoor, and Abhinav Kumar Singh to the Computer Science & Engineering Department (CSED), Thapar Institute of Engineering & Technology, Patiala.
+                    </p>
+                  </div>
+
+                  {/* 1. Elevator Pitch */}
+                  <section id="pitch" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-6">
+                    <h2 className="text-xl font-bold flex items-center gap-2">
+                      <Flame className="text-emerald-500" size={20} />
+                      <span>1. The Elevator Pitch</span>
+                    </h2>
+                    <div className="grid md:grid-cols-3 gap-4 text-xs">
+                      <div className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="font-bold text-emerald-500 uppercase tracking-wider block">The Problem</span>
+                        <p className="text-[var(--text-muted)] leading-relaxed">
+                          Disconnected departmental silos cause severe data duplication, room double-booking race conditions during peak rushes, and zero forensic auditability.
+                        </p>
+                      </div>
+                      <div className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="font-bold text-emerald-500 uppercase tracking-wider block">The Solution</span>
+                        <p className="text-[var(--text-muted)] leading-relaxed">
+                          A centralized operating platform (8 BCNF schemas, 35+ tables) governed by <code className="text-emerald-500 font-mono">SELECT FOR UPDATE</code> row locks, PL/SQL triggers, and JSON audit ledgers.
+                        </p>
+                      </div>
+                      <div className="p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-2">
+                        <span className="font-bold text-emerald-500 uppercase tracking-wider block">The Impact</span>
+                        <p className="text-[var(--text-muted)] leading-relaxed">
+                          Eliminates administrative overhead, guarantees 100% ACID transaction safety during rushes, and achieves a target Time-To-Acknowledgement (TTA) &le; 2 hours across 30,000+ students.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* 2. Problem Statement */}
+                  <section id="intro" className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+                    <h2 className="text-xl font-bold flex items-center gap-2">
+                      <AlertTriangle className="text-amber-500" size={20} />
+                      <span>2. Problem Statement: Five Administrative Failure Modes</span>
+                    </h2>
+                    <div className="grid sm:grid-cols-2 gap-3 text-xs">
+                      {[
+                        { title: '1. Data Duplication', desc: 'Redundant student profiles stored separately across hostel, library, and examination systems.' },
+                        { title: '2. Data Inconsistency', desc: 'Updates in student status failing to propagate across disconnected departmental databases.' },
+                        { title: '3. Resource Tracking Hazards', desc: 'Manual tracking of bed capacities and book copies causing administrative inventory drift.' },
+                        { title: '4. Concurrency Hazards', desc: 'Concurrent HTTP requests during room allocation rushes resulting in duplicate bed assignments.' },
+                        { title: '5. Security & Audit Gaps', desc: 'Unscoped permissions allowing modifications without traceable cryptographic actor audit trails.' }
+                      ].map((item, idx) => (
+                        <div key={idx} className="p-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] space-y-1">
+                          <div className="font-bold text-[var(--text-color)]">{item.title}</div>
+                          <p className="text-[var(--text-muted)] leading-relaxed">{item.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+              )}
+
+              {/* ==================================================================== */}
+              {/* TAB 6: PROTOTYPE SPECIFICATION (STAGE 2)                            */}
+              {/* ==================================================================== */}
+              {activeDoc === 'prototype_proposal' && (
+                <div className="space-y-6">
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                        <Cpu size={28} />
+                      </div>
+                      <div>
+                        <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">Prototype Specification & Concurrency Benchmarks</h1>
+                        <p className="text-sm text-[var(--text-muted)] mt-1">Stage 2 Milestone — PL/SQL Implementation & Isolation Verification</p>
+                      </div>
+                    </div>
+                  </div>
+                  <PDFViewer pdfUrl={currentDoc.pdfFile} filename={currentDoc.pdfFileName} />
+                </div>
+              )}
+
+              {/* ==================================================================== */}
+              {/* TAB 7: FINAL MASTER REPORT (STAGE 3)                                */}
+              {/* ==================================================================== */}
+              {activeDoc === 'final_report' && (
+                <div className="space-y-6">
+                  <div className="p-8 rounded-3xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                        <GraduationCap size={28} />
+                      </div>
+                      <div>
+                        <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">Final Technical Master Report</h1>
+                        <p className="text-sm text-[var(--text-muted)] mt-1">Stage 3 Milestone — 12-Section Evaluation & Scalability Proofs</p>
+                      </div>
+                    </div>
+                  </div>
+                  <PDFViewer pdfUrl={currentDoc.pdfFile} filename={currentDoc.pdfFileName} />
+                </div>
+              )}
+
+            </div>
           )}
         </main>
       </div>
 
-      {/* Footer */}
-      <footer className="no-print border-t border-[var(--border-color)] mt-16 py-8 text-center text-xs text-[var(--text-muted)] space-y-2">
-        <p>UniCore — Thapar Institute of Engineering & Technology, Patiala</p>
-        <p className="font-mono text-[11px] text-[var(--text-muted)] opacity-70">Built with React, Vite, Tailwind CSS, & GitHub Pages</p>
-      </footer>
-
-      {/* Fullscreen Image Modal */}
+      {/* Expanded Image Modal */}
       {expandedImage && (
         <div 
-          className="fixed inset-0 z-[100] bg-[var(--bg-color)]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out" 
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
           onClick={() => setExpandedImage(null)}
         >
-          <button 
-            className="absolute top-6 right-6 p-3 bg-gray-800 hover:bg-[var(--color-primary)] rounded-xl text-white transition-colors shadow-2xl z-50 cursor-pointer" 
-            onClick={() => setExpandedImage(null)}
-            title="Close Expanded View"
-          >
-            <X className="w-6 h-6" />
-          </button>
-          <div className="relative max-w-[95vw] max-h-[90vh] w-full flex items-center justify-center cursor-default" onClick={e => e.stopPropagation()}>
-            <img src={expandedImage.light} className="dark:hidden max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl border border-gray-700" alt="Expanded Light" />
-            <img src={expandedImage.dark} className="hidden dark:block max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl border border-gray-700" alt="Expanded Dark" />
+          <div className="relative max-w-5xl max-h-[90vh] bg-[var(--surface-color)] p-4 rounded-3xl border border-[var(--border-color)] shadow-2xl cursor-default" onClick={e => e.stopPropagation()}>
+            <button 
+              onClick={() => setExpandedImage(null)}
+              className="absolute top-4 right-4 p-2 rounded-xl bg-gray-800 text-white hover:bg-gray-700 transition-colors z-10"
+              title="Close"
+            >
+              <X size={18} />
+            </button>
+            <div className="overflow-auto max-h-[82vh] p-2 flex justify-center">
+              <img src={isDarkTheme ? expandedImage.dark : expandedImage.light} alt="Expanded Blueprint" className="max-w-full h-auto rounded-xl" />
+            </div>
           </div>
         </div>
       )}
