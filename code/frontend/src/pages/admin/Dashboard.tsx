@@ -31,8 +31,9 @@ export default function AdminDashboard() {
   const { syncEvents, logGovernanceEvent } = useCampusSyncStore();
   const [stats, setStats] = useState<any>(null);
   const [users, setUsers] = useState<any[]>([]);
-  const [catalog, setCatalog] = useState<any>({ departments: [], programs: [] });
+  const [catalog, setCatalog] = useState<any>({ departments: [], programs: [], courses: [] });
   const [protocols, setProtocols] = useState<any[]>([]);
+  const [deptForm, setDeptForm] = useState({ code: '', name: '' });
   const [protoForm, setProtoForm] = useState({ code: '', title: '', value: '', unit: '', domain: 'Academics' });
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
@@ -65,18 +66,30 @@ export default function AdminDashboard() {
 
   async function load() {
     try {
-      const [s, u, c, p] = await Promise.all([
+      const [s, u, c, p, af] = await Promise.all([
         api('/admin/stats').catch(() => ({ total_students: 148, total_faculty: 12, hostel_occupancy: 84, hostel_capacity: 120, active_issues: 38, unpaid_fines: 4 })),
         api(`/admin/users?page=${page}&limit=25`).catch(() => ({ users: [], pagination: { pages: 1, total: 0 } })),
-        api('/catalog').catch(() => ({ departments: [], programs: [] })),
-        api('/protocols').catch(() => [])
+        api('/catalog').catch(() => ({ departments: [], programs: [], courses: [] })),
+        api('/protocols').catch(() => []),
+        api('/audit/feed').catch(() => [])
       ]);
       setStats(s);
       setUsers(u.users || []);
       setPages(u.pagination?.pages || 1);
       setTotalUsers(u.pagination?.total || (u.users ? u.users.length : 0));
-      setCatalog(c || { departments: [], programs: [] });
+      setCatalog(c || { departments: [], programs: [], courses: [] });
       setProtocols(Array.isArray(p) ? p : []);
+      if (Array.isArray(af) && af.length > 0) {
+        setAuditLogs(af.map((ev: any) => ({
+          id: ev.id?.slice(0, 8) || 'EVT',
+          type: ev.action || 'AUDIT',
+          actor: ev.actorName || 'System',
+          ip: ev.domain || 'Governance',
+          target: ev.details || '',
+          time: ev.timestamp?.slice(11, 19) || 'Live',
+          status: 'OK'
+        })));
+      }
     } catch (x) {
       setError((x as Error).message);
     }
@@ -94,6 +107,26 @@ export default function AdminDashboard() {
       await uni.updateConfig(uniForm);
       logGovernanceEvent(self?.name || 'Admin', 'UNIVERSITY_CONFIG_UPDATED', `${uniForm.shortName} · ${uniForm.currentSemester} · CGPA /${uniForm.cgpaScale}`);
       setNotice('University configuration saved and applied across all portals.');
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  async function handleAddDepartment(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    setNotice('');
+    try {
+      const created = await api('/v1/academics/departments', {
+        method: 'POST',
+        body: JSON.stringify({ code: deptForm.code.toUpperCase(), name: deptForm.name })
+      });
+      setCatalog((prev: any) => ({
+        ...prev,
+        departments: [...(prev.departments || []), created]
+      }));
+      setNotice(`Department ${created.code} added to database.`);
+      setDeptForm({ code: '', name: '' });
     } catch (err) {
       setError((err as Error).message);
     }
@@ -818,25 +851,39 @@ export default function AdminDashboard() {
                   <Building2 size={18} className="text-emerald-500" />
                   <span>Academic Departments Registry</span>
                 </h3>
-                <div className="space-y-2">
-                  {[
-                    { code: 'CSED', name: 'Computer Science & Engineering', programs: 'B.Tech, M.Tech, Ph.D.' },
-                    { code: 'ECED', name: 'Electronics & Communication Engineering', programs: 'B.Tech, M.Tech' },
-                    { code: 'MED', name: 'Mechanical Engineering Department', programs: 'B.Tech' },
-                    { code: 'MATH', name: 'School of Mathematics & Computing', programs: 'M.Sc, Ph.D.' }
-                  ].map(d => (
-                    <div key={d.code} className="p-3.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] flex items-center justify-between">
+                <div className="space-y-2 max-h-60 overflow-y-auto">
+                  {(catalog.departments?.length > 0 ? catalog.departments : [
+                    { code: 'CSED', name: 'Computer Science & Engineering' },
+                    { code: 'ECED', name: 'Electronics & Communication Engineering' }
+                  ]).map((d: any) => (
+                    <div key={d.id || d.code} className="p-3.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] flex items-center justify-between">
                       <div>
                         <div className="font-bold text-xs flex items-center gap-2">
                           <span className="font-mono text-emerald-500">{d.code}</span>
                           <span>{d.name}</span>
                         </div>
-                        <span className="text-[11px] text-[var(--text-muted)]">{d.programs}</span>
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500">Active</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500">Live DB</span>
                     </div>
                   ))}
                 </div>
+                <form onSubmit={handleAddDepartment} className="flex gap-2 pt-2 border-t border-[var(--border-color)]">
+                  <input
+                    required
+                    placeholder="Code (e.g. BIOT)"
+                    value={deptForm.code}
+                    onChange={e => setDeptForm({ ...deptForm, code: e.target.value })}
+                    className="w-28 px-2.5 py-1.5 text-xs font-mono bg-[var(--bg-color)]"
+                  />
+                  <input
+                    required
+                    placeholder="Department Name"
+                    value={deptForm.name}
+                    onChange={e => setDeptForm({ ...deptForm, name: e.target.value })}
+                    className="flex-1 px-2.5 py-1.5 text-xs bg-[var(--bg-color)]"
+                  />
+                  <Button type="submit" size="sm" className="text-xs">Add</Button>
+                </form>
               </div>
 
               {/* Master Seeding Controls */}

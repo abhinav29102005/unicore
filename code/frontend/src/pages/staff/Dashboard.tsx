@@ -70,6 +70,41 @@ export default function StaffDashboard() {
     api('/staff/dashboard')
       .then(setData)
       .catch(x => setError(x.message));
+
+    api('/staff/gate-passes')
+      .then((list: any[]) => {
+        if (Array.isArray(list) && list.length > 0) {
+          setGatePasses(list.map(g => ({
+            id: g.id,
+            student: g.studentName || g.studentNo,
+            roll: g.studentNo || '',
+            hostel: 'Campus Hostel',
+            reason: g.reason || '',
+            destination: g.destination || '',
+            outDate: g.outDate || '',
+            returnDate: g.inDate || '',
+            status: g.status || 'Pending'
+          })));
+        }
+      })
+      .catch(() => {});
+
+    api('/staff/mess-rebates')
+      .then((list: any[]) => {
+        if (Array.isArray(list) && list.length > 0) {
+          setMessRebates(list.map(m => ({
+            id: m.id,
+            student: m.studentName || m.studentNo,
+            roll: m.studentNo || '',
+            dates: `${m.fromDate} to ${m.toDate}`,
+            days: m.days || 5,
+            reason: m.reason || '',
+            amount: `₹${(m.days || 5) * 140}`,
+            status: m.status || 'Pending'
+          })));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const handleGatePassAction = (id: string, action: 'Approved' | 'Rejected') => {

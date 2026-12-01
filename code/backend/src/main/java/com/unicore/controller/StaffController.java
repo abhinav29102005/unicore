@@ -2,6 +2,8 @@ package com.unicore.controller;
 
 import com.unicore.entity.AuditEvent;
 import com.unicore.entity.GatePass;
+import com.unicore.entity.HostelBed;
+import com.unicore.entity.LibraryFine;
 import com.unicore.entity.MessRebate;
 import com.unicore.repository.AuditEventRepository;
 import com.unicore.repository.GatePassRepository;
@@ -13,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.*;
 
 @RestController
@@ -80,13 +83,38 @@ public class StaffController {
     }
 
     @GetMapping("/hostel/beds")
-    public List<?> listHostelBeds() {
+    public List<HostelBed> listHostelBeds() {
         return hostelBeds.findAll();
     }
 
+    @PostMapping("/hostel/beds/{bedId}/toggle")
+    @Transactional
+    public HostelBed toggleHostelBed(@PathVariable String bedId, Authentication auth) {
+        HostelBed bed = hostelBeds.findById(bedId).orElseThrow();
+        String next = "occupied".equalsIgnoreCase(bed.getStatus()) ? "available" : "occupied";
+        bed.setStatus(next);
+        HostelBed saved = hostelBeds.save(bed);
+        logAudit("Staff", auth != null ? auth.getName() : "Hostel Staff", "Student", "Hostel",
+                "HOSTEL_BED_" + next.toUpperCase(),
+                "Marked bed " + saved.getBedNo() + " (Room " + saved.getRoomId() + ") as " + next);
+        return saved;
+    }
+
     @GetMapping("/library/fines")
-    public List<?> listLibraryFines() {
+    public List<LibraryFine> listLibraryFines() {
         return libraryFines.findAll();
+    }
+
+    @PostMapping("/library/fines/{fineId}/clear")
+    @Transactional
+    public LibraryFine clearLibraryFine(@PathVariable String fineId, Authentication auth) {
+        LibraryFine fine = libraryFines.findById(fineId).orElseThrow();
+        fine.setSettledAt(LocalDateTime.now());
+        LibraryFine saved = libraryFines.save(fine);
+        logAudit("Staff", auth != null ? auth.getName() : "Library Staff", "Student", "Library",
+                "LIBRARY_FINE_CLEARED",
+                "Cleared library fine " + saved.getId() + " (Rs. " + saved.getAmount() + ")");
+        return saved;
     }
 
     private void logAudit(String actorRole, String actorName, String targetRole, String domain, String action, String details) {
