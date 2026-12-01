@@ -139,9 +139,12 @@ export default function StaffDashboard() {
     );
   }
 
-  const { totalBooks = 450, activeLoans = 38, hostelBeds = 120, allocatedBeds = 84 } = data || {};
+  const totalBooks = Number(data?.totalBooks ?? 0);
+  const activeLoans = Number(data?.activeLoans ?? 0);
+  const hostelBeds = Number(data?.hostelBeds ?? 0);
+  const allocatedBeds = Number(data?.allocatedBeds ?? 0);
   const hostelAvailable = Math.max(0, hostelBeds - allocatedBeds);
-  const hostelOccupancyPct = hostelBeds > 0 ? Math.round((allocatedBeds / hostelBeds) * 100) : 70;
+  const hostelOccupancyPct = hostelBeds > 0 ? Math.round((allocatedBeds / hostelBeds) * 100) : 0;
   const booksAvailable = Math.max(0, totalBooks - activeLoans);
 
   return (

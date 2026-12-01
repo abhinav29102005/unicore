@@ -8,12 +8,15 @@ import {
 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { useUniversityStore } from '../../store/universityStore';
 import { useCampusSyncStore } from '../../store/campusSyncStore';
 import { RoleSyncFeed } from '../../components/common/RoleSyncFeed';
 import { Button } from '../../components/ui/Button';
 
 export default function FacultyDashboard() {
   const user = useAuthStore(s => s.user);
+  const attendanceThreshold = useUniversityStore(s => s.attendanceThreshold);
+  const minAttendance = Number(attendanceThreshold || 75);
   const markCourseAttendance = useCampusSyncStore(s => s.markCourseAttendance);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -93,7 +96,7 @@ export default function FacultyDashboard() {
   }
 
   const { faculty = {}, courses = [], departmentStudents = 184 } = data || {};
-  const totalEnrolled = courses?.reduce((acc: number, c: any) => acc + (Number(c.enrolled_students) || 0), 0) || 148;
+  const totalEnrolled = (courses || []).reduce((acc: number, c: any) => acc + (Number(c.enrolled_students) || 0), 0);
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto selection:bg-emerald-500/20 selection:text-emerald-400">
@@ -184,8 +187,10 @@ export default function FacultyDashboard() {
             <span className="text-xs uppercase tracking-wider font-semibold">Attendance Warning</span>
             <AlertTriangle size={16} />
           </div>
-          <div className="text-2xl font-extrabold tracking-tight text-amber-500">2 Students</div>
-          <span className="text-xs text-[var(--text-muted)] mt-1 block">&lt;75% Threshold</span>
+          <div className="text-2xl font-extrabold tracking-tight text-amber-500">
+            {attendanceSheet.filter(s => parseFloat(s.attendancePct) < minAttendance).length} Students
+          </div>
+          <span className="text-xs text-[var(--text-muted)] mt-1 block">&lt;{minAttendance}% Threshold</span>
         </div>
       </motion.div>
 
@@ -249,7 +254,7 @@ export default function FacultyDashboard() {
                         {course.course_code}
                       </span>
                       <span className="px-2 py-0.5 rounded-md border border-[var(--border-color)] text-[10px] uppercase font-semibold text-[var(--text-muted)]">
-                        {course.credits}.0 Credits
+                        {Number(course.credits || 0).toFixed(1)} Credits
                       </span>
                     </div>
 
@@ -367,7 +372,7 @@ export default function FacultyDashboard() {
                   </thead>
                   <tbody className="divide-y divide-[var(--border-color)]">
                     {attendanceSheet.map(student => {
-                      const isWarning = parseFloat(student.attendancePct) < 75.0;
+                      const isWarning = parseFloat(student.attendancePct) < minAttendance;
                       return (
                         <tr key={student.roll} className="hover:bg-[var(--bg-color)]/50 transition-colors">
                           <td className="py-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">{student.roll}</td>

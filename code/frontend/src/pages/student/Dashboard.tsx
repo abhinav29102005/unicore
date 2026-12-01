@@ -16,6 +16,7 @@ import { Button } from '../../components/ui/Button';
 export default function StudentDashboard() {
   const user = useAuthStore(s => s.user);
   const cgpaScale = useUniversityStore(s => s.cgpaScale);
+  const attendanceThreshold = useUniversityStore(s => s.attendanceThreshold);
   const { gatePasses, messRebates, submitGatePass, submitMessRebate, attendanceRecords, hostelRoom, libraryFineAmount } = useCampusSyncStore();
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -89,17 +90,20 @@ export default function StudentDashboard() {
     );
   }
 
-  const { student, hostel, enrollments, library, attendance, fines } = data;
-  const gpa = Number(student?.gpa || 3.88).toFixed(2);
-  
-  // Calculate average attendance percentage
-  const totalClasses = attendance?.reduce((acc: number, c: any) => acc + (c.total_classes || c.total || 0), 0) || 0;
-  const attendedClasses = attendance?.reduce((acc: number, c: any) => acc + (c.attended_classes || c.attended || 0), 0) || 0;
-  const avgAttendance = totalClasses > 0 ? ((attendedClasses / totalClasses) * 100).toFixed(1) : '92.4';
-  const attendanceWarning = Number(avgAttendance) < 75.0;
+  const { student, hostel, enrollments = [], library = [], attendance = [], fines = [] } = data;
+  const rawGpa = Number(student?.gpa ?? 0);
+  const gpa = (cgpaScale === '4.00' && rawGpa > 4.0 ? (rawGpa / 10) * 4 : rawGpa).toFixed(2);
+
+  // Calculate average attendance percentage from live DB records
+  const minAttendance = Number(attendanceThreshold || 75);
+  const totalClasses = attendance.reduce((acc: number, c: any) => acc + Number(c.total_classes ?? c.total ?? 0), 0);
+  const attendedClasses = attendance.reduce((acc: number, c: any) => acc + Number(c.attended_classes ?? c.attended ?? 0), 0);
+  const avgAttendance = totalClasses > 0 ? ((attendedClasses / totalClasses) * 100).toFixed(1) : '0.0';
+  const attendanceWarning = totalClasses > 0 && Number(avgAttendance) < minAttendance;
+  const totalCredits = enrollments.reduce((acc: number, c: any) => acc + Number(c.credits ?? 0), 0).toFixed(1);
 
   // Calculate unpaid fines
-  const totalFines = fines?.filter((f: any) => f.status !== 'PAID')?.reduce((acc: number, f: any) => acc + (Number(f.amount) || 0), 0) || 0;
+  const totalFines = fines.filter((f: any) => !f.settled_at && f.status !== 'PAID').reduce((acc: number, f: any) => acc + (Number(f.amount) || 0), 0);
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto selection:bg-emerald-500/20 selection:text-emerald-400">
@@ -163,7 +167,7 @@ export default function StudentDashboard() {
           <div className="text-2xl font-extrabold tracking-tight">{avgAttendance}%</div>
           <span className={`text-xs font-medium mt-1 inline-flex items-center gap-1 ${attendanceWarning ? 'text-amber-500' : 'text-emerald-500'}`}>
             <CheckCircle2 size={12} />
-            {attendanceWarning ? 'Below 75% Criteria' : 'Exam Hall Eligible'}
+            {totalClasses === 0 ? 'No Lectures Logged' : attendanceWarning ? `Below ${minAttendance}% Criteria` : 'Exam Hall Eligible'}
           </span>
         </div>
 
@@ -172,9 +176,9 @@ export default function StudentDashboard() {
             <span className="text-xs uppercase tracking-wider font-semibold">Enrolled Offerings</span>
             <BookOpen size={16} />
           </div>
-          <div className="text-2xl font-extrabold tracking-tight">{enrollments?.length || 5} Courses</div>
+          <div className="text-2xl font-extrabold tracking-tight">{enrollments.length} Courses</div>
           <span className="text-xs text-emerald-500 font-medium mt-1 inline-flex items-center gap-1">
-            <CheckCircle2 size={12} /> 20.0 Earned Credits
+            <CheckCircle2 size={12} /> {totalCredits} Registered Credits
           </span>
         </div>
 
@@ -184,9 +188,9 @@ export default function StudentDashboard() {
             <Building2 size={16} />
           </div>
           <div className="text-base font-bold truncate">
-            {hostel ? `${hostel.block_name || 'Block A'} · Rm ${hostel.room_number || '204'}` : 'Block A · Rm 204'}
+            {hostel ? `${hostel.block_name || 'Hostel'} · Rm ${hostel.room_number || '-'}` : 'Not Allotted'}
           </div>
-          <span className="text-xs text-emerald-500 font-medium mt-1 block">Bed Slot: {hostel?.bed_code || 'Bed-1'}</span>
+          <span className="text-xs text-emerald-500 font-medium mt-1 block">Bed Slot: {hostel?.bed_code || 'Unassigned'}</span>
         </div>
 
         <div className="p-5 rounded-xl border border-[var(--border-color)] bg-[var(--surface-color)] shadow-sm">
@@ -316,7 +320,7 @@ export default function StudentDashboard() {
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h2 className="text-lg font-bold">Lecture Attendance Compliance</h2>
-                  <p className="text-xs text-[var(--text-muted)] mt-1">Institutional requirement: 75.0% minimum per course offering</p>
+                  <p className="text-xs text-[var(--text-muted)] mt-1">Institutional requirement: {minAttendance.toFixed(1)}% minimum per course offering</p>
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-[var(--text-muted)] block">Aggregate Attendance</span>
@@ -325,16 +329,15 @@ export default function StudentDashboard() {
               </div>
 
               <div className="space-y-4">
-                {(attendance && attendance.length > 0 ? attendance : [
-                  { course_code: 'CSED302', course_name: 'Operating Systems', attended: 28, total: 30 },
-                  { course_code: 'CSED204', course_name: 'Algorithm Design', attended: 26, total: 30 },
-                  { course_code: 'CSED415', course_name: 'Distributed Systems', attended: 19, total: 20 },
-                  { course_code: 'ECED301', course_name: 'Microprocessors Lab', attended: 14, total: 15 }
-                ]).map((att: any, idx: number) => {
-                  const total = att.total_classes || att.total || 30;
-                  const attended = att.attended_classes || att.attended || 28;
-                  const pct = total > 0 ? ((attended / total) * 100).toFixed(1) : '93.3';
-                  const isLow = Number(pct) < 75.0;
+                {attendance.length === 0 ? (
+                  <div className="p-6 text-center text-xs text-[var(--text-muted)] border border-[var(--border-color)] bg-[var(--bg-color)]">
+                    No lecture attendance records logged yet for this student.
+                  </div>
+                ) : attendance.map((att: any, idx: number) => {
+                  const total = Number(att.total_classes ?? att.total ?? 0);
+                  const attended = Number(att.attended_classes ?? att.attended ?? 0);
+                  const pct = total > 0 ? ((attended / total) * 100).toFixed(1) : '0.0';
+                  const isLow = total > 0 && Number(pct) < minAttendance;
 
                   return (
                     <div key={idx} className="p-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)]">

@@ -67,7 +67,7 @@ export default function AdminDashboard() {
   async function load() {
     try {
       const [s, u, c, p, af] = await Promise.all([
-        api('/admin/stats').catch(() => ({ total_students: 148, total_faculty: 12, hostel_occupancy: 84, hostel_capacity: 120, active_issues: 38, unpaid_fines: 4 })),
+        api('/admin/stats').catch(() => ({ total_students: 0, total_faculty: 0, hostel_occupancy: 0, hostel_capacity: 0, active_issues: 0, unpaid_fines: 0 })),
         api(`/admin/users?page=${page}&limit=25`).catch(() => ({ users: [], pagination: { pages: 1, total: 0 } })),
         api('/catalog').catch(() => ({ departments: [], programs: [], courses: [] })),
         api('/protocols').catch(() => []),
@@ -321,7 +321,7 @@ export default function AdminDashboard() {
               <span className="text-xs uppercase tracking-wider font-semibold">Registered Students</span>
               <Users size={16} />
             </div>
-            <div className="text-2xl font-extrabold tracking-tight">{stats.total_students || 148}</div>
+            <div className="text-2xl font-extrabold tracking-tight">{stats.total_students ?? 0}</div>
             <span className="text-xs text-emerald-500 font-medium mt-1 inline-flex items-center gap-1">
               <CheckCircle2 size={12} /> Active Registry
             </span>
@@ -332,7 +332,7 @@ export default function AdminDashboard() {
               <span className="text-xs uppercase tracking-wider font-semibold">Faculty Staff</span>
               <Shield size={16} />
             </div>
-            <div className="text-2xl font-extrabold tracking-tight">{stats.total_faculty || 12}</div>
+            <div className="text-2xl font-extrabold tracking-tight">{stats.total_faculty ?? 0}</div>
             <span className="text-xs text-[var(--text-muted)] mt-1 block">Teaching Staff</span>
           </div>
 
@@ -342,10 +342,10 @@ export default function AdminDashboard() {
               <Building2 size={16} />
             </div>
             <div className="text-2xl font-extrabold tracking-tight">
-              {stats.hostel_occupancy || 84} <span className="text-xs text-[var(--text-muted)] font-normal">/ {stats.hostel_capacity || 120} Beds</span>
+              {stats.hostel_occupancy ?? 0} <span className="text-xs text-[var(--text-muted)] font-normal">/ {stats.hostel_capacity ?? 0} Beds</span>
             </div>
             <span className="text-xs text-emerald-500 font-medium mt-1 block">
-              {stats.hostel_capacity ? Math.round(((stats.hostel_occupancy || 84) / stats.hostel_capacity) * 100) : 70}% Capacity
+              {stats.hostel_capacity > 0 ? Math.round(((stats.hostel_occupancy ?? 0) / stats.hostel_capacity) * 100) : 0}% Capacity
             </span>
           </div>
 
@@ -354,9 +354,9 @@ export default function AdminDashboard() {
               <span className="text-xs uppercase tracking-wider font-semibold">Library Circulation</span>
               <Library size={16} />
             </div>
-            <div className="text-2xl font-extrabold tracking-tight">{stats.active_issues || 38} Books</div>
+            <div className="text-2xl font-extrabold tracking-tight">{stats.active_issues ?? 0} Books</div>
             <span className="text-xs text-[var(--text-muted)] mt-1 block">
-              {stats.unpaid_fines || 4} Overdue Records
+              {stats.unpaid_fines ?? 0} Overdue Records
             </span>
           </div>
         </motion.div>
